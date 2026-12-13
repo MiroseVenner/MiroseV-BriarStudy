@@ -1,0 +1,114 @@
+<p align="center">
+  <img src="assets/brand/brand_header.jpg" alt="MiroseV — BriarStudy & LilyGarden Header" width="100%" />
+</p>
+
+<h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
+
+<p align="center">
+  <b>v1.3.7</b> · <b>Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b><br/>
+  by <a href="https://github.com/MiroseVenner/"><b>MiroseV</b></a> (<i>Mirose Venner, The Gardener of the Poisoned Labyrinth</i>)
+</p>
+
+<p align="center">
+  <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
+  <img alt="Version" src="https://img.shields.io/badge/Version-v1.3.7-345743?style=flat-square" />
+  <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC0_1.0-2b3d33?style=flat-square" /></a>
+</p>
+
+---
+
+## 브랜드 소개 · MiroseV
+
+<table>
+  <tr>
+    <td width="110" align="center">
+      <img src="assets/brand/brand_logo.jpg" alt="MiroseV Brand Logo" width="92" />
+    </td>
+    <td>
+      <b>MiroseV</b> (통칭 <b>Mirose / 미로즈</b> · <i>Mirose Venner, The Gardener of the Poisoned Labyrinth</i>)가 제작·유지보수하는 <b>RisuAI · PocketRisu</b> 전용 고전 독서 테마 2종입니다.<br/>
+      구형 모바일(iPhone/iPad Safari·WebKit)과 50~200턴 장문·시뮬레이터 봇 환경에서도 끊김 없이 쾌적하게 읽을 수 있도록 <b>Zero-Lag 2트랙 아키텍처</b>로 설계했습니다.<br/><br/>
+      • 제작자 프로필: <a href="https://github.com/MiroseVenner/">https://github.com/MiroseVenner/</a><br/>
+      • 프로젝트 저장소: <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy">https://github.com/MiroseVenner/MiroseV-BriarStudy</a>
+    </td>
+  </tr>
+</table>
+
+> **지원 환경 안내**: 공식 **RisuAI** (`kwaroran/RisuAI`)와 **PocketRisu** (`PocketRisu/PocketRisu`)만 공식 지원합니다. 비공식 서드파티 포크는 지원하지 않습니다.
+
+---
+
+## 두 가지 테마 구성 (상호 배타 단독 올인원)
+
+> **장미서재(BriarStudy)** 와 **백합 정원(LilyGarden)** 은 서로 독립된 올인원 플러그인이며, **한 번에 하나만** 활성화해 사용합니다. 상대 테마가 이미 설치된 상태에서 전환 설치 시 기존 테마 CSS 마커만 정밀 교체하고 창냄(CNUI) 등 타 CSS는 100% 보존합니다.
+
+| 테마 | 컨셉 · 팔레트 | 올인원 플러그인 (자동 업데이트 고정 경로) |
+| :--- | :--- | :--- |
+| **장미서재 (BriarStudy)** | **밤의 서재** — 칠흑 포레스트 차콜(`#0f1512`/`#171e1b`) · 앤티크 골드 · 붉은 장미 & 밀랍 인장 · AAA 명암비 본문(`#ded8cd`) | [`dist/briarstudy.js`](dist/briarstudy.js) |
+| **백합 정원 (LilyGarden)** | **낮의 정원** — 소프트 세이지 프레임(`#303A34`/`#25312B`) · 따뜻한 아이보리 편지지(`#E6E0D4`) · 백합 4종 장식 · 어두운 상태창 보호 | [`dist/lilygarden.js`](dist/lilygarden.js) |
+
+---
+
+## 빠른 설치 및 네이티브 자동 업데이트 (`//@update-url`)
+
+RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격을 준수합니다. 아래 고정 Raw URL 또는 파일 다운로드로 설치하면 이후 새 버전이 배포될 때 RisuAI / PocketRisu 플러그인 메뉴에서 바로 업데이트할 수 있습니다.
+
+- **장미서재 (BriarStudy) 자동 업데이트 URL**
+  ```text
+  https://raw.githubusercontent.com/MiroseVenner/MiroseV-BriarStudy/main/dist/briarstudy.js
+  ```
+- **백합 정원 (LilyGarden) 자동 업데이트 URL**
+  ```text
+  https://raw.githubusercontent.com/MiroseVenner/MiroseV-BriarStudy/main/dist/lilygarden.js
+  ```
+
+### 설치 순서
+1. 위 두 파일 중 원하는 테마의 `.js` 파일을 내려받거나 URL로 RisuAI / PocketRisu **플러그인(Plugins)** 에 추가합니다.
+2. 설정 메뉴에 나타난 **`장미서재`** 또는 **`백합정원`** 항목을 열어 **2단계 간편 설치 마법사** 또는 상단 **`[✦ 설치 / 업데이트]`** 버튼을 누릅니다.
+3. 저장이 완료되면 브라우저를 새로고침(`F5`)하여 테마를 적용합니다.
+
+---
+
+## 핵심 기능 및 Zero-Lag 설계
+
+<p align="center">
+  <img src="assets/brand/brand_character_header.jpg" alt="MiroseV Character Header" width="100%" />
+</p>
+
+- **Zero-Lag 2트랙 설정 UI**: 옵션을 고르고 로컬 미리보기를 확인하는 동안 DB 읽기/쓰기 및 호스트 DOM IPC를 **0회**로 유지하고, `[변경 설정 일괄 적용]`을 누를 때만 1회 일괄 저장합니다.
+- **시뮬레이터 · 대형 상태창 봇 완전 호환 (`v1.3.7`)**:
+  - 카드 루트 래퍼에 `content-visibility` · `contain` · `overflow: hidden` · `isolation`을 일절 사용하지 않아 상태창 내부 `position: fixed` 모달 가둠 버그를 원천 차단합니다.
+  - 심층 `:not(:where(...))` 역탐색을 제거한 직계 구조 선택자 + `0ms CSS 프리폴드` + Fold-First 가시 카드 전용 병렬 처리로 대형 상태창 봇 전환 렉을 제거했습니다.
+- **창냄(CNUI) 방화벽 & 1클릭 자가복구**: `ICUI12-MANAGED` · `ICUI-FONT` · `CNUI-HTML` 블록과 사용자 커스텀 CSS를 안전하게 격리 보존하며, 마커 손상 시 자동 복구합니다.
+- **턴 표기(`n / m`) & 3색 꽃 책갈피**: 테마별 전용 장미/백합 꽃 책갈피(SVG/PNG 자동 동기화), 좌측/채팅바 햄버거 1클릭 책갈피 확인 직행, 캐릭터·세션 2단 그룹 통합 뷰 및 즉시 이동을 지원합니다.
+- **상태창·삽화 뒤 대사 마크다운 자동 보정**: `<div>`·`<img>`·커스텀 삽화 태그 직후 빈 줄이 사라져 대사 말풍선(`quote2`)이 풀리는 현상을 DB 쓰기 0회로 자동 보정합니다.
+- **프로필 자동 비율 액자 5종 & 모바일 Lite 모드**: `자동 인식`/`풀와이드`/`초상화 액자`/`스플릿`/`숨기기` 5종 모드, 장기 채팅 가리기(최근 2~20개), 상시 플로팅 내비게이터(PocketRisu 내장 버튼 통합 대체), 시스템 폰트/컴팩트 헤더/그림자 경량화 옵션을 제공합니다.
+- **서체 · 장식 · 줄바꿈 맞춤 설정**: `RIDIBatang` · `Pretendard` · `경기천년제목` 조건부 로딩, 초경량 SVG / 회화풍 고화질 PNG / 장식 끄기 3종 선택, 어절/글자 줄바꿈 전환을 지원합니다.
+
+---
+
+## 소스에서 직접 빌드하기
+
+Python 3.10+ 및 Pillow(`pip install pillow`) 환경에서 바로 재빌드할 수 있습니다.
+
+```bash
+python build.py
+```
+
+빌드 산출물:
+- `dist/briarstudy.js`, `dist/lilygarden.js` (네이티브 자동 업데이트용 고정 경로)
+- `dist/BriarStudy_v1.3.7_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/LilyGarden_v1.3.7_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/BriarStudy_v1.3.7_for_RisuAI.zip`, `dist/LilyGarden_v1.3.7_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
+- `dist/SHA256SUMS.txt` (SHA-256 무결성 체크섬)
+
+---
+
+## 라이선스
+
+본 프로젝트에서 제작자가 직접 작성한 코드·문서·SVG/PNG 디자인은 **CC0 1.0 Universal** 로 배포됩니다. 외부 웹폰트(`RIDIBatang`, `Pretendard`, `경기천년제목`), RisuAI/PocketRisu 상표, 참고된 제3자 코드 등은 각 원저작자의 라이선스를 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.
+
+<p align="center">
+  <img src="assets/brand/brand_character.jpg" alt="MiroseV Character Emblem" width="220" /><br/>
+  <sub><b>MiroseV</b> · Mirose Venner, The Gardener of the Poisoned Labyrinth</sub>
+</p>

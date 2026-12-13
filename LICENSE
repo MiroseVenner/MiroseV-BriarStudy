@@ -1,0 +1,23 @@
+# License — CC0 1.0 Universal (Public Domain Dedication)
+
+All original source code, documentation, stylesheets, templates, and SVG/PNG botanical ornaments created by **MiroseV (Mirose Venner)** in this repository are dedicated to the public domain under **CC0 1.0 Universal (CC0 1.0)**.
+
+- Summary: https://creativecommons.org/publicdomain/zero/1.0/
+- Official Legal Code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+To the extent possible under law, the author has waived all copyright and related or neighboring rights to the original works in this repository. You may freely copy, modify, distribute, and perform the work, even for commercial purposes, without asking permission. The work is provided "AS IS" without warranty of any kind.
+
+---
+
+## Third-Party Exclusions & Notices
+
+The CC0 1.0 dedication applies **only** to original works authored by MiroseV and explicitly excludes the following third-party resources, trademarks, and referenced code, each of which remains governed by its own license or trademark rights:
+
+1. **External Webfonts** (loaded via CDN):
+   - **RIDIBatang** (리디바탕) — Ridibooks / Noonnu CDN
+   - **Pretendard** — Kil Hyung-jin (OFL-1.1) / jsDelivr CDN
+   - **GyeonggiMillenniumTitle** (경기천년제목) — Gyeonggi Province / Noonnu CDN
+2. **Trademarks & Host Platforms**:
+   - **RisuAI** (`kwaroran/RisuAI`) and **PocketRisu** (`PocketRisu/PocketRisu`) names, trademarks, and APIs belong to their respective owners.
+3. **Referenced Original Code**:
+   - Any third-party code snippets referenced or adapted retain their respective original authors' rights and licenses.

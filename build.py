@@ -1,0 +1,462 @@
+import base64
+import hashlib
+import json
+import pathlib
+import re
+import sys
+import zipfile
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC = ROOT / "src"
+ASSETS_PNG = ROOT / "assets" / "png"
+ASSETS_BRAND = ROOT / "assets" / "brand"
+BUILD = ROOT / "build"
+DIST = ROOT / "dist"
+FIXED_DIST_KEEP = {"briarstudy.js", "lilygarden.js", "SHA256SUMS.txt"}
+REPO_URL = "https://github.com/MiroseVenner/MiroseV-BriarStudy"
+RAW_DIST_BASE = "https://raw.githubusercontent.com/MiroseVenner/MiroseV-BriarStudy/main/dist"
+
+sys.path.insert(0, str(SRC))
+from ornaments_svg import (  # noqa: E402
+    get_briar_bookmark_svgs,
+    get_briar_svgs,
+    get_lily_bookmark_svgs,
+    get_lily_svgs,
+)
+
+VERSION = "1.3.7"
+VERSION_US = VERSION.replace(".", "_")
+
+FONT_IMPORT = '@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css");'
+FONT_FACE_CSS = '@font-face{font-family:"RIDIBatang";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}'
+GYEONGGI_FONT_FACE_CSS = (
+    '@font-face{font-family:"GyeonggiMillenniumTitle";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Title_Medium.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}'
+    '@font-face{font-family:"GyeonggiMillenniumTitle";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Title_Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}'
+)
+
+NONE_ORNAMENT_CSS = ".briar-ornaments,.rose-corner{display:none!important}"
+WORD_BREAK_NORMAL_CSS = ":root{--bs-word-break:normal}"
+LITE_EFFECTS_CSS = (
+    '.study-card,.text-scroll-area mark[risu-mark="quote2"],.bs-nav-bar,[x-bs-nav-owner],[x-bs-float-nav],[x-bs-pr-nav="1"],[x-bs-fold-banner],[x-bs-bm-pop],'
+    ':is(.fixed.z-50.bg-darkbg.border-darkborderc.p-4.items-start,.right-2.bottom-16.p-5.bg-darkbg.flex-col.gap-3.rounded-md,[data-slot="dropdown-menu-content"]),'
+    ':is([data-dialog-content],[data-alert-dialog-content],.bg-darkbg.p-4.break-any.rounded-md),'
+    '[data-sonner-toaster] [data-sonner-toast][data-styled="true"]{box-shadow:none!important}'
+    '.rs-sidebar div[class~="left-[-4px]"][class~="h-[20px]!"],.bs-nav-btn,[x-bs-action],[x-bs-float-nav] button,[x-bs-pr-nav="1"]>button,[x-bs-fold-banner] [x-bs-fold-act]{animation:none!important;transition:none!important}'
+)
+LITE_HEADER_CSS = (
+    ".image-header{height:300px!important;min-height:220px!important;max-height:340px!important}"
+    ".fade-overlay{height:105px!important}"
+    "@media (max-width:699px){.image-header{height:210px!important;min-height:170px!important;max-height:240px!important}.fade-overlay{height:84px!important}}"
+)
+LITE_FONT_CSS = (
+    ':root{--font-main:"AppleMyungjo","Apple 명조","HCR Batang","Batang","바탕","Noto Serif CJK KR","Noto Serif KR","NanumMyeongjo",serif;'
+    '--font-heading:"AppleMyungjo","Apple 명조","HCR Batang","Batang","바탕","Noto Serif CJK KR","Noto Serif KR","NanumMyeongjo",serif;'
+    '--font-ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif}'
+)
+
+
+def clean_stale_dist_files() -> None:
+    if not DIST.exists():
+        return
+    removed = []
+    for p in DIST.iterdir():
+        if p.is_file() and p.name not in FIXED_DIST_KEEP and f"_v{VERSION}" not in p.name:
+            p.unlink()
+            removed.append(p.name)
+    if removed:
+        print(f"[build] Cleaned stale dist files (latest-only v{VERSION}): {', '.join(removed)}")
+
+
+def load_brand_embed_assets() -> dict[str, str]:
+    logo_path = ASSETS_BRAND / "embed_logo.webp"
+    banner_path = ASSETS_BRAND / "embed_banner.webp"
+    for p, max_kb in ((logo_path, 8), (banner_path, 35)):
+        if not p.exists():
+            raise RuntimeError(f"Missing brand embed asset: {p}")
+        if p.stat().st_size > max_kb * 1024:
+            raise RuntimeError(f"Brand embed asset {p.name} ({p.stat().st_size} B) exceeds {max_kb}KB limit!")
+    logo_b64 = base64.b64encode(logo_path.read_bytes()).decode("ascii")
+    banner_b64 = base64.b64encode(banner_path.read_bytes()).decode("ascii")
+    total_b64 = len(logo_b64) + len(banner_b64)
+    if total_b64 > 55 * 1024:
+        raise RuntimeError(f"Combined brand embed Base64 ({total_b64} B) exceeds 55KB limit!")
+    print(f"[build] Verified MiroseV brand embed assets: total Base64 = {total_b64:,} bytes ({total_b64/1024:.1f} KB)")
+    return {
+        "logo": f"data:image/webp;base64,{logo_b64}",
+        "banner": f"data:image/webp;base64,{banner_b64}",
+    }
+
+
+def assert_version_within_500_bytes(js_text: str, label: str) -> None:
+    head = js_text.encode("utf-8")[:500]
+    needle = f"//@version {VERSION}".encode("utf-8")
+    idx = head.find(needle)
+    if idx < 0:
+        raise RuntimeError(f"{label}: //@version {VERSION} not found within first 500 UTF-8 bytes!")
+    print(f"[build] Verified 500B loader limit ({label}): //@version at byte {idx}..{idx + len(needle)}")
+
+
+def load_png_group(mapping: dict[str, str], label: str, max_kb: int) -> dict[str, str]:
+    total_b64 = 0
+    uris = {}
+    for key, fname in mapping.items():
+        p = ASSETS_PNG / fname
+        if not p.exists():
+            raise RuntimeError(f"Missing PNG asset: {p}")
+        with Image.open(p) as im:
+            if im.mode not in ("RGBA", "P"):
+                raise RuntimeError(f"PNG {fname} must have transparency (RGBA or P), got {im.mode}")
+        b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+        total_b64 += len(b64)
+        uris[key] = f"data:image/png;base64,{b64}"
+    if total_b64 > max_kb * 1024:
+        raise RuntimeError(f"{label} PNG Base64 total {total_b64} exceeds {max_kb}KB limit!")
+    print(f"[build] Verified {label} PNG assets ({len(mapping)}): total Base64 = {total_b64:,} bytes ({total_b64/1024:.1f} KB)")
+    return uris
+
+
+def make_ornament_vars_css(uris: dict[str, str], quoted: bool = False) -> str:
+    def wrap(u: str) -> str:
+        return u if quoted else f'"{u}"'
+
+    return (
+        f":root{{--bs-img-rose:url({wrap(uris['rose'])});"
+        f"--bs-img-vine-user:url({wrap(uris['vine_user'])});"
+        f"--bs-img-seal:url({wrap(uris['seal'])});"
+        f"--bs-img-vine-br:url({wrap(uris['vine_br'])})}}"
+    )
+
+
+def make_bm_vars_css(bm_uris: dict[str, str], quoted: bool = False) -> str:
+    def wrap(u: str) -> str:
+        return u if quoted else f'"{u}"'
+
+    return (
+        f":root{{--bs-bm-red:url({wrap(bm_uris['red'])});"
+        f"--bs-bm-gray:url({wrap(bm_uris['gray'])});"
+        f"--bs-bm-navy:url({wrap(bm_uris['navy'])})}}"
+    )
+
+
+def render_plugin(tpl_path: pathlib.Path, replacements: dict[str, str]) -> str:
+    js = tpl_path.read_text(encoding="utf-8")
+    for k, v in replacements.items():
+        if k not in js:
+            raise RuntimeError(f"Missing placeholder {k} in {tpl_path.name}")
+        js = js.replace(k, v)
+    return js
+
+
+def make_css_header(marker_title: str, art_label: str) -> str:
+    return (
+        "/* ==========================================================================\n"
+        f" * {marker_title} v{VERSION} by MiroseV — Custom CSS ({art_label}, Minified)\n"
+        f" * - Project: {REPO_URL}\n"
+        " * - Zero-Lag Core + O(1) Attribute Selectors + 5-Mode Portrait Frame + Bookmarks\n"
+        " * - Webfonts: RIDIBatang (본문) + Pretendard (UI)\n"
+        " * - License: CC0 1.0 Universal (excluding third-party fonts & original code)\n"
+        " * ========================================================================== */\n"
+    )
+
+
+def make_css_footer(marker_title: str, art_label: str) -> str:
+    return f"\n/* END — {marker_title} v{VERSION} by MiroseV ({art_label}) */\n"
+
+
+def build():
+    manual_dir = BUILD / "manual"
+    plugin_dir = BUILD / "plugin"
+    for d in (manual_dir, plugin_dir, DIST):
+        d.mkdir(parents=True, exist_ok=True)
+    clean_stale_dist_files()
+
+    core_css = (SRC / "v1_1_3_core.css").read_text(encoding="utf-8").strip()
+    briar_theme_css = (SRC / "v1_1_3_briar_theme.css").read_text(encoding="utf-8").strip()
+    lily_theme_css = (SRC / "v1_1_3_lily_theme.css").read_text(encoding="utf-8").strip()
+
+    briar_svgs = get_briar_svgs()
+    lily_svgs = get_lily_svgs()
+    briar_bm_svgs = get_briar_bookmark_svgs()
+    lily_bm_svgs = get_lily_bookmark_svgs()
+
+    briar_pngs = load_png_group(
+        {
+            "rose": "rose-corner-char.png",
+            "vine_user": "vine-corner-user.png",
+            "seal": "wax-seal-bl.png",
+            "vine_br": "vine-corner-br.png",
+        },
+        "BriarStudy",
+        max_kb=45,
+    )
+    lily_pngs = load_png_group(
+        {
+            "rose": "lily-corner-char.png",
+            "vine_user": "lily-vine-user.png",
+            "seal": "lily-seal-bl.png",
+            "vine_br": "lily-vine-br.png",
+        },
+        "LilyGarden",
+        max_kb=45,
+    )
+    briar_bm_pngs = load_png_group(
+        {"red": "bookmark-briar-red.png", "gray": "bookmark-briar-gray.png", "navy": "bookmark-briar-navy.png"},
+        "BriarBookmarks",
+        max_kb=12,
+    )
+    lily_bm_pngs = load_png_group(
+        {"red": "bookmark-lily-red.png", "gray": "bookmark-lily-gray.png", "navy": "bookmark-lily-navy.png"},
+        "LilyBookmarks",
+        max_kb=12,
+    )
+    icon_pngs = load_png_group(
+        {"briar": "icon-rose-petal.png", "lily": "icon-lily-crest.png"},
+        "MenuIcons",
+        max_kb=10,
+    )
+    brand_embeds = load_brand_embed_assets()
+
+    briar_svg_vars = make_ornament_vars_css(briar_svgs, quoted=True)
+    briar_png_vars = make_ornament_vars_css(briar_pngs, quoted=False)
+    lily_svg_vars = make_ornament_vars_css(lily_svgs, quoted=True)
+    lily_png_vars = make_ornament_vars_css(lily_pngs, quoted=False)
+    briar_bm_svg_vars = make_bm_vars_css(briar_bm_svgs, quoted=True)
+    briar_bm_png_vars = make_bm_vars_css(briar_bm_pngs, quoted=False)
+    lily_bm_svg_vars = make_bm_vars_css(lily_bm_svgs, quoted=True)
+    lily_bm_png_vars = make_bm_vars_css(lily_bm_pngs, quoted=False)
+
+    html_tpl = (SRC / "v1_1_3_template.html").read_text(encoding="utf-8")
+    html_tpl = re.sub(
+        r"(<!--\s*장미서재·백합정원\(BriarStudy & LilyGarden\)\s+)v[\d.]+(\s+by MiroseV\s+—\s+(?:BEGIN|END)\s*-->)",
+        rf"\1v{VERSION}\2",
+        html_tpl,
+    )
+    nav_js = (
+        (SRC / "v1_1_3_navigator.js")
+        .read_text(encoding="utf-8")
+        .replace("__VERSION_JSON__", json.dumps(VERSION, ensure_ascii=False))
+        .replace("__VERSION__", VERSION)
+        .replace("__BM_NAV_VARS_CSS__", json.dumps(briar_bm_svg_vars, ensure_ascii=False))
+    )
+    assert_version_within_500_bytes(nav_js, f"briarstudy_navigator_v{VERSION}.js")
+    briar_cs = json.loads((SRC / "BriarStudy_v1.1_colorScheme.json").read_text(encoding="utf-8"))
+    lily_cs = json.loads((SRC / "LilyGarden_v1.1.1_colorScheme.json").read_text(encoding="utf-8"))
+
+    nav_fname = f"briarstudy_navigator_v{VERSION}.js"
+    tpl_fname = f"briarstudy_v{VERSION_US}_template.html"
+    (manual_dir / tpl_fname).write_text(html_tpl, encoding="utf-8")
+    (manual_dir / nav_fname).write_text(nav_js, encoding="utf-8")
+
+    themes = [
+        {
+            "slug": "BriarStudy",
+            "plugin_name": "briar_study_theme",
+            "display_name": f"장미서재(BriarStudy) 올인원 테마 v{VERSION} by MiroseV",
+            "fixed_js": "briarstudy.js",
+            "update_url": f"{RAW_DIST_BASE}/briarstudy.js",
+            "marker_title": "장미서재(BriarStudy)",
+            "desc": f"장미서재(BriarStudy) v{VERSION} by MiroseV — 단독 올인원 테마, Zero-Lag 2트랙 UI, 1줄 메뉴 상태 배지, 창냄(CNUI) 공존·자가복구, 상태창·삽화 뒤 대사 마크다운 자동 보정, 턴 표기·3색 책갈피, 프로필 자동 액자 5종, PocketRisu 통합 내비게이터",
+            "title": "BriarStudy (장미서재)",
+            "theme_css": briar_theme_css,
+            "svg_vars": briar_svg_vars,
+            "png_vars": briar_png_vars,
+            "bm_svg_vars": briar_bm_svg_vars,
+            "bm_png_vars": briar_bm_png_vars,
+            "cs": briar_cs,
+            "icon_uri": icon_pngs["briar"],
+            "preset": {
+                "logTag": "BriarStudy",
+                "markerTitle": "장미서재(BriarStudy)",
+                "titleKo": "장미서재 (BriarStudy)",
+                "subtitleKo": "칠흑 숲과 붉은 장미의 고전 서재",
+                "menuId": "briar-study-theme-settings",
+                "menuLabel": "장미서재",
+                "anchorKey": "bs_menu_anchor",
+                "badgeAttr": "x-bs-menu-badge",
+                "badgeStateAttr": "x-bs-menu-state",
+                "storageCfg": "briarstudy.config.v1",
+                "storageBackup": "briarstudy.themeBackup.v1",
+                "storageBm": "briarstudy.bookmarks.v1",
+                "markerPrefix": "BRIARSTUDY",
+                "siblingMarkerPrefix": "LILYGARDEN",
+                "siblingTitleKo": "백합 정원 (LilyGarden)",
+                "siblingAnchorKey": "lg_menu_anchor",
+                "navBg": "#171e1b",
+                "navSurface": "#1f2823",
+                "navBorder": "rgba(158,139,105,0.44)",
+                "navSep": "rgba(158,139,105,0.22)",
+                "navText": "#ded8cd",
+                "navAccent": "#c8b6a4",
+                "navMuted": "#a8a092",
+                "navToggle": "#cfa058",
+                "uiBg": "#0f1512",
+                "uiCard": "#171e1b",
+                "uiSurface": "#1f2823",
+                "uiSelected": "#2b3d33",
+                "uiBorder": "rgba(158,139,105,0.42)",
+                "uiSep": "rgba(158,139,105,0.22)",
+                "uiTitle": "#f1dbcc",
+                "uiText": "#ebe5d9",
+                "uiMuted": "#c7bba8",
+                "uiAccent": "#dfc292",
+                "uiPrimary": "#8c4b57",
+                "uiPrimaryHover": "#a35b68",
+                "uiCrestBg": "rgba(140,75,87,0.24)",
+                "pvBg": "#171e1b",
+                "pvBorder": "rgba(158,139,105,0.42)",
+                "pvHeaderBg": "linear-gradient(135deg,#243129 0%,#171e1b 65%,#2b1d21 100%)",
+                "pvName": "#f1dbcc",
+                "pvText": "#ded8cd",
+                "pvQ2Bg": "rgba(43,61,51,0.44)",
+                "pvQ2Border": "#a35b68",
+                "pvQ2Text": "#f3e2d4",
+                "pvQ1Border": "rgba(158,139,105,0.45)",
+                "pvQ1Text": "#c3b0a0",
+                "pvSampleName": "서재의 기록관",
+            },
+        },
+        {
+            "slug": "LilyGarden",
+            "plugin_name": "lily_garden_theme",
+            "display_name": f"백합 정원(LilyGarden) 올인원 테마 v{VERSION} by MiroseV",
+            "fixed_js": "lilygarden.js",
+            "update_url": f"{RAW_DIST_BASE}/lilygarden.js",
+            "marker_title": "백합 정원(LilyGarden)",
+            "desc": f"백합 정원(LilyGarden) v{VERSION} by MiroseV — 세이지 정원 & 아이보리 편지지 단독 올인원 테마, Zero-Lag 2트랙 UI, 1줄 메뉴 상태 배지, 창냄(CNUI) 공존·자가복구, 상태창·삽화 뒤 대사 마크다운 자동 보정, 턴 표기·3색 책갈피, 프로필 자동 액자 5종, PocketRisu 통합 내비게이터",
+            "title": "LilyGarden (백합 정원)",
+            "theme_css": lily_theme_css,
+            "svg_vars": lily_svg_vars,
+            "png_vars": lily_png_vars,
+            "bm_svg_vars": lily_bm_svg_vars,
+            "bm_png_vars": lily_bm_png_vars,
+            "cs": lily_cs,
+            "icon_uri": icon_pngs["lily"],
+            "preset": {
+                "logTag": "LilyGarden",
+                "markerTitle": "백합 정원(LilyGarden)",
+                "titleKo": "백합 정원 (LilyGarden)",
+                "subtitleKo": "세이지 정원 프레임과 아이보리 편지지",
+                "menuId": "lily-garden-theme-settings",
+                "menuLabel": "백합정원",
+                "anchorKey": "lg_menu_anchor",
+                "badgeAttr": "x-lg-menu-badge",
+                "badgeStateAttr": "x-lg-menu-state",
+                "storageCfg": "lilygarden.config.v1",
+                "storageBackup": "lilygarden.themeBackup.v1",
+                "storageBm": "lilygarden.bookmarks.v1",
+                "markerPrefix": "LILYGARDEN",
+                "siblingMarkerPrefix": "BRIARSTUDY",
+                "siblingTitleKo": "장미서재 (BriarStudy)",
+                "siblingAnchorKey": "bs_menu_anchor",
+                "navBg": "#303A34",
+                "navSurface": "#36423B",
+                "navBorder": "rgba(148,169,154,0.46)",
+                "navSep": "rgba(148,169,154,0.22)",
+                "navText": "#DCE3DC",
+                "navAccent": "#A6CFB5",
+                "navMuted": "#B7C4BA",
+                "navToggle": "#C4A86D",
+                "uiBg": "#25312B",
+                "uiCard": "#303A34",
+                "uiSurface": "#36423B",
+                "uiSelected": "#35483E",
+                "uiBorder": "rgba(148,169,154,0.42)",
+                "uiSep": "rgba(148,169,154,0.22)",
+                "uiTitle": "#E6E0D4",
+                "uiText": "#E4EAE4",
+                "uiMuted": "#C2CFC5",
+                "uiAccent": "#D4B87E",
+                "uiPrimary": "#345743",
+                "uiPrimaryHover": "#416d54",
+                "uiCrestBg": "rgba(196,168,109,0.22)",
+                "pvBg": "#E6E0D4",
+                "pvBorder": "rgba(148,169,154,0.52)",
+                "pvHeaderBg": "linear-gradient(135deg,#3a4a40 0%,#303A34 65%,#445649 100%)",
+                "pvName": "#F4EFE6",
+                "pvText": "#28231A",
+                "pvQ2Bg": "rgba(52,87,67,0.11)",
+                "pvQ2Border": "#345743",
+                "pvQ2Text": "#1E3327",
+                "pvQ1Border": "rgba(128,113,86,0.42)",
+                "pvQ1Text": "#5A5243",
+                "pvSampleName": "정원의 기록관",
+            },
+        },
+    ]
+
+    for th in themes:
+        slug = th["slug"]
+        svg_css_fname = f"{slug}_v{VERSION}.css"
+        png_css_fname = f"{slug}_v{VERSION}_PNG.css"
+        cs_fname = f"{slug}_v{VERSION}_colorScheme.json"
+
+        svg_css = f"{make_css_header(th['marker_title'], 'SVG Vector')}{FONT_IMPORT}{th['theme_css']}{th['svg_vars']}{th['bm_svg_vars']}{FONT_FACE_CSS}{core_css}{make_css_footer(th['marker_title'], 'SVG Vector')}"
+        png_css = f"{make_css_header(th['marker_title'], 'PNG Artwork')}{FONT_IMPORT}{th['theme_css']}{th['png_vars']}{th['bm_png_vars']}{FONT_FACE_CSS}{core_css}{make_css_footer(th['marker_title'], 'PNG Artwork')}"
+
+        (manual_dir / svg_css_fname).write_text(svg_css, encoding="utf-8")
+        (manual_dir / png_css_fname).write_text(png_css, encoding="utf-8")
+        (manual_dir / cs_fname).write_text(json.dumps(th["cs"], ensure_ascii=False), encoding="utf-8")
+
+        plugin_js = render_plugin(
+            SRC / "v1_1_3_plugin_template.js",
+            {
+                "__PLUGIN_NAME__": th["plugin_name"],
+                "__PLUGIN_DISPLAY_NAME__": th["display_name"],
+                "__UPDATE_URL__": th["update_url"],
+                "__PLUGIN_DESC__": th["desc"],
+                "__VERSION_JSON__": json.dumps(VERSION, ensure_ascii=False),
+                "__VERSION__": VERSION,
+                "__THEME_PRESET__": json.dumps(th["preset"], ensure_ascii=False),
+                "__FONT_IMPORT__": json.dumps(FONT_IMPORT, ensure_ascii=False),
+                "__FONT_FACE_CSS__": json.dumps(FONT_FACE_CSS, ensure_ascii=False),
+                "__GYEONGGI_FONT_FACE_CSS__": json.dumps(GYEONGGI_FONT_FACE_CSS, ensure_ascii=False),
+                "__THEME_VARS_CSS__": json.dumps(th["theme_css"], ensure_ascii=False),
+                "__CORE_CSS__": json.dumps(core_css, ensure_ascii=False),
+                "__SVG_VARS_CSS__": json.dumps(th["svg_vars"], ensure_ascii=False),
+                "__PNG_VARS_CSS__": json.dumps(th["png_vars"], ensure_ascii=False),
+                "__BM_SVG_VARS_CSS__": json.dumps(th["bm_svg_vars"], ensure_ascii=False),
+                "__BM_PNG_VARS_CSS__": json.dumps(th["bm_png_vars"], ensure_ascii=False),
+                "__NONE_ORNAMENT_CSS__": json.dumps(NONE_ORNAMENT_CSS, ensure_ascii=False),
+                "__WORD_BREAK_NORMAL_CSS__": json.dumps(WORD_BREAK_NORMAL_CSS, ensure_ascii=False),
+                "__LITE_EFFECTS_CSS__": json.dumps(LITE_EFFECTS_CSS, ensure_ascii=False),
+                "__LITE_HEADER_CSS__": json.dumps(LITE_HEADER_CSS, ensure_ascii=False),
+                "__LITE_FONT_CSS__": json.dumps(LITE_FONT_CSS, ensure_ascii=False),
+                "__BUNDLED_HTML__": json.dumps(html_tpl, ensure_ascii=False),
+                "__BUNDLED_COLOR_SCHEME__": json.dumps(th["cs"], ensure_ascii=False),
+                "__MENU_ICON_DATA_URI__": json.dumps(th["icon_uri"], ensure_ascii=False),
+                "__BRAND_LOGO_DATA_URI__": json.dumps(brand_embeds["logo"], ensure_ascii=False),
+                "__BRAND_BANNER_DATA_URI__": json.dumps(brand_embeds["banner"], ensure_ascii=False),
+            },
+        )
+        assert_version_within_500_bytes(plugin_js, th["fixed_js"])
+
+        plugin_fname = f"{slug}_v{VERSION}_for_RisuAI_theme_All_in_One_Plugin.js"
+        (plugin_dir / plugin_fname).write_text(plugin_js, encoding="utf-8")
+        (DIST / plugin_fname).write_text(plugin_js, encoding="utf-8")
+        (DIST / th["fixed_js"]).write_text(plugin_js, encoding="utf-8")
+
+        manual_zip = DIST / f"{slug}_v{VERSION}_for_RisuAI.zip"
+        with zipfile.ZipFile(manual_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            for fname in (svg_css_fname, png_css_fname, tpl_fname, cs_fname, nav_fname):
+                zf.write(manual_dir / fname, arcname=fname)
+
+        plugin_zip = DIST / f"{slug}_v{VERSION}_for_RisuAI_theme_All_in_One_Plugin.zip"
+        with zipfile.ZipFile(plugin_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            zf.write(plugin_dir / plugin_fname, arcname=plugin_fname)
+
+        print(f"[build] {slug} v{VERSION} CSS (SVG/PNG): {len(svg_css):,} / {len(png_css):,} bytes")
+        print(f"[build] {slug} v{VERSION} Plugin JS:     {len(plugin_js):,} bytes (fixed: {th['fixed_js']})")
+        print(f"[build] Packaged: {manual_zip.name} ({manual_zip.stat().st_size:,} B), {plugin_zip.name} ({plugin_zip.stat().st_size:,} B)")
+
+    sha_lines = []
+    for p in sorted(DIST.iterdir(), key=lambda x: x.name.lower()):
+        if p.is_file() and p.name != "SHA256SUMS.txt":
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            sha_lines.append(f"{digest}  {p.name}")
+    (DIST / "SHA256SUMS.txt").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
+    print(f"[build] Wrote SHA256SUMS.txt ({len(sha_lines)} entries)")
+
+
+if __name__ == "__main__":
+    build()

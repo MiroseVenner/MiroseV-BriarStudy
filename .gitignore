@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+AGENTS.md
+archive_v1.5_frozen/
+참고 자료/
+docs/POSTMORTEM*
+build/
+releases/
+verify.py
+assets/raw_sources.json
+assets/ornaments_contact_sheet*.png
+
+# Ignore versioned archives & zips in dist/, but ALWAYS track fixed auto-update JS & checksums
+dist/*
+!dist/briarstudy.js
+!dist/lilygarden.js
+!dist/SHA256SUMS.txt
