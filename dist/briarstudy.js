@@ -1,11 +1,11 @@
 //@name briar_study_theme
-//@display-name 장미서재(BriarStudy) 올인원 테마 v1.3.7 by MiroseV
+//@display-name 장미서재(BriarStudy) 올인원 테마 v1.4.0 by MiroseV
 //@api 3.0
-//@version 1.3.7
+//@version 1.4.0
 //@update-url https://raw.githubusercontent.com/MiroseVenner/MiroseV-BriarStudy/main/dist/briarstudy.js
 //@link https://github.com/MiroseVenner/MiroseV-BriarStudy MiroseV GitHub
 //@link https://github.com/MiroseVenner/ MiroseV
-//@description 장미서재(BriarStudy) v1.3.7 by MiroseV — 단독 올인원 테마, Zero-Lag 2트랙 UI, 1줄 메뉴 상태 배지, 창냄(CNUI) 공존·자가복구, 상태창·삽화 뒤 대사 마크다운 자동 보정, 턴 표기·3색 책갈피, 프로필 자동 액자 5종, PocketRisu 통합 내비게이터
+//@description 장미서재(BriarStudy) v1.4.0 by MiroseV — 단독 올인원 테마, Zero-Lag 2트랙 UI, 1줄 메뉴 상태 배지, 창냄(CNUI) 공존·자가복구, 상태창·삽화 뒤 대사 마크다운 자동 보정, 턴 표기·3색 책갈피, 프로필 자동 액자 5종, PocketRisu 통합 내비게이터
 // Author: MiroseV (Mirose Venner, The Gardener of the Poisoned Labyrinth)
 
 (async () => {
@@ -17,8 +17,8 @@
     return;
   }
 
-  const PRESET = {"logTag": "BriarStudy", "markerTitle": "장미서재(BriarStudy)", "titleKo": "장미서재 (BriarStudy)", "subtitleKo": "칠흑 숲과 붉은 장미의 고전 서재", "menuId": "briar-study-theme-settings", "menuLabel": "장미서재", "anchorKey": "bs_menu_anchor", "badgeAttr": "x-bs-menu-badge", "badgeStateAttr": "x-bs-menu-state", "storageCfg": "briarstudy.config.v1", "storageBackup": "briarstudy.themeBackup.v1", "storageBm": "briarstudy.bookmarks.v1", "markerPrefix": "BRIARSTUDY", "siblingMarkerPrefix": "LILYGARDEN", "siblingTitleKo": "백합 정원 (LilyGarden)", "siblingAnchorKey": "lg_menu_anchor", "navBg": "#171e1b", "navSurface": "#1f2823", "navBorder": "rgba(158,139,105,0.44)", "navSep": "rgba(158,139,105,0.22)", "navText": "#ded8cd", "navAccent": "#c8b6a4", "navMuted": "#a8a092", "navToggle": "#cfa058", "uiBg": "#0f1512", "uiCard": "#171e1b", "uiSurface": "#1f2823", "uiSelected": "#2b3d33", "uiBorder": "rgba(158,139,105,0.42)", "uiSep": "rgba(158,139,105,0.22)", "uiTitle": "#f1dbcc", "uiText": "#ebe5d9", "uiMuted": "#c7bba8", "uiAccent": "#dfc292", "uiPrimary": "#8c4b57", "uiPrimaryHover": "#a35b68", "uiCrestBg": "rgba(140,75,87,0.24)", "pvBg": "#171e1b", "pvBorder": "rgba(158,139,105,0.42)", "pvHeaderBg": "linear-gradient(135deg,#243129 0%,#171e1b 65%,#2b1d21 100%)", "pvName": "#f1dbcc", "pvText": "#ded8cd", "pvQ2Bg": "rgba(43,61,51,0.44)", "pvQ2Border": "#a35b68", "pvQ2Text": "#f3e2d4", "pvQ1Border": "rgba(158,139,105,0.45)", "pvQ1Text": "#c3b0a0", "pvSampleName": "서재의 기록관"};
-  const VERSION = "1.3.7";
+  const PRESET = {"logTag": "BriarStudy", "markerTitle": "장미서재(BriarStudy)", "titleKo": "장미서재 (BriarStudy)", "subtitleKo": "칠흑 숲과 붉은 장미의 고전 서재", "menuId": "briar-study-theme-settings", "menuLabel": "장미서재", "anchorKey": "bs_menu_anchor", "badgeAttr": "x-bs-menu-badge", "badgeStateAttr": "x-bs-menu-state", "storageCfg": "briarstudy.config.v1", "storageBackup": "briarstudy.themeBackup.v1", "storageBm": "briarstudy.bookmarks.v1", "markerPrefix": "BRIARSTUDY", "siblingMarkerPrefix": "LILYGARDEN", "siblingTitleKo": "백합 정원 (LilyGarden)", "siblingAnchorKey": "lg_menu_anchor", "navBg": "#171e1b", "navSurface": "#1f2823", "navBorder": "rgba(158,139,105,0.44)", "navSep": "rgba(158,139,105,0.22)", "navText": "#ded8cd", "navAccent": "#c8b6a4", "navMuted": "#a8a092", "navToggle": "#cfa058", "uiTheme": {"bg": "#0F1512", "overlayBg": "rgba(6, 10, 8, 0.88)", "surface": "#171E1B", "surfaceAlt": "#1F2823", "surfaceElevated": "#25302B", "surfaceHover": "#2B3A32", "insetBg": "#1C2420", "selectBg": "#25302B", "selectHover": "#2B3A32", "border": "rgba(158, 139, 105, 0.28)", "outlineBorder": "rgba(158, 139, 105, 0.44)", "accent": "#6D604B", "accentHover": "#7E6F58", "accentText": "#F5F1EA", "accentBright": "#9E8B69", "whiteBtnBg": "#BFB5A5", "whiteBtnText": "#121815", "textPrimary": "#D9D3C8", "textSecondary": "#ABA090", "textMuted": "#968F80", "switchTrackOff": "#36423B", "switchKnob": "#D9D3C8", "switchKnobOn": "#E8E1D6", "danger": "#A65E64", "dangerBg": "#25181A", "dangerBorder": "#6E3E43", "dangerText": "#D8A8AE", "warn": "#A88B56", "warnBg": "#241F15", "warnBorder": "#635232", "warnText": "#D9D0BE", "okBg": "#1B2821", "okBorder": "#4B6452", "okText": "#CBD3CA", "posCardBg": "#131A17", "posCardHover": "#1F2823", "posCardActive": "#25302B", "posThumbBg": "#202B25", "posThumbActiveBg": "#2B3A32", "fontFamily": "\"Pretendard\", -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Noto Sans KR\", system-ui, \"Segoe UI\", sans-serif"}, "pvBg": "#171e1b", "pvBorder": "rgba(158,139,105,0.42)", "pvHeaderBg": "linear-gradient(135deg,#243129 0%,#171e1b 65%,#2b1d21 100%)", "pvName": "#f1dbcc", "pvText": "#ded8cd", "pvQ2Bg": "rgba(43,61,51,0.44)", "pvQ2Border": "#a35b68", "pvQ2Text": "#f3e2d4", "pvQ1Border": "rgba(158,139,105,0.45)", "pvQ1Text": "#c3b0a0", "pvSampleName": "서재의 기록관"};
+  const VERSION = "1.4.0";
   const MENU_ID = PRESET.menuId;
   const BTN_HAMBURGER_ID = `${MENU_ID}-bm-hamburger`;
   const BTN_CHAT_ID = `${MENU_ID}-bm-chat`;
@@ -68,7 +68,7 @@
   const LITE_EFFECTS_CSS = ".study-card,.text-scroll-area mark[risu-mark=\"quote2\"],.bs-nav-bar,[x-bs-nav-owner],[x-bs-float-nav],[x-bs-pr-nav=\"1\"],[x-bs-fold-banner],[x-bs-bm-pop],:is(.fixed.z-50.bg-darkbg.border-darkborderc.p-4.items-start,.right-2.bottom-16.p-5.bg-darkbg.flex-col.gap-3.rounded-md,[data-slot=\"dropdown-menu-content\"]),:is([data-dialog-content],[data-alert-dialog-content],.bg-darkbg.p-4.break-any.rounded-md),[data-sonner-toaster] [data-sonner-toast][data-styled=\"true\"]{box-shadow:none!important}.rs-sidebar div[class~=\"left-[-4px]\"][class~=\"h-[20px]!\"],.bs-nav-btn,[x-bs-action],[x-bs-float-nav] button,[x-bs-pr-nav=\"1\"]>button,[x-bs-fold-banner] [x-bs-fold-act]{animation:none!important;transition:none!important}";
   const LITE_HEADER_CSS = ".image-header{height:300px!important;min-height:220px!important;max-height:340px!important}.fade-overlay{height:105px!important}@media (max-width:699px){.image-header{height:210px!important;min-height:170px!important;max-height:240px!important}.fade-overlay{height:84px!important}}";
   const LITE_FONT_CSS = ":root{--font-main:\"AppleMyungjo\",\"Apple 명조\",\"HCR Batang\",\"Batang\",\"바탕\",\"Noto Serif CJK KR\",\"Noto Serif KR\",\"NanumMyeongjo\",serif;--font-heading:\"AppleMyungjo\",\"Apple 명조\",\"HCR Batang\",\"Batang\",\"바탕\",\"Noto Serif CJK KR\",\"Noto Serif KR\",\"NanumMyeongjo\",serif;--font-ui:-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",system-ui,\"Segoe UI\",Roboto,sans-serif}";
-  const BUNDLED_HTML = "<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v1.3.7 by MiroseV — BEGIN -->\n<div class=\"briar-study vertical-mode {{#if {{equal::{{role}}::char}} }}role-char{{/if}}{{#if {{not_equal::{{role}}::char}} }}role-user{{/if}}\">\n  <div class=\"briar-ornaments\" aria-hidden=\"true\">\n    <div class=\"leaflet b1\"></div><div class=\"leaflet b2\"></div>\n    <div class=\"briar-seal-bl\"></div><div class=\"briar-vine-br\"></div>\n  </div>\n  <div class=\"rose-corner\" aria-hidden=\"true\"></div>\n  <div class=\"study-card\">\n    <div class=\"image-header\">\n      <div class=\"full-image-frame\"><risuicon></risuicon></div>\n      <div class=\"fade-overlay\"></div>\n      <div class=\"floating-name\">\n        <div class=\"profile-name\">{{#if {{equal::{{role}}::char}} }}{{char}}{{/if}}{{#if {{not_equal::{{role}}::char}} }}{{user}}{{/if}}</div>\n        <div class=\"deco-line\"></div>\n      </div>\n    </div>\n    <div class=\"content-body\">\n      <div class=\"footer-trim\" aria-hidden=\"true\">\n        <div class=\"trim-stripe stripe-a\"></div><div class=\"trim-stripe stripe-b\"></div><div class=\"trim-stripe stripe-c\"></div>\n      </div>\n      <div class=\"text-scroll-area\"><risutextbox></risutextbox></div>\n      <div class=\"control-bar\">\n        <div class=\"info-group\"><risugeninfo></risugeninfo></div>\n        <div class=\"button-group\"><risubuttons></risubuttons></div>\n      </div>\n    </div>\n  </div>\n</div>\n<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v1.3.7 by MiroseV — END -->\n";
+  const BUNDLED_HTML = "<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v1.4.0 by MiroseV — BEGIN -->\n<div class=\"briar-study vertical-mode {{#if {{equal::{{role}}::char}} }}role-char{{/if}}{{#if {{not_equal::{{role}}::char}} }}role-user{{/if}}\">\n  <div class=\"briar-ornaments\" aria-hidden=\"true\">\n    <div class=\"leaflet b1\"></div><div class=\"leaflet b2\"></div>\n    <div class=\"briar-seal-bl\"></div><div class=\"briar-vine-br\"></div>\n  </div>\n  <div class=\"rose-corner\" aria-hidden=\"true\"></div>\n  <div class=\"study-card\">\n    <div class=\"image-header\">\n      <div class=\"full-image-frame\"><risuicon></risuicon></div>\n      <div class=\"fade-overlay\"></div>\n      <div class=\"floating-name\">\n        <div class=\"profile-name\">{{#if {{equal::{{role}}::char}} }}{{char}}{{/if}}{{#if {{not_equal::{{role}}::char}} }}{{user}}{{/if}}</div>\n        <div class=\"deco-line\"></div>\n      </div>\n    </div>\n    <div class=\"content-body\">\n      <div class=\"footer-trim\" aria-hidden=\"true\">\n        <div class=\"trim-stripe stripe-a\"></div><div class=\"trim-stripe stripe-b\"></div><div class=\"trim-stripe stripe-c\"></div>\n      </div>\n      <div class=\"text-scroll-area\"><risutextbox></risutextbox></div>\n      <div class=\"control-bar\">\n        <div class=\"info-group\"><risugeninfo></risugeninfo></div>\n        <div class=\"button-group\"><risubuttons></risubuttons></div>\n      </div>\n    </div>\n  </div>\n</div>\n<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v1.4.0 by MiroseV — END -->\n";
   const BUNDLED_COLOR_SCHEME = {"bgcolor": "#0f1512", "darkbg": "#171e1b", "borderc": "#9e8b69", "selected": "#2b3d33", "draculared": "#d4747c", "textcolor": "#ded8cd", "textcolor2": "#a8a092", "darkBorderc": "#3a453f", "darkbutton": "#1f2823", "primary": "#8c4b57", "type": "dark"};
   const MENU_ICON_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAB/lBMVEUAAACLFyemJzeYIjK1N0ZvDBp5EyJVBhN3EB7DRlHBPEqzMD4tFBc5ExjnyKupLkBqGya9QU9pKTBwGCTu1baDEh8iDBDZlonNZ2nRd3XIV15RGyIxDRRAFRxzJTCHJjSkOkiBDx9UDRnYjIJ3MTpEEBjUg3s+HCFTIylXFiFaHCVqHihdEh3KXGFlTEfis5xfFyIzCxLnu6HmjofKtJzfpZKpQEmFVVGdMUKWMkGdOkSHNUKcMz6KMj6cL0CKLDlwYlbet55+KDR/DyBaJCtJHyVAHyJWEhxHERhDFRtRDxlFDRdCDhg+DRYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC02o8IAAAAgHRSTlMA/v7+/f79/P7+/v8UMfz/rf5XzP3/E/3++f5RMTaM0cL/xP9qbv8hNIZxltP/PP+1TP7/wf/HdfvRt4XTlfe6QPm8/0QqHbCFSqqMd3EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMeKq6UAAAMlSURBVHja7VdpcxoxDI0tWevlpkASCIHcaXM26X3fd/v//04lr4H1XiR8ayeaDGwY3vPTk2yLtbW7+N/j80eiSXNl+Po7MMYomDRWwzcRIqM4NN5bBb8FaBxeASAe3FZFo6ORInIEGkBj99VtKBqn0J4loEAzg1Ac3DT3k6lGfE6RMYkCzsEF7iwX8WXyAiWAosh4CzwHvyAeV8OPp4rIEjE6hM9iCcOWAJMwhXipaEUW2+RwPkipYoZyAmJUIcx/mrzimzL8A2tLVmVflFXKi8L7ZQKoBM8Mhq0VApZIUJJEwysFX/YgA2OtVUYRvxkq2RlbQc8EDNblYI1Twm/FEiYhQcZEIeAn5uCHYhemATxksGogL/4fAy+LmqBcQL6oRd3UCwgymEG2mw4KLExtPLU0MF9Dm26DCoqEP1fJnnQIqRsEny5yvmRdoAVBdQaaCZApcCckeDjbRxU1cB+LAHfi1J5+ze3EKgvlUNSgRH8dY8QuxvFO2ogmcJNXrA86SV7wyOA47uLo0UU6CZAjKNcG/lkvQuQLweZGq/84RXAFynipkBUPKYY6dgU+Gj7p9/ut9D1I7hqQVHXO+gV8lgCv32r13+cJ3JcLal/HerK+ZFCLR/uMb12EdUhMcAtBvnkc1EU3Pj+6vL780H+W6SVfh5BgkOo/Me98czjc39g/Otq4HmaPRE7BlkmAWQVcAeIaezDMbgfLBGZuWOEWqEv+EmziKLchSQmBrNV2CiBXCG9DjQWM4lruZO1ROoVFMw0GQSnR1RFrr/P3ilxsdp5uYMPA8Uo163WNcQ1ruJ6fCshfyHOGzLaAVC/rcdHNFLkc0n3vaMJjyjmht4vO9Y4ncCu12cm25KtDGQnruHiysZ5ANlQbWSr/tWeGJjevOxbUuOR27UTzoUI0oEsYgKyxNNMBWvXKRzO2cZe/9Gk+mcHb+cxiKTmQ7Z+KEedECkmOJMmkTX7c4SvVPUS/qoesjglmI/h+9XsvNfbsHS6d8jqL4YhomjTL+PDn3tnZt8Pm+k2GzB89tUsOTrDqjN6Tmlk6Xf1XxnaHqLP6r4y7+CfjL2nhKoa8oEz1AAAAAElFTkSuQmCC";
   const BRAND_LOGO_DATA_URI = "data:image/webp;base64,UklGRgAHAABXRUJQVlA4IPQGAAAQGwCdASpQAFAAPnUokUYkoiGhMzmeYJAOiWIArsfG/eKW2bPRp/yt1/zzmnJdFhLk+ooibuX1Au4vDzvB4ATo+0CsoP7X0D+wHRN/ofAi869gP+bf4L0Ns671L7B3S7/aX2LP2LY1t81gRU5aMsvbHGPYBjk78DDnoS+orjyPdJ4otL1215WfBvP6CgQjG7/myXUZPBZeLPGtf5bzlj+tN6UtL/2mKUzvOLaU5LE+1IlJEvaI0RBIZccnFWdudobyZlmX9613ix2PxPN65CLRITVvpG+f8S726B7ghKKYCKAA/vxqmDTOTNNSfCnHNLyNzJ7Mz1du7a9snLH9g/UvXT22P5AOv0zx3GAdEevzwG7faXIly18c28rOW9btwYEBoQlm5Ja5jpud7ytVHLXxD+hk1yvyFWaHJNe3MbaB7XDRmyMnWZgwyWhDfCA9OPp8FfQeo9UquArJylfC24ObiQsKUlNgrApzjbh6e1RU6cZmFcL2AV5rvqRj8T/BygSwc2ciPlH41frGpqvznmGSd8b1XfPnsyeC8UKSlOufv47II6FaZnnSXP+dAL+6S2utuyKoFeTra6AR0tp+XZBcN0PNR4fS7iFvdoS0jgVoiRuDsk7Pcg1ZDybGK77e0Mhk7x1rs+QNGlG/3KNn+t5oS1fj5sOaipvuTMmiIobzR9nISKxDsePMTr+F+STm1xMZ779+aBkun2dtKcbfklu/RGgtF/8Si5z7CL4Rdq8VTwtG4oeodYM0RiW9x/9UqDKmNDSYAleXOOKgsY9wNSkdr2va/fA4KKzl5eoj4leKwo1tUcuVX1JKavepSYRbiIC1NdJVGxaSD/6/8cYZ41iNzasEfJ13VA1cANhMg700Z1IC4X0gLhazTjifD48pkV52jVfNlEHndGqzBnkFwRlKs2slyEo23Xn+WB2vh714J43G+5GeCkgS7sg5nzhKtRm7YL+ljT1IbW4OCcc0H6Pt0WSY1lRJ0H0gVG4BCBLQ7AmQgoVA+O2OAsC7DZYQbx/OEKsIwYP5JkMvp3CHECx4+GIIOe4ECTEBx1R/HryToDgL++dkLs70PCA8+HmbjKcdT6P6U5066KsLa9V0B1TS8cnhHaTwy9vshLfmKlt012VnftSRrfIVxQq60l8aoK6FLEjFIdIo2ewhAUvPnjXaH1EWb2dWASLMwmgWiaSR4HmijJCUl/Oymgu08znKyETvGcSAu9VocRdJsfwhha29Yq9d1UFLzUOZaNMURRwbdADb4WLzj75KTS8f1xmcXWSJn4UMEtkvrPyEKmz/+lU3al7VLB0HPQ8Y8lRXplB1vIdEEGKd7aqHzmKPDUmuQMoi9L3n+Amt8In12vznO+Bve03Rp36cFEUzMk+eBGfxi+M/t+mNpuLI/jfY2BF4iCzAqb9UI5b3wDi3vmJJjUIlTnbTIi5VbzMkIa05qm9OmMvtuxb5BQmNPc+fXGIrzNSFwEWJdSYT7VvPsAFkt3UUy9XvctCATOz/JZTqyVAj8oLwZPQQ4d2Y7481Ngabwyp0iSDUDLTsuw7Rfv5PJSf23vUzRp2vJVST6xGnU399zsR6K2iQVwYcStSKOPMg0jr9vdfgby43tljZbLfi008pT4WQVXrFOwmGGkBIl9tRGJR044tgh7bXUMHYiV//GBYN6bViWlQ1oooa1wRElgDod7Zc0gXqI0O/CcWW8zVQJ+F9TwCaUmdbe/0+PO9nFbvMegaSlMfIvHpc2nTADYYWw9XKViOkT1uxlRm9/4tmfDo9IK41wqSgR+e0kbi0cHytjVgTY2ErSflJu7cqmSzZQF8UgPAsvdDo0VCXuG+0J2RCHEqqCRKvQTnpdcHmYQzaTABkJPfDAd4JxJbrAP863Gyag/QUySSXZJqxT/gHP4ND+NdTz6MFkfPStyEp+PqVe9VV+FBmToe1JruuqmkH0rbkKW7wDGQS7tS3s0uzEBT6xenroln/HLnYxI5aZSM9oI+ZuWrpPDt60TggBMPl+RnjagPYfasTBWVRctKiYy0ysaXnnp2/iPcxt/EcH+ozMmJNh62G9PeevCpccBSLK0HJeYEw848iq8edp20Vgc+y2G8AS7KzWhXu8M+vEdgtGG8107M+iPXZpqRWsGo3EMucsYQdFZl9/3Ju+L3IEwTUoIDT3/GCyNZZxGybJWNPOfrWzavw7njxd511av2WXwQ/kT6VspbIZavr2/KNt2nphUwmUSTjoFt0ZOR2PEp1DBOgfy+A2akVz2pvoVADPLUBjAdjbNR1Poo8aY2vhgQUshAYmJqaS/HL2afdelgNdtRvUVFPJImQe4XEK3xiLioJFfjtAQ+GsWKpOAOxS0ExLNTCBCJvq85UQyOI9yC0zlAA";
@@ -3012,481 +3012,307 @@
   const LABEL_FLOATPOS = { right: '우측 중앙', left: '좌측 중앙', bottom: '하단 (입력창 위)' };
   const LABEL_HOSTMODE = { auto: '자동 감지', risuai: 'RisuAI', pocketrisu: 'PocketRisu' };
 
-  const modalStyles = () => `<style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; min-height: 100%; background: ${PRESET.uiBg}; color: ${PRESET.uiText};
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-    }
-    .bs-app { min-height: 100vh; padding: 0 clamp(10px, 2.6vw, 24px) 24px; display: flex; flex-direction: column; align-items: center; }
-    .bs-shell { width: min(100%, 780px); display: flex; flex-direction: column; gap: 10px; padding-bottom: 84px; }
+  const TAB_HEADER_COPY = Object.freeze({
+    theme: Object.freeze({
+      title: `${PRESET.menuLabel} 테마 설정`,
+      subtitle: '카드 장식·서체·줄바꿈·액자와 독서 편의 기능을 간편하게 설정합니다.',
+    }),
+    perf: Object.freeze({
+      title: `${PRESET.menuLabel} 성능 설정`,
+      subtitle: '모바일 경량화·장기 채팅 가리기·플로팅 내비게이터로 쾌적한 환경을 맞춥니다.',
+    }),
+    bookmarks: Object.freeze({
+      title: `${PRESET.menuLabel} 책갈피 확인`,
+      subtitle: '캐릭터·채팅 세션별로 저장된 3색 꽃 책갈피를 모아 보고 원하는 턴으로 바로 이동합니다.',
+    }),
+    diff: Object.freeze({
+      title: `${PRESET.menuLabel} 적용 확인`,
+      subtitle: '변경 전·후 설정과 창냄(CNUI) 방화벽 보호 상태, 실행 환경을 확인합니다.',
+    }),
+  });
 
-    /* Compact Sticky Header (scroll-following, low vertical height, zero backdrop-filter) */
-    .bs-sticky-head {
-      position: sticky; top: 0; z-index: 25;
-      background: ${PRESET.uiBg};
-      padding: 8px 0 6px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .bs-top-card {
-      background: ${PRESET.uiCard}; border: 1px solid ${PRESET.uiBorder}; border-radius: 13px;
-      padding: 9px 12px; display: flex; flex-direction: column; gap: 7px;
-    }
-    .bs-top-r1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .bs-brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
-    .bs-crest {
-      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none;
-      background: ${PRESET.uiCrestBg}; border: 1px solid ${PRESET.uiBorder};
-    }
-    .bs-crest img { width: 18px; height: 18px; object-fit: contain; }
-    .bs-brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: ${PRESET.uiTitle}; letter-spacing: -0.02em; white-space: nowrap; }
-    .bs-brand h1 span { font-size: 11.5px; font-weight: 600; color: ${PRESET.uiMuted}; margin-left: 4px; }
-    .bs-by-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 4px;
-      border-radius: 999px; background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep};
-      font-size: 11px; font-weight: 700; color: ${PRESET.uiMuted}; white-space: nowrap;
-    }
-    .bs-by-chip img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; border: 1px solid ${PRESET.uiBorder}; }
-    .bs-top-r2 {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding-top: 7px; border-top: 1px solid ${PRESET.uiSep};
-    }
-    .bs-stat-strip { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
-    .bs-stat-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
-      background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep}; color: ${PRESET.uiText};
-      white-space: nowrap;
-    }
-    .bs-stat-pill b { font-weight: 700; color: ${PRESET.uiMuted}; }
-    .bs-dot { width: 7px; height: 7px; border-radius: 50%; background: ${PRESET.uiMuted}; flex: none; }
-    .bs-stat-pill[data-st="ok"] .bs-dot { background: #759c7e; }
-    .bs-stat-pill[data-st="warn"] .bs-dot { background: #cfa058; }
-    .bs-stat-pill[data-st="bad"] .bs-dot { background: #c95d66; }
-    .bs-top-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  const TRACK_A_FIELDS = [
+    ['카드 장식 스타일', (c) => c.ornamentStyle],
+    ['한글 줄바꿈 방식', (c) => c.wordBreak],
+    ['본문 서체', (c) => c.bodyFont],
+    ['제목 · 이름표 서체', (c) => c.headingFont],
+    ['프로필 자동 액자', (c) => c.portraitMode],
+    ['턴 표기 · 책갈피', (c) => !!c.showTurns],
+    ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
+    ['그림자·애니 경량화', (c) => !!c.lite?.reduceEffects],
+    ['컴팩트 프로필 헤더', (c) => !!c.lite?.compactHeader],
+    ['시스템 폰트 우선', (c) => !!c.lite?.systemFont],
+    ['장기 채팅 가리기', (c) => !!c.chatFoldEnabled],
+    ['표시할 최근 채팅 수', (c) => clampFoldCount(c.chatFoldCount)],
+    ['내비게이터 방식', (c) => c.navMode],
+    ['플로팅 위치', (c) => c.floatPos],
+    ['실행 중인 앱', (c) => c.hostMode],
+  ];
 
-    .bs-tabs {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-      padding: 4px; background: ${PRESET.uiCard}; border: 1px solid ${PRESET.uiBorder}; border-radius: 12px;
+  const computeDraftDiff = (base, draft) => {
+    const labels = [];
+    if (!base || !draft) return { labels, cssChanged: false };
+    for (const [label, getter] of TRACK_A_FIELDS) {
+      if (getter(base) !== getter(draft)) labels.push(label);
     }
-    .bs-tabs[hidden] { display: none !important; }
-    .bs-tab {
-      min-height: 35px; padding: 0 4px; border: 0; border-radius: 9px; background: transparent; color: ${PRESET.uiMuted};
-      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; touch-action: manipulation;
-    }
-    .bs-tab[data-on="1"] { background: ${PRESET.uiPrimary}; color: #fffaf5; }
-    @media (max-width: 460px) { .bs-tab { font-size: 11.5px; padding: 0 2px; } }
-    .bs-panel[hidden], .bs-view[hidden] { display: none !important; }
+    return { labels, cssChanged: !cssOptsEqual(base, draft) };
+  };
 
-    .bs-toast {
-      padding: 8px 12px; border-radius: 10px; background: ${PRESET.uiSurface};
-      border: 1px solid ${PRESET.uiBorder}; font-size: 12px; color: ${PRESET.uiTitle};
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; line-height: 1.45;
+  const countAllBookmarks = () => {
+    let total = 0;
+    for (const entry of Object.values(bookmarksStore || {})) {
+      if (!entry || typeof entry !== 'object') continue;
+      for (const c of BM_COLORS) {
+        if (Number(entry[c]) >= 1) total += 1;
+      }
     }
-    .bs-toast[hidden] { display: none !important; }
-    .bs-toast-x {
-      border: 0; background: transparent; color: ${PRESET.uiMuted}; font-size: 14px;
-      cursor: pointer; padding: 2px 6px; flex: none;
-    }
+    return total;
+  };
 
-    .bs-card {
-      background: ${PRESET.uiCard}; border: 1px solid ${PRESET.uiBorder}; border-radius: 14px; padding: 16px 18px;
-      margin-bottom: 12px;
-    }
-    .bs-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-    .bs-card h2 { margin: 0 0 5px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; color: ${PRESET.uiTitle}; }
-    .bs-card-head h2 { margin: 0; }
-    .bs-sub { margin: 0 0 12px; font-size: 12.5px; color: ${PRESET.uiMuted}; line-height: 1.55; word-break: keep-all; }
-    .bs-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .bs-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-height: 40px; padding: 8px 16px; border-radius: 9999px; font-size: 12.5px; font-weight: 700;
-      border: 1px solid ${PRESET.uiBorder}; background: ${PRESET.uiSurface}; color: ${PRESET.uiTitle};
-      cursor: pointer; touch-action: manipulation; white-space: nowrap; transition: background 0.14s, border-color 0.14s;
-    }
-    .bs-btn:hover:not(:disabled) { background: ${PRESET.uiSelected}; border-color: ${PRESET.uiAccent}; }
-    .bs-btn:focus-visible, .bs-tab:focus-visible, .bs-seg-btn:focus-visible, .bs-url-input:focus {
-      outline: 2px solid ${PRESET.uiAccent}; outline-offset: 1px;
-    }
-    .bs-btn-sm { min-height: 36px; padding: 6px 13px; font-size: 12px; }
-    .bs-btn-xs { min-height: 32px; padding: 4px 11px; font-size: 11.5px; }
-    .bs-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .bs-btn-primary { background: ${PRESET.uiPrimary}; border-color: rgba(241,219,204,0.34); color: #fffaf5; }
-    .bs-btn-primary:hover:not(:disabled) { background: ${PRESET.uiPrimaryHover || PRESET.uiPrimary}; border-color: ${PRESET.uiAccent}; }
-    .bs-btn-danger { background: rgba(166,43,58,0.18); border-color: rgba(201,93,102,0.55); color: #f5b8bf; }
-    .bs-btn-danger:hover:not(:disabled) { background: rgba(166,43,58,0.32); border-color: #e07b84; }
+  const spSwitchHtml = (id, checked, label) =>
+    `<button type="button" class="bs-sp-switch${checked ? ' on' : ''}" id="${id}" role="switch" aria-checked="${checked ? 'true' : 'false'}" aria-label="${escapeHtml(label)}"><span class="bs-sp-switch-track"><span class="bs-sp-switch-thumb"></span></span></button>`;
 
-    /* MiroseV Unified Brand & External Link Footer Card (iframe only, Zero-Lag, §2.6 3-way fallback) */
-    .bs-brand-foot {
-      background: ${PRESET.uiCard}; border: 1px solid ${PRESET.uiBorder}; border-radius: 14px;
-      overflow: hidden; margin-top: 2px;
-    }
-    .bs-brand-hero {
-      position: relative; height: 92px; overflow: hidden;
-      border-bottom: 1px solid ${PRESET.uiSep}; background: ${PRESET.uiSurface};
-    }
-    .bs-brand-hero-img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; opacity: 0.42;
-    }
-    .bs-brand-hero-scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, ${PRESET.uiCard} 8%, rgba(15,21,18,0.55) 60%, rgba(15,21,18,0.35) 100%);
-    }
-    .bs-brand-hero-inner {
-      position: absolute; inset: 0; padding: 12px 16px; display: flex; align-items: center; gap: 12px;
-    }
-    .bs-brand-avatar {
-      width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none;
-      border: 1.5px solid ${PRESET.uiAccent}; background: ${PRESET.uiBg};
-    }
-    .bs-brand-meta { min-width: 0; flex: 1; }
-    .bs-brand-title {
-      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
-      font-size: 14.5px; font-weight: 800; color: ${PRESET.uiTitle}; letter-spacing: -0.02em;
-    }
-    .bs-brand-pill {
-      display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
-      font-size: 10.5px; font-weight: 700; background: ${PRESET.uiSelected};
-      border: 1px solid ${PRESET.uiBorder}; color: ${PRESET.uiAccent};
-    }
-    .bs-brand-sub {
-      margin-top: 3px; font-size: 11.5px; color: ${PRESET.uiMuted}; line-height: 1.4;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .bs-brand-links { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .bs-link-group { display: flex; flex-direction: column; gap: 5px; }
-    .bs-link-label { font-size: 11.5px; font-weight: 700; color: ${PRESET.uiTitle}; }
-    .bs-link-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .bs-url-input {
-      flex: 1 1 220px; min-width: 0; min-height: 36px; padding: 6px 11px; border-radius: 9px;
-      border: 1px solid ${PRESET.uiSep}; background: ${PRESET.uiBg}; color: ${PRESET.uiMuted};
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px;
-    }
-    .bs-brand-note {
-      font-size: 11px; color: ${PRESET.uiMuted}; line-height: 1.45; padding-top: 4px;
-      border-top: 1px solid ${PRESET.uiSep}; word-break: keep-all;
-    }
-    .bs-wiz-brand-cap {
-      display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 11px;
-      border-radius: 10px; background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep};
-      font-size: 11.5px; color: ${PRESET.uiMuted};
-    }
-    .bs-wiz-brand-cap img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid ${PRESET.uiBorder}; flex: none; }
+  const setSwitchState = (btn, checked) => {
+    if (!btn) return;
+    const on = Boolean(checked);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  };
 
-    .bs-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-    .bs-seg-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .bs-seg-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    .bs-seg-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    .bs-sub-label { margin: 10px 0 6px; font-size: 12px; font-weight: 700; color: ${PRESET.uiTitle}; }
-    .bs-note-inline { margin-top: 9px; padding: 7px 10px; border-radius: 9px; background: ${PRESET.uiSurface}; border: 1px dashed ${PRESET.uiBorder}; font-size: 11.5px; color: ${PRESET.uiMuted}; line-height: 1.5; }
-    .bs-note-inline[hidden] { display: none !important; }
-    .bs-seg-btn {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
-      min-height: 48px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
-      border: 1px solid ${PRESET.uiSep}; background: ${PRESET.uiSurface}; color: ${PRESET.uiText};
-      touch-action: manipulation;
-    }
-    .bs-seg-btn[data-on="1"] { border-color: ${PRESET.uiAccent}; background: ${PRESET.uiSelected}; }
-    .bs-seg-btn b { font-size: 12.5px; color: ${PRESET.uiTitle}; }
-    .bs-seg-btn span { font-size: 11px; color: ${PRESET.uiMuted}; line-height: 1.3; }
-    .bs-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 0; border-top: 1px solid ${PRESET.uiSep};
-    }
-    .bs-row:first-of-type { border-top: 0; padding-top: 2px; }
-    .bs-row strong { display: block; font-size: 13px; color: ${PRESET.uiTitle}; margin-bottom: 2px; }
-    .bs-row small { display: block; font-size: 11.5px; color: ${PRESET.uiMuted}; line-height: 1.45; }
-    .bs-switch { position: relative; width: 44px; height: 24px; flex: none; cursor: pointer; }
-    .bs-switch input { opacity: 0; width: 0; height: 0; }
-    .bs-slider {
-      position: absolute; inset: 0; border-radius: 999px; background: #26312b;
-      border: 1px solid ${PRESET.uiBorder}; transition: background 0.14s;
-    }
-    .bs-slider::before {
-      content: ""; position: absolute; left: 3px; top: 2px; width: 18px; height: 18px;
-      border-radius: 50%; background: #c3b0a0; transition: transform 0.14s;
-    }
-    .bs-switch input:checked + .bs-slider { background: ${PRESET.uiPrimary}; }
-    .bs-switch input:checked + .bs-slider::before { transform: translateX(19px); background: #fffaf5; }
-    .bs-numctl { display: inline-flex; align-items: center; gap: 6px; }
-    .bs-step-btn {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid ${PRESET.uiBorder};
-      background: ${PRESET.uiSurface}; color: ${PRESET.uiTitle}; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    .bs-numinput {
-      width: 56px; height: 34px; text-align: center; border-radius: 9px;
-      border: 1px solid ${PRESET.uiBorder}; background: ${PRESET.uiBg}; color: ${PRESET.uiTitle}; font-size: 14px; font-weight: 700;
-    }
-    .bs-select {
-      min-height: 36px; padding: 6px 10px; border-radius: 9px; border: 1px solid ${PRESET.uiBorder};
-      background: ${PRESET.uiSurface}; color: ${PRESET.uiTitle}; font-size: 12.5px; font-weight: 600;
-    }
-    .bs-log {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: ${PRESET.uiBg};
-      border: 1px solid ${PRESET.uiSep}; font-size: 12px; color: ${PRESET.uiMuted}; line-height: 1.55; white-space: pre-line;
-    }
+  const getModalThemeVarsCss = () => {
+    const T = PRESET.uiTheme || {};
+    return (
+      `:root{color-scheme:dark;--bs-bg:${T.bg};--bs-overlay:${T.overlayBg};--bs-surface:${T.surface};` +
+      `--bs-surface-alt:${T.surfaceAlt};--bs-surface-elev:${T.surfaceElevated};--bs-surface-hover:${T.surfaceHover};` +
+      `--bs-inset:${T.insetBg};--bs-select:${T.selectBg};--bs-select-hover:${T.selectHover};` +
+      `--bs-border:${T.border};--bs-outline:${T.outlineBorder};--bs-accent:${T.accent};` +
+      `--bs-accent-hover:${T.accentHover};--bs-accent-text:${T.accentText};--bs-accent-bright:${T.accentBright};` +
+      `--bs-white-bg:${T.whiteBtnBg};--bs-white-text:${T.whiteBtnText};--bs-text:${T.textPrimary};` +
+      `--bs-text-sub:${T.textSecondary};--bs-text-muted:${T.textMuted};--bs-sw-off:${T.switchTrackOff};` +
+      `--bs-sw-knob:${T.switchKnob};--bs-sw-knob-on:${T.switchKnobOn || T.switchKnob};` +
+      `--bs-danger:${T.danger};--bs-danger-bg:${T.dangerBg};--bs-danger-border:${T.dangerBorder};--bs-danger-text:${T.dangerText};` +
+      `--bs-warn:${T.warn};--bs-warn-bg:${T.warnBg};--bs-warn-border:${T.warnBorder};--bs-warn-text:${T.warnText};` +
+      `--bs-ok-bg:${T.okBg};--bs-ok-border:${T.okBorder};--bs-ok-text:${T.okText};` +
+      `--bs-pos-bg:${T.posCardBg};--bs-pos-hover:${T.posCardHover};--bs-pos-active:${T.posCardActive};` +
+      `--bs-thumb-bg:${T.posThumbBg};--bs-thumb-active:${T.posThumbActiveBg};--bs-font:${T.fontFamily};}`
+    );
+  };
 
-    /* Zero-Lag Local Mini-Card Preview (reuses embedded SVG/PNG Data URIs, 0 IPC, GPU-safe) */
-    ${SVG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="svg"]')}
-    ${PNG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="png"]')}
-    ${BM_SVG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="svg"],.bs-pv-card[data-orn="none"],.bs-bm-swatches[data-orn="svg"],.bs-bm-swatches[data-orn="none"],.bs-bm-overview[data-orn="svg"],.bs-bm-overview[data-orn="none"]')}
-    ${BM_PNG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="png"],.bs-bm-swatches[data-orn="png"],.bs-bm-overview[data-orn="png"]')}
-    .bs-pv-wrap { display: flex; flex-direction: column; gap: 7px; }
-    .bs-pv-card {
-      position: relative; overflow: hidden; border-radius: 13px;
-      background: ${PRESET.pvBg}; border: 1px solid ${PRESET.pvBorder}; color: ${PRESET.pvText};
-      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
-    }
-    .bs-pv-card[data-lite-fx="1"] { box-shadow: none; }
-    .bs-pv-head {
-      position: relative; padding: 12px 16px; display: flex; align-items: flex-end; gap: 10px;
-      min-height: 66px; background: ${PRESET.pvHeaderBg}; border-bottom: 1px solid ${PRESET.pvBorder};
-    }
-    .bs-pv-card[data-lite-hdr="1"] .bs-pv-head { min-height: 46px; padding: 8px 14px; }
-    .bs-pv-card[data-portrait="portrait"] .bs-pv-head { flex-direction: column; align-items: center; text-align: center; min-height: 82px; }
-    .bs-pv-card[data-portrait="split"] .bs-pv-head { align-items: center; min-height: 54px; }
-    .bs-pv-card[data-portrait="none"] .bs-pv-head { min-height: 38px; padding: 7px 14px; }
-    .bs-pv-avatar {
-      width: 34px; height: 34px; border-radius: 9px; flex: none;
-      background: rgba(255,255,255,0.12); border: 1px solid ${PRESET.pvBorder};
-      display: grid; place-items: center; font-size: 13px; color: ${PRESET.pvName};
-    }
-    .bs-pv-card[data-portrait="portrait"] .bs-pv-avatar { width: 42px; height: 48px; border-radius: 10px; }
-    .bs-pv-card[data-portrait="none"] .bs-pv-avatar { display: none; }
-    .bs-pv-turn {
-      position: absolute; left: 10px; top: 8px; padding: 1px 6px; border-radius: 999px;
-      font-size: 10px; font-weight: 700; background: rgba(15,21,18,0.68);
-      border: 1px solid ${PRESET.pvBorder}; color: ${PRESET.pvName};
-    }
-    .bs-pv-card[data-turns="0"] .bs-pv-turn,.bs-pv-card[data-turns="0"] .bs-pv-bm { display: none; }
-    .bs-pv-bm {
-      position: absolute; top: 0; right: 58px; width: 20px; height: 30px; z-index: 3;
-      pointer-events: none; background-image: var(--bs-bm-red);
-      background-position: center top; background-size: contain; background-repeat: no-repeat;
-    }
-    .bs-bm-swatches { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; vertical-align: middle; }
-    .bs-bm-sw {
-      display: inline-block; width: 15px; height: 22px;
-      background-position: center; background-size: contain; background-repeat: no-repeat;
-    }
-    .bs-bm-sw-red { background-image: var(--bs-bm-red); }
-    .bs-bm-sw-gray { background-image: var(--bs-bm-gray); }
-    .bs-bm-sw-navy { background-image: var(--bs-bm-navy); }
+  const getModalCoreCss = () =>
+    '*{box-sizing:border-box}' +
+    'html,body{margin:0;padding:0;min-height:100%;background:var(--bs-surface);color:var(--bs-text);font-family:var(--bs-font);font-size:14px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}' +
+    '.bs-sp-page{background:var(--bs-surface);min-height:100vh;width:100%;padding:clamp(16px,3vw,32px) clamp(14px,3vw,28px) 92px;display:flex;flex-direction:column;align-items:center}' +
+    '.bs-sp-shell{width:min(100%,780px);display:flex;flex-direction:column;gap:22px}' +
+    '.bs-sp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:4px}' +
+    '.bs-sp-title-wrap{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}' +
+    '.bs-crest{width:38px;height:38px;border-radius:9999px;background:var(--bs-bg);border:1px solid var(--bs-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}' +
+    '.bs-crest img{width:22px;height:22px;object-fit:contain;display:block}' +
+    '.bs-sp-title-wrap h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--bs-text);word-break:keep-all}' +
+    '.bs-sp-title-sub{font-size:13px;color:var(--bs-text-sub);margin-top:5px;line-height:1.45;word-break:keep-all}' +
+    '.bs-brand-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 4px;border-radius:9999px;background:var(--bs-surface-elev);border:1px solid var(--bs-border);font-size:11.5px;font-weight:700;color:var(--bs-text-sub);vertical-align:middle}' +
+    '.bs-brand-mark{width:18px;height:18px;border-radius:9999px;border:1px solid var(--bs-border);object-fit:cover;flex-shrink:0}' +
+    '.bs-sp-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--bs-border);padding-bottom:14px}' +
+    '.bs-panel[hidden],.bs-view[hidden],[hidden]{display:none!important}' +
+    '.bs-sp-section{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}' +
+    '.bs-panel>.bs-sp-section+.bs-sp-section{margin-top:16px}' +
+    '.bs-sp-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--bs-text)}' +
+    '.bs-sp-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;background:var(--bs-accent);color:var(--bs-accent-text);font-size:11px;font-weight:800;line-height:1.3}' +
+    '.bs-sp-badge.muted{background:var(--bs-surface-elev);color:var(--bs-text-sub)}' +
+    '.bs-sp-badge.ok{background:var(--bs-ok-bg);border:1px solid var(--bs-ok-border);color:var(--bs-ok-text)}' +
+    '.bs-sp-badge.warn{background:var(--bs-warn-bg);border:1px solid var(--bs-warn-border);color:var(--bs-warn-text)}' +
+    '.bs-sp-badge.danger{background:var(--bs-danger-bg);border:1px solid var(--bs-danger-border);color:var(--bs-danger-text)}' +
+    '.bs-sp-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}' +
+    '.bs-sp-row-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}' +
+    '.bs-sp-row-title{font-size:14px;font-weight:600;color:var(--bs-text);line-height:1.4}' +
+    '.bs-sp-row-desc{font-size:13px;color:var(--bs-text-sub);line-height:1.45;word-break:keep-all}' +
+    '.bs-sp-row-ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}' +
+    '.bs-sp-inset{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
+    '.bs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
+    '.bs-row-between{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}' +
+    '.bs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:10px 18px;border-radius:9999px;border:1px solid transparent;background:var(--bs-surface-elev);color:var(--bs-text);font-family:var(--bs-font);font-size:13.5px;font-weight:700;line-height:1.25;text-decoration:none;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
+    '.bs-btn:hover:not(:disabled){background:var(--bs-surface-hover)}' +
+    '.bs-btn:disabled{opacity:.45;cursor:not-allowed}' +
+    '.bs-btn.primary{background:var(--bs-accent);border-color:var(--bs-accent);color:var(--bs-accent-text)}' +
+    '.bs-btn.primary:hover:not(:disabled){background:var(--bs-accent-hover);border-color:var(--bs-accent-hover)}' +
+    '.bs-btn.active{background:var(--bs-white-bg);border-color:var(--bs-white-bg);color:var(--bs-white-text)}' +
+    '.bs-btn.active:hover:not(:disabled){opacity:.92}' +
+    '.bs-btn.danger{background:var(--bs-danger-bg);border-color:var(--bs-danger-border);color:var(--bs-danger-text)}' +
+    '.bs-btn.danger:hover:not(:disabled){border-color:var(--bs-danger)}' +
+    '.bs-btn.ghost{background:transparent;border-color:var(--bs-outline);color:var(--bs-text)}' +
+    '.bs-btn.ghost:hover:not(:disabled){border-color:var(--bs-text);background:var(--bs-surface-alt)}' +
+    '.bs-sp-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--bs-outline);background:transparent;color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
+    '.bs-sp-outline-btn:hover:not(:disabled){border-color:var(--bs-text);background:var(--bs-surface-hover)}' +
+    '.bs-sp-outline-btn:disabled{opacity:.45;cursor:not-allowed}' +
+    '.bs-sp-outline-btn.danger{border-color:var(--bs-danger-border);color:var(--bs-danger-text)}' +
+    '.bs-sp-outline-btn.danger:hover:not(:disabled){border-color:var(--bs-danger);background:var(--bs-danger-bg)}' +
+    '.bs-sp-outline-btn.sm{min-height:34px;padding:5px 12px;font-size:12px}' +
+    '.bs-btn:focus-visible,.bs-sp-outline-btn:focus-visible,.bs-sp-select:focus-visible,.bs-sp-switch:focus-visible,.bs-sp-pos-btn:focus-visible,.bs-input:focus{outline:2px solid var(--bs-text);outline-offset:1px}' +
+    '.bs-sp-select{min-height:40px;min-width:170px;max-width:280px;padding:8px 12px;border-radius:6px;border:1px solid var(--bs-border);background:var(--bs-select);color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation}' +
+    '.bs-sp-select:hover{background:var(--bs-select-hover)}' +
+    '.bs-sp-switch{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;flex-shrink:0}' +
+    '.bs-sp-switch-track{width:46px;height:24px;border-radius:9999px;background:var(--bs-sw-off);padding:2px;display:flex;align-items:center;justify-content:flex-start}' +
+    '.bs-sp-switch.on .bs-sp-switch-track{background:var(--bs-accent);justify-content:flex-end}' +
+    '.bs-sp-switch-thumb{width:20px;height:20px;border-radius:9999px;background:var(--bs-sw-knob);display:block}' +
+    '.bs-sp-switch.on .bs-sp-switch-thumb{background:var(--bs-sw-knob-on)}' +
+    '.bs-sp-pos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
+    '.bs-sp-pos-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;min-width:44px;padding:12px 8px;border-radius:8px;border:1px solid var(--bs-border);background:var(--bs-pos-bg);color:var(--bs-text-sub);font-family:var(--bs-font);font-size:12.5px;font-weight:700;cursor:pointer;touch-action:manipulation}' +
+    '.bs-sp-pos-btn:hover{background:var(--bs-pos-hover);color:var(--bs-text)}' +
+    '.bs-sp-pos-btn.active{border-color:var(--bs-text);color:var(--bs-text);background:var(--bs-pos-active)}' +
+    '.bs-sp-pos-thumb{width:58px;height:36px;border-radius:4px;border:1px solid var(--bs-outline);background:var(--bs-thumb-bg);position:relative;display:block}' +
+    '.bs-sp-pos-btn.active .bs-sp-pos-thumb{border-color:var(--bs-accent-bright);background:var(--bs-thumb-active)}' +
+    '.bs-sp-pos-dot{position:absolute;border-radius:999px;background:var(--bs-text-muted)}' +
+    '.bs-sp-pos-btn.active .bs-sp-pos-dot{background:var(--bs-accent-bright)}' +
+    '.bs-sp-pos-dot.lm{left:5px;top:50%;transform:translateY(-50%);width:7px;height:18px}' +
+    '.bs-sp-pos-dot.rm{right:5px;top:50%;transform:translateY(-50%);width:7px;height:18px}' +
+    '.bs-sp-pos-dot.bc{left:50%;bottom:5px;transform:translateX(-50%);width:22px;height:7px}' +
+    '.bs-sp-radio{width:14px;height:14px;border-radius:9999px;border:2px solid var(--bs-text-muted);display:inline-block}' +
+    '.bs-sp-pos-btn.active .bs-sp-radio{border-color:var(--bs-accent-bright);border-width:4px;background:var(--bs-surface)}' +
+    '.bs-banner{display:none;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:break-word;word-break:keep-all}' +
+    '.bs-banner.show{display:block}' +
+    '.bs-banner.ok{background:var(--bs-ok-bg);border:1px solid var(--bs-ok-border);color:var(--bs-ok-text)}' +
+    '.bs-banner.warn{background:var(--bs-warn-bg);border:1px solid var(--bs-warn-border);color:var(--bs-warn-text)}' +
+    '.bs-banner.error{background:var(--bs-danger-bg);border:1px solid var(--bs-danger-border);color:var(--bs-danger-text)}' +
+    '.bs-notice-warn{padding:11px 14px;border-radius:10px;background:var(--bs-warn-bg);border:1px solid var(--bs-warn-border);color:var(--bs-warn-text);font-size:13px;line-height:1.55;word-break:keep-all}' +
+    '.bs-conflict{padding:12px 14px;border-radius:10px;background:var(--bs-danger-bg);border:1px solid var(--bs-danger-border);color:var(--bs-danger-text);font-size:13px;line-height:1.55;word-break:keep-all}' +
+    '.bs-conflict strong{display:block;font-size:13.5px;margin-bottom:4px}' +
+    '.bs-conflict p{margin:4px 0 0}' +
+    '.bs-field{display:flex;flex-direction:column;gap:6px;width:100%}' +
+    '.bs-field label{font-size:13px;font-weight:600;color:var(--bs-text)}' +
+    '.bs-input{width:100%;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid var(--bs-border);background:var(--bs-surface-elev);color:var(--bs-text);font-family:var(--bs-font);font-size:14px;line-height:1.4;touch-action:manipulation}' +
+    '.bs-input[readonly]{background:var(--bs-surface-alt);color:var(--bs-text-sub);cursor:default;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}' +
+    '.bs-guide{background:var(--bs-surface-alt);border:1px solid var(--bs-border);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--bs-text-sub);word-break:keep-all}' +
+    '.bs-details{background:var(--bs-surface-alt);border:1px solid var(--bs-border);border-radius:10px;padding:10px 14px}' +
+    '.bs-details summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size:13.5px;font-weight:700;color:var(--bs-text);touch-action:manipulation}' +
+    '.bs-log-box{width:100%;max-height:320px;overflow-y:auto;margin:0;padding:12px 14px;border-radius:10px;border:1px solid var(--bs-border);background:var(--bs-bg);color:var(--bs-text-sub);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word}' +
+    '.bs-details .bs-log-box{margin-top:10px}' +
+    '.bs-floating-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;width:min(560px,calc(100vw - 24px));padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.45;display:none;overflow-wrap:break-word}' +
+    '.bs-floating-toast.show{display:block}' +
+    '.bs-floating-toast.ok{background:var(--bs-ok-bg);border:1px solid var(--bs-ok-border);color:var(--bs-ok-text)}' +
+    '.bs-floating-toast.warn{background:var(--bs-warn-bg);border:1px solid var(--bs-warn-border);color:var(--bs-warn-text)}' +
+    '.bs-floating-toast.error{background:var(--bs-danger-bg);border:1px solid var(--bs-danger-border);color:var(--bs-danger-text)}' +
+    '.bs-pending-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9980;width:min(760px,calc(100vw - 24px));padding:10px 14px;border-radius:12px;background:var(--bs-surface-elev);border:1px solid var(--bs-accent-bright);color:var(--bs-text);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
+    '.bs-pending-bar.show{display:flex}' +
+    '.bs-pending-summary{font-size:13px;font-weight:700;color:var(--bs-text);flex:1;min-width:180px;word-break:keep-all}' +
+    '.bs-pending-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
+    '.bs-brand-card{background:var(--bs-surface-alt);border:1px solid var(--bs-border);border-radius:12px;overflow:hidden;margin-top:8px}' +
+    '.bs-brand-banner{display:block;width:100%;height:auto;max-height:132px;object-fit:cover;border-bottom:1px solid var(--bs-border)}' +
+    '.bs-brand-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px}' +
+    '.bs-brand-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}' +
+    '.bs-brand-avatar{width:48px;height:48px;border-radius:10px;border:1px solid var(--bs-border);object-fit:cover;flex-shrink:0}' +
+    '.bs-brand-links{display:flex;flex-direction:column;gap:8px}' +
+    '.bs-brand-link-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
+    '.bs-brand-url{flex:1;min-width:190px}' +
+    '.bs-submodal-backdrop{position:fixed;inset:0;z-index:9990;background:var(--bs-overlay);display:flex;align-items:center;justify-content:center;padding:12px}' +
+    '.bs-submodal{width:min(760px,100%);max-height:90vh;background:var(--bs-surface);border:1px solid var(--bs-border);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}' +
+    '.bs-submodal.sm{width:min(460px,100%)}' +
+    '.bs-submodal-head{padding:14px 16px;border-bottom:1px solid var(--bs-border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bs-surface-alt)}' +
+    '.bs-submodal-head h3{margin:0;font-size:16px;font-weight:800;line-height:1.3;color:var(--bs-text)}' +
+    '.bs-submodal-body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;flex:1}' +
+    '.bs-submodal-foot{padding:12px 16px;border-top:1px solid var(--bs-border);background:var(--bs-surface-alt);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
+    '.bs-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}' +
+    '.bs-step{padding:9px 8px;border-radius:10px;text-align:center;font-size:12.5px;font-weight:700;border:1px solid var(--bs-border);background:var(--bs-surface-alt);color:var(--bs-text-sub)}' +
+    '.bs-step.active{background:var(--bs-accent);border-color:var(--bs-accent);color:var(--bs-accent-text)}' +
+    '.bs-step.done{background:var(--bs-ok-bg);border-color:var(--bs-ok-border);color:var(--bs-ok-text)}' +
+    '.bs-wiz-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
+    '.bs-wiz-sum-item{padding:10px 12px;border-radius:8px;background:var(--bs-surface-alt);border:1px solid var(--bs-border)}' +
+    '.bs-wiz-sum-item span{display:block;font-size:11.5px;color:var(--bs-text-sub);margin-bottom:3px}' +
+    '.bs-wiz-sum-item strong{display:block;font-size:13px;color:var(--bs-text)}' +
+    SVG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="svg"]') +
+    PNG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="png"]') +
+    BM_SVG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="svg"],.bs-pv-card[data-orn="none"],.bs-bm-swatches[data-orn="svg"],.bs-bm-swatches[data-orn="none"],.bs-bm-overview[data-orn="svg"],.bs-bm-overview[data-orn="none"]') +
+    BM_PNG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="png"],.bs-bm-swatches[data-orn="png"],.bs-bm-overview[data-orn="png"]') +
+    '.bs-pv-wrap{display:flex;flex-direction:column;gap:8px}' +
+    `.bs-pv-card{position:relative;overflow:hidden;border-radius:12px;background:${PRESET.pvBg};border:1px solid ${PRESET.pvBorder};color:${PRESET.pvText}}` +
+    `.bs-pv-head{position:relative;padding:12px 16px;display:flex;align-items:flex-end;gap:10px;min-height:66px;background:${PRESET.pvHeaderBg};border-bottom:1px solid ${PRESET.pvBorder}}` +
+    '.bs-pv-card[data-lite-hdr="1"] .bs-pv-head{min-height:46px;padding:8px 14px}' +
+    '.bs-pv-card[data-portrait="portrait"] .bs-pv-head{flex-direction:column;align-items:center;text-align:center;min-height:82px}' +
+    '.bs-pv-card[data-portrait="split"] .bs-pv-head{align-items:center;min-height:54px}' +
+    '.bs-pv-card[data-portrait="none"] .bs-pv-head{min-height:38px;padding:7px 14px}' +
+    `.bs-pv-avatar{width:34px;height:34px;border-radius:9px;flex:none;background:rgba(255,255,255,0.12);border:1px solid ${PRESET.pvBorder};display:grid;place-items:center;font-size:13px;color:${PRESET.pvName}}` +
+    '.bs-pv-card[data-portrait="portrait"] .bs-pv-avatar{width:42px;height:48px;border-radius:10px}' +
+    '.bs-pv-card[data-portrait="none"] .bs-pv-avatar{display:none}' +
+    `.bs-pv-turn{position:absolute;left:10px;top:8px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(15,21,18,0.68);border:1px solid ${PRESET.pvBorder};color:${PRESET.pvName}}` +
+    '.bs-pv-card[data-turns="0"] .bs-pv-turn,.bs-pv-card[data-turns="0"] .bs-pv-bm{display:none}' +
+    '.bs-pv-bm{position:absolute;top:0;right:58px;width:20px;height:30px;z-index:3;pointer-events:none;background-image:var(--bs-bm-red);background-position:center top;background-size:contain;background-repeat:no-repeat}' +
+    '.bs-bm-swatches{display:inline-flex;align-items:center;gap:5px;margin-left:6px;vertical-align:middle}' +
+    '.bs-bm-sw{display:inline-block;width:15px;height:22px;background-position:center;background-size:contain;background-repeat:no-repeat}' +
+    '.bs-bm-sw-red{background-image:var(--bs-bm-red)}.bs-bm-sw-gray{background-image:var(--bs-bm-gray)}.bs-bm-sw-navy{background-image:var(--bs-bm-navy)}' +
+    `.bs-pv-name{font-size:15px;font-weight:700;color:${PRESET.pvName};letter-spacing:-.01em;font-family:var(--pv-font-head,var(--pv-font-body,inherit))}` +
+    '.bs-pv-body{position:relative;z-index:1;padding:13px 16px 15px;font-size:13.5px;line-height:1.72;font-family:var(--pv-font-body,inherit);word-break:var(--pv-wb,keep-all);overflow-wrap:break-word}' +
+    '.bs-pv-body p{margin:0 0 8px}.bs-pv-body p:last-child{margin-bottom:0}' +
+    `.bs-pv-q2{display:block;padding:7px 11px;border-radius:8px;background:${PRESET.pvQ2Bg};border-left:3px solid ${PRESET.pvQ2Border};color:${PRESET.pvQ2Text}}` +
+    `.bs-pv-q1{display:block;padding:3px 0 3px 10px;border-left:2px dotted ${PRESET.pvQ1Border};color:${PRESET.pvQ1Text};font-size:12.5px}` +
+    '.bs-pv-orn{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;opacity:.9}' +
+    '.bs-pv-card[data-orn="none"] .bs-pv-orn{display:none}' +
+    '.bs-pv-orn-tr{top:2px;right:2px;width:54px;height:54px;background-image:var(--bs-img-rose);background-position:top right;z-index:2}' +
+    '.bs-pv-orn-bl{bottom:3px;left:4px;width:32px;height:36px;background-image:var(--bs-img-seal);background-position:bottom left;z-index:2}' +
+    '.bs-pv-orn-br{bottom:2px;right:3px;width:42px;height:42px;background-image:var(--bs-img-vine-br);background-position:bottom right;z-index:2}' +
+    '.bs-pv-cap{font-size:12px;color:var(--bs-text-sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
+    '.bs-bm-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}' +
+    '.bs-bm-stat{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;background:var(--bs-surface-alt);border:1px solid var(--bs-border);font-size:12px;color:var(--bs-text-sub)}' +
+    '.bs-bm-stat b{color:var(--bs-text)}' +
+    '.bs-bm-groups{display:flex;flex-direction:column;gap:10px}' +
+    '.bs-bm-char{border:1px solid var(--bs-border);border-radius:10px;background:var(--bs-bg);overflow:hidden}' +
+    '.bs-bm-char>summary{list-style:none;cursor:pointer;padding:10px 14px;background:var(--bs-surface-alt);display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none;min-height:42px}' +
+    '.bs-bm-char>summary::-webkit-details-marker{display:none}' +
+    '.bs-bm-char-title{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:13.5px;font-weight:700;color:var(--bs-text)}' +
+    '.bs-bm-char-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.bs-bm-char-meta{flex:none;font-size:11.5px;color:var(--bs-text-sub);white-space:nowrap}' +
+    '.bs-bm-sess-list{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px}' +
+    '.bs-bm-sess{padding:10px 12px;border-radius:8px;background:var(--bs-surface);border:1px solid var(--bs-border)}' +
+    '.bs-bm-sess-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}' +
+    '.bs-bm-sess-title{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--bs-text)}' +
+    '.bs-bm-now{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:9999px;background:var(--bs-ok-bg);border:1px solid var(--bs-ok-border);color:var(--bs-ok-text)}' +
+    '.bs-bm-sess-right{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--bs-text-sub)}' +
+    '.bs-bm-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}' +
+    '.bs-bm-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 7px 4px 8px;border-radius:9999px;background:var(--bs-surface-elev);border:1px solid var(--bs-border);font-size:12.5px;color:var(--bs-text)}' +
+    '.bs-bm-chip:hover{background:var(--bs-surface-hover)}' +
+    '.bs-bm-chip[data-c="red"]{border-color:rgba(201,93,102,0.55)}' +
+    '.bs-bm-chip[data-c="gray"]{border-color:rgba(164,174,184,0.55)}' +
+    '.bs-bm-chip[data-c="navy"]{border-color:rgba(107,139,196,0.55)}' +
+    '.bs-bm-chip-go{display:inline-flex;align-items:center;gap:6px;padding:2px 3px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;line-height:1.1;touch-action:manipulation}' +
+    '.bs-bm-chip .bs-bm-sw{width:16px;height:24px}' +
+    '.bs-bm-chip strong{font-size:12.5px;font-weight:700}' +
+    '.bs-bm-chip-go-hint{font-size:11px;color:var(--bs-text-sub)}' +
+    '.bs-bm-chip-x{border:0;background:transparent;color:var(--bs-text-sub);font-size:12px;font-weight:700;cursor:pointer;padding:2px 5px;line-height:1;border-radius:9999px;touch-action:manipulation}' +
+    '.bs-bm-chip-x:hover{color:var(--bs-text);background:var(--bs-surface-alt)}' +
+    '.bs-bm-empty{padding:24px 14px;text-align:center;border-radius:10px;background:var(--bs-bg);border:1px dashed var(--bs-border);color:var(--bs-text-sub);font-size:13px;line-height:1.6}' +
+    '.bs-bm-empty-icons{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}' +
+    '.bs-bm-empty-icons .bs-bm-sw{width:22px;height:32px}' +
+    '.bs-diff-tbl{width:100%;border-collapse:collapse;font-size:12.5px}' +
+    '.bs-diff-tbl th,.bs-diff-tbl td{padding:8px 8px;text-align:left;border-top:1px solid var(--bs-border);vertical-align:middle}' +
+    '.bs-diff-tbl th{font-size:11.5px;color:var(--bs-text-sub);border-top:0;padding-top:2px}' +
+    '.bs-diff-tbl tr[data-changed="1"]{background:var(--bs-warn-bg)}' +
+    '.bs-diff-tbl tr[data-changed="1"] td:last-child{color:var(--bs-warn-text);font-weight:700}' +
+    '.bs-diff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}' +
+    '.bs-diff-box{padding:10px 12px;border-radius:8px;background:var(--bs-surface-alt);border:1px solid var(--bs-border)}' +
+    '.bs-diff-box .k{font-size:11.5px;color:var(--bs-text-sub);margin-bottom:4px}' +
+    '.bs-diff-box .v{font-size:13px;font-weight:700;color:var(--bs-text);line-height:1.45}' +
+    '.bs-chips{display:flex;flex-wrap:wrap;gap:6px}' +
+    '.bs-chip{padding:3px 9px;border-radius:9999px;font-size:11.5px;font-weight:600;background:var(--bs-surface-alt);border:1px solid var(--bs-border);color:var(--bs-text-sub)}' +
+    '.bs-chip[data-kind="add"]{background:var(--bs-ok-bg);border-color:var(--bs-ok-border);color:var(--bs-ok-text)}' +
+    '.bs-chip[data-kind="rem"]{background:var(--bs-danger-bg);border-color:var(--bs-danger-border);color:var(--bs-danger-text);text-decoration:line-through}' +
+    '@media (max-width:560px){.bs-sp-row{flex-direction:column;align-items:stretch;gap:8px}.bs-sp-row-ctrl{justify-content:flex-start}.bs-sp-select{max-width:100%;width:100%}.bs-sp-title-wrap h1{font-size:21px}.bs-diff-grid,.bs-wiz-summary{grid-template-columns:1fr}}';
 
-    /* Integrated Bookmarks Overview Tab (Character Bot -> Chat Session 2-Level Grouping) */
-    .bs-bm-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .bs-bm-search {
-      flex: 1 1 180px; min-width: 0; min-height: 34px; padding: 6px 11px; border-radius: 9px;
-      border: 1px solid ${PRESET.uiBorder}; background: ${PRESET.uiBg}; color: ${PRESET.uiText};
-      font-size: 12.5px; outline: none;
+  const ensureModalStylesheet = () => {
+    const head = document.head || document.body;
+    if (!head) return;
+    if (!document.getElementById('bs-modal-theme-style')) {
+      const thEl = document.createElement('style');
+      thEl.id = 'bs-modal-theme-style';
+      thEl.textContent = getModalThemeVarsCss();
+      head.appendChild(thEl);
     }
-    .bs-bm-search:focus { border-color: ${PRESET.uiAccent}; }
-    .bs-bm-summary { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
-    .bs-bm-stat {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
-      background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep}; font-size: 11.5px; color: ${PRESET.uiText};
+    if (!document.getElementById('bs-modal-core-style')) {
+      const coreEl = document.createElement('style');
+      coreEl.id = 'bs-modal-core-style';
+      coreEl.textContent = getModalCoreCss();
+      head.appendChild(coreEl);
     }
-    .bs-bm-stat b { color: ${PRESET.uiTitle}; }
-    .bs-bm-groups { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .bs-bm-char {
-      border: 1px solid ${PRESET.uiBorder}; border-radius: 12px; background: ${PRESET.uiBg}; overflow: hidden;
-    }
-    .bs-bm-char > summary {
-      list-style: none; cursor: pointer; padding: 10px 13px; background: ${PRESET.uiSurface};
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; user-select: none;
-    }
-    .bs-bm-char > summary::-webkit-details-marker { display: none; }
-    .bs-bm-char-title {
-      display: inline-flex; align-items: center; gap: 7px; min-width: 0;
-      font-size: 13.5px; font-weight: 700; color: ${PRESET.uiTitle};
-    }
-    .bs-bm-char-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bs-bm-char-meta { flex: none; font-size: 11px; color: ${PRESET.uiMuted}; white-space: nowrap; }
-    .bs-bm-sess-list { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
-    .bs-bm-sess {
-      padding: 9px 11px; border-radius: 10px; background: ${PRESET.uiCard}; border: 1px solid ${PRESET.uiSep};
-    }
-    .bs-bm-sess-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 7px;
-    }
-    .bs-bm-sess-title {
-      display: inline-flex; align-items: center; gap: 6px; min-width: 0;
-      font-size: 12.5px; font-weight: 600; color: ${PRESET.uiText};
-    }
-    .bs-bm-now {
-      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
-      background: ${PRESET.uiSelected}; border: 1px solid ${PRESET.uiAccent}; color: ${PRESET.uiTitle};
-    }
-    .bs-bm-sess-right { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: ${PRESET.uiMuted}; }
-    .bs-bm-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .bs-bm-chip {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px 3px 7px; border-radius: 9px;
-      background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiBorder}; font-size: 12px; color: ${PRESET.uiTitle};
-      transition: background 0.12s ease, border-color 0.12s ease;
-    }
-    .bs-bm-chip:hover { background: ${PRESET.uiSelected}; }
-    .bs-bm-chip[data-c="red"] { border-color: rgba(201,93,102,0.55); }
-    .bs-bm-chip[data-c="gray"] { border-color: rgba(164,174,184,0.55); }
-    .bs-bm-chip[data-c="navy"] { border-color: rgba(107,139,196,0.55); }
-    .bs-bm-chip-go {
-      display: inline-flex; align-items: center; gap: 6px; padding: 1px 2px; border: 0; background: transparent;
-      color: inherit; font: inherit; cursor: pointer; line-height: 1.1;
-    }
-    .bs-bm-chip .bs-bm-sw { width: 16px; height: 24px; }
-    .bs-bm-chip strong { font-size: 12.5px; font-weight: 700; }
-    .bs-bm-chip-go-hint { font-size: 10.5px; color: ${PRESET.uiMuted}; }
-    .bs-bm-chip-x {
-      border: 0; background: transparent; color: ${PRESET.uiMuted}; font-size: 12px; font-weight: 700;
-      cursor: pointer; padding: 2px 4px; line-height: 1; border-radius: 5px;
-    }
-    .bs-bm-chip-x:hover { color: ${PRESET.uiTitle}; background: rgba(255,255,255,0.08); }
-    .bs-bm-empty {
-      padding: 22px 14px; text-align: center; border-radius: 11px;
-      background: ${PRESET.uiBg}; border: 1px dashed ${PRESET.uiBorder}; color: ${PRESET.uiMuted}; font-size: 12.5px; line-height: 1.6;
-    }
-    .bs-bm-empty-icons { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .bs-bm-empty-icons .bs-bm-sw { width: 22px; height: 32px; }
-    .bs-pv-name {
-      font-size: 15px; font-weight: 700; color: ${PRESET.pvName}; letter-spacing: -0.01em;
-      font-family: var(--pv-font-head, var(--pv-font-body, inherit));
-    }
-    .bs-pv-body {
-      position: relative; z-index: 1; padding: 13px 16px 15px; font-size: 13.5px; line-height: 1.72;
-      font-family: var(--pv-font-body, inherit);
-      word-break: var(--pv-wb, keep-all); overflow-wrap: break-word;
-    }
-    .bs-pv-body p { margin: 0 0 8px; }
-    .bs-pv-body p:last-child { margin-bottom: 0; }
-    .bs-pv-q2 {
-      display: block; padding: 7px 11px; border-radius: 8px;
-      background: ${PRESET.pvQ2Bg}; border-left: 3px solid ${PRESET.pvQ2Border}; color: ${PRESET.pvQ2Text};
-    }
-    .bs-pv-q1 {
-      display: block; padding: 3px 0 3px 10px;
-      border-left: 2px dotted ${PRESET.pvQ1Border}; color: ${PRESET.pvQ1Text}; font-size: 12.5px;
-    }
-    .bs-pv-orn {
-      position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: contain; opacity: 0.9;
-    }
-    .bs-pv-card[data-orn="none"] .bs-pv-orn { display: none; }
-    .bs-pv-orn-tr { top: 2px; right: 2px; width: 54px; height: 54px; background-image: var(--bs-img-rose); background-position: top right; z-index: 2; }
-    .bs-pv-orn-bl { bottom: 3px; left: 4px; width: 32px; height: 36px; background-image: var(--bs-img-seal); background-position: bottom left; z-index: 2; }
-    .bs-pv-orn-br { bottom: 2px; right: 3px; width: 42px; height: 42px; background-image: var(--bs-img-vine-br); background-position: bottom right; z-index: 2; }
-    .bs-pv-cap { font-size: 11.5px; color: ${PRESET.uiMuted}; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  };
 
-    /* Dedicated Front Modal Overlay for 2-Step Quick Install Wizard (z-index 50, zero backdrop-filter) */
-    .bs-wiz-backdrop {
-      position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
-      padding: 14px; background: rgba(6, 10, 8, 0.86);
-    }
-    .bs-wiz-backdrop[hidden] { display: none !important; }
-    .bs-wiz-dialog {
-      width: min(100%, 740px); max-height: calc(100vh - 28px); display: flex; flex-direction: column;
-      background: ${PRESET.uiBg}; border: 1.5px solid ${PRESET.uiAccent}; border-radius: 16px;
-      overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.52);
-    }
-    .bs-wiz-top {
-      flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 12px 16px; background: ${PRESET.uiCard}; border-bottom: 1px solid ${PRESET.uiBorder};
-    }
-    .bs-wiz-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .bs-wiz-title strong { font-size: 14.5px; color: ${PRESET.uiTitle}; }
-    .bs-wiz-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .bs-wiz-step {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep}; color: ${PRESET.uiMuted};
-    }
-    .bs-wiz-step[data-on="1"] { background: ${PRESET.uiPrimary}; border-color: rgba(241,219,204,0.34); color: #fffaf5; }
-    .bs-wiz-body { flex: 1; overflow-y: auto; padding: 14px 16px; }
-    .bs-wiz-foot-bar {
-      flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding: 11px 16px; background: ${PRESET.uiCard}; border-top: 1px solid ${PRESET.uiBorder};
-    }
-    .bs-wiz-foot-group { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; flex-wrap: wrap; }
-    .bs-wiz-foot-group[hidden] { display: none !important; }
-    .bs-wiz-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
-    .bs-wiz-sum-item { padding: 10px 12px; border-radius: 10px; background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep}; }
-    .bs-wiz-sum-item span { display: block; font-size: 11px; color: ${PRESET.uiMuted}; margin-bottom: 3px; }
-    .bs-wiz-sum-item strong { display: block; font-size: 13px; color: ${PRESET.uiTitle}; }
-
-    /* DiffChecker (Tab 3) */
-    .bs-diff-pill {
-      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiBorder}; color: ${PRESET.uiTitle};
-    }
-    .bs-diff-pill[data-st="changed"] { border-color: ${PRESET.uiAccent}; color: ${PRESET.uiAccent}; }
-    .bs-diff-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-    .bs-diff-tbl th, .bs-diff-tbl td {
-      padding: 7px 8px; text-align: left; border-top: 1px solid ${PRESET.uiSep}; vertical-align: middle;
-    }
-    .bs-diff-tbl th { font-size: 11px; color: ${PRESET.uiMuted}; border-top: 0; padding-top: 2px; }
-    .bs-diff-tbl tr[data-changed="1"] { background: rgba(207,160,88,0.10); }
-    .bs-diff-tbl tr[data-changed="1"] td:last-child { color: ${PRESET.uiAccent}; font-weight: 700; }
-    .bs-diff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    .bs-diff-box { padding: 10px 12px; border-radius: 10px; background: ${PRESET.uiSurface}; border: 1px solid ${PRESET.uiSep}; }
-    .bs-diff-box .k { font-size: 11px; color: ${PRESET.uiMuted}; margin-bottom: 4px; }
-    .bs-diff-box .v { font-size: 12.5px; font-weight: 700; color: ${PRESET.uiTitle}; line-height: 1.45; }
-    .bs-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .bs-chip {
-      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      background: ${PRESET.uiBg}; border: 1px solid ${PRESET.uiSep}; color: ${PRESET.uiText};
-    }
-    .bs-chip[data-kind="add"] { border-color: #759c7e; color: #b5e0be; }
-    .bs-chip[data-kind="rem"] { border-color: #c95d66; color: #f5b8bf; text-decoration: line-through; }
-    .bs-diff-details {
-      margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: ${PRESET.uiBg}; border: 1px solid ${PRESET.uiSep};
-    }
-    .bs-diff-details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: ${PRESET.uiTitle}; }
-    .bs-diff-pre {
-      margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,0.22);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px;
-      color: ${PRESET.uiMuted}; white-space: pre-wrap; word-break: break-word; line-height: 1.5; max-height: 220px; overflow: auto;
-    }
-
-    .bs-dirty-bar {
-      position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(calc(100% - 20px), 760px);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 10px 14px; border-radius: 13px; background: ${PRESET.uiCard};
-      border: 1.5px solid ${PRESET.uiAccent}; box-shadow: 0 6px 14px rgba(0,0,0,0.42); z-index: 30;
-    }
-    .bs-dirty-bar[hidden] { display: none !important; }
-    .bs-dirty-bar strong { display: block; font-size: 12.5px; color: ${PRESET.uiTitle}; }
-    .bs-dirty-bar span { display: block; font-size: 11.5px; color: ${PRESET.uiMuted}; }
-    .bs-conflict {
-      padding: 12px 14px; border-radius: 12px;
-      background: rgba(166,43,58,0.18); border: 1.5px solid rgba(201,93,102,0.55); color: #f3d6d9;
-      font-size: 12px; line-height: 1.55;
-    }
-    .bs-conflict[hidden] { display: none !important; }
-    .bs-conflict strong { display: block; font-size: 13px; color: #f8dfe2; margin-bottom: 3px; }
-    .bs-conflict p { margin: 4px 0 0; }
-    .bs-modal-backdrop {
-      position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 18px;
-      background: rgba(8, 12, 10, 0.78);
-    }
-    .bs-modal-backdrop[hidden] { display: none !important; }
-    .bs-modal-card {
-      width: min(100%, 420px); padding: 18px 20px; border-radius: 15px;
-      background: ${PRESET.uiCard}; border: 1.5px solid ${PRESET.uiAccent};
-      box-shadow: 0 8px 18px rgba(0,0,0,0.44);
-    }
-    .bs-modal-card h3 { margin: 0 0 8px; font-size: 15.5px; color: ${PRESET.uiTitle}; }
-    .bs-modal-card p { margin: 0; font-size: 13px; color: ${PRESET.uiText}; line-height: 1.6; }
-    .bs-modal-note {
-      margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: ${PRESET.uiSurface};
-      border: 1px solid ${PRESET.uiSep}; font-size: 12px; color: ${PRESET.uiMuted}; line-height: 1.5; white-space: pre-line;
-    }
-    .bs-modal-note[hidden] { display: none !important; }
-    .bs-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; justify-content: flex-end; }
-    @media (max-width: 640px) {
-      .bs-sticky-head { padding: 6px 0 5px; gap: 5px; }
-      .bs-top-card { padding: 8px 10px; gap: 6px; }
-      .bs-seg, .bs-seg-2, .bs-diff-grid, .bs-wiz-summary { grid-template-columns: 1fr; }
-      .bs-seg-4, .bs-seg-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  </style>`;
+  const loadedPreviewFonts = new Set();
+  let activeModalKeyDownCleanup = null;
 
   const buildPreviewCardHtml = (idPrefix) => `
     <div class="bs-pv-wrap">
@@ -3503,7 +3329,7 @@
         <div class="bs-pv-body">
           <p>오래된 창가 너머로 잔잔한 빗소리가 번져 들었다. 문장을 천천히 따라 읽다 보면 서체와 어절 줄바꿈의 차이를 한눈에 느낄 수 있다.</p>
           <p><span class="bs-pv-q2">“선택하신 서체와 장식, 줄바꿈이 실제 채팅 카드에 이렇게 반영됩니다.”</span></p>
-          <p><span class="bs-pv-q1">‘마음에 드는 조합을 고른 뒤 설치 또는 일괄 적용을 눌러 보세요.’</span></p>
+          <p><span class="bs-pv-q1">‘마음에 드는 조합을 고른 뒤 설치 또는 변경 적용을 눌러 보세요.’</span></p>
         </div>
       </div>
       <div class="bs-pv-cap">
@@ -3513,47 +3339,74 @@
     </div>
   `;
 
-  const buildSharedThreeOptionsHtml = (scope) => `
-    <section class="bs-card">
-      <h2>카드 장식 스타일</h2>
-      <p class="bs-sub">모서리 보태니컬 장식 방식을 고릅니다. (고화질 PNG는 1회 GPU 텍스처 디코딩으로 모바일에서 매우 가볍습니다)</p>
-      <div class="bs-seg" data-seg="ornament">
-        <button type="button" class="bs-seg-btn" data-bind="ornament" data-val="svg"><b>기본 SVG 벡터</b><span>초경량 벡터 일러스트</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="ornament" data-val="png"><b>고화질 PNG</b><span>회화풍 보태니컬 아트워크</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="ornament" data-val="none"><b>장식 끄기</b><span>극한 경량화 · 텍스트 집중</span></button>
-      </div>
-    </section>
+  const buildFoldCountOptionsHtml = () => {
+    const opts = [];
+    for (let n = FOLD_MIN; n <= FOLD_MAX; n++) {
+      opts.push(`<option value="${n}">최근 ${n}개${n === 6 ? ' (기본)' : ''}</option>`);
+    }
+    return opts.join('');
+  };
 
-    <section class="bs-card">
-      <h2>한글 줄바꿈 방식</h2>
-      <p class="bs-sub">장문 서술·대사의 줄바꿈 기준을 고릅니다. 상태창·표·편집창에는 영향을 주지 않습니다.</p>
-      <div class="bs-seg-2" data-seg="wordbreak">
-        <button type="button" class="bs-seg-btn" data-bind="wordbreak" data-val="keep-all"><b>어절 줄바꿈 (권장)</b><span>단어 단위로 자연스럽게 줄바꿈</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="wordbreak" data-val="normal"><b>글자 줄바꿈</b><span>글자 단위로 촘촘하게 채움</span></button>
+  const buildCoreSelectRowsHtml = (prefix) => `
+    <div class="bs-sp-row">
+      <div class="bs-sp-row-text">
+        <span class="bs-sp-row-title">카드 장식 스타일</span>
+        <span class="bs-sp-row-desc">모서리 보태니컬 장식 방식을 고릅니다. 고화질 PNG는 1회 GPU 텍스처 디코딩으로 모바일에서 가볍습니다.</span>
       </div>
-    </section>
-
-    <section class="bs-card">
-      <h2>서체 조합</h2>
-      <p class="bs-sub">본문과 제목·이름표 서체를 고릅니다. 선택한 서체만 조건부로 불러오므로 미선택 폰트는 다운로드하지 않습니다.</p>
-      <div class="bs-sub-label">본문 서체</div>
-      <div class="bs-seg" data-seg="bodyfont">
-        <button type="button" class="bs-seg-btn" data-bind="bodyfont" data-val="ridi"><b>리디바탕 (기본)</b><span>장문 소설에 편안한 명조</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="bodyfont" data-val="pretendard"><b>Pretendard</b><span>또렷하고 깔끔한 고딕</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="bodyfont" data-val="gyeonggi"><b>경기천년제목</b><span>고전·단아한 서체</span></button>
+      <div class="bs-sp-row-ctrl">
+        <select id="${prefix}-ornament" class="bs-sp-select" data-bind-select="ornament" aria-label="카드 장식 스타일">
+          <option value="svg">기본 SVG 벡터 (초경량)</option>
+          <option value="png">고화질 PNG (회화풍 아트워크)</option>
+          <option value="none">장식 끄기 (텍스트 집중)</option>
+        </select>
       </div>
-      <div class="bs-sub-label">제목 · 이름표 서체</div>
-      <div class="bs-seg-4" data-seg="headingfont">
-        <button type="button" class="bs-seg-btn" data-bind="headingfont" data-val="same"><b>기본 유지</b><span>본문·UI 따름</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="headingfont" data-val="gyeonggi"><b>경기천년제목</b><span>고풍 제목 강조</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="headingfont" data-val="ridi"><b>리디바탕</b><span>명조 제목</span></button>
-        <button type="button" class="bs-seg-btn" data-bind="headingfont" data-val="pretendard"><b>Pretendard</b><span>고딕 제목</span></button>
+    </div>
+    <div class="bs-sp-row">
+      <div class="bs-sp-row-text">
+        <span class="bs-sp-row-title">한글 줄바꿈 방식</span>
+        <span class="bs-sp-row-desc">장문 서술·대사의 줄바꿈 기준을 고릅니다. 상태창·표·편집창에는 영향을 주지 않습니다.</span>
       </div>
-      ${scope === 'settings' ? '<div class="bs-note-inline" id="bs-font-sys-note" hidden>※ [성능 설정]의 시스템 폰트 우선 모드가 켜져 있어 적용 시 모든 외부 웹폰트가 생략됩니다.</div>' : ''}
-    </section>
+      <div class="bs-sp-row-ctrl">
+        <select id="${prefix}-wordbreak" class="bs-sp-select" data-bind-select="wordbreak" aria-label="한글 줄바꿈 방식">
+          <option value="keep-all">어절 줄바꿈 (권장)</option>
+          <option value="normal">글자 줄바꿈</option>
+        </select>
+      </div>
+    </div>
+    <div class="bs-sp-row">
+      <div class="bs-sp-row-text">
+        <span class="bs-sp-row-title">본문 서체</span>
+        <span class="bs-sp-row-desc">선택한 서체만 조건부로 불러오므로 미선택 폰트는 다운로드하지 않습니다.</span>
+      </div>
+      <div class="bs-sp-row-ctrl">
+        <select id="${prefix}-bodyfont" class="bs-sp-select" data-bind-select="bodyfont" aria-label="본문 서체">
+          <option value="ridi">리디바탕 (기본 · 명조)</option>
+          <option value="pretendard">Pretendard (깔끔한 고딕)</option>
+          <option value="gyeonggi">경기천년제목 (고전 서체)</option>
+        </select>
+      </div>
+    </div>
+    <div class="bs-sp-row">
+      <div class="bs-sp-row-text">
+        <span class="bs-sp-row-title">제목 · 이름표 서체</span>
+        <span class="bs-sp-row-desc">캐릭터 이름표와 제목에 사용할 서체를 선택합니다.</span>
+      </div>
+      <div class="bs-sp-row-ctrl">
+        <select id="${prefix}-headingfont" class="bs-sp-select" data-bind-select="headingfont" aria-label="제목 · 이름표 서체">
+          <option value="same">기본 유지 (본문·UI 따름)</option>
+          <option value="gyeonggi">경기천년제목</option>
+          <option value="ridi">리디바탕</option>
+          <option value="pretendard">Pretendard</option>
+        </select>
+      </div>
+    </div>
   `;
 
   async function showSettings(initialTab = 'theme') {
+    if (typeof activeModalKeyDownCleanup === 'function') {
+      activeModalKeyDownCleanup();
+      activeModalKeyDownCleanup = null;
+    }
     isSettingsModalOpen = true;
     const openBookmarksDirect = initialTab === 'bookmarks';
     // Track A in-memory draft (0 DB writes / 0 host IPC while browsing & selecting options!)
@@ -3565,9 +3418,9 @@
     let bmSearchQuery = '';
     let bmClearConfirm = false;
     let bmClearTimer = null;
+    let toastHideTimer = null;
     let userTouchedUi = false;
     let userDismissedWizard = openBookmarksDirect;
-    const loadedPreviewFonts = new Set();
 
     // If cached snapshot already shows completely fresh uninstalled state, start directly in 2-step Wizard (unless opened via Bookmarks shortcut)
     if (!openBookmarksDirect && lastDbSnapshot) {
@@ -3577,351 +3430,431 @@
       }
     }
 
-    document.body.innerHTML = `${modalStyles()}
-      <div class="bs-app">
-        <div class="bs-shell">
-          <!-- Compact Sticky Top Bar (always visible while scrolling) -->
-          <div class="bs-sticky-head">
-            <div class="bs-top-card">
-              <div class="bs-top-r1">
-                <div class="bs-brand">
-                  <div class="bs-crest"><img src="${MENU_ICON_DATA_URI}" alt="" /></div>
-                  <h1>${PRESET.titleKo}<span>v${VERSION}</span></h1>
-                  <span class="bs-by-chip"><img src="${BRAND_LOGO_DATA_URI}" alt="" />by MiroseV</span>
-                </div>
-                <div class="bs-actions">
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-refresh">상태 다시 확인</button>
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-open-wizard">✦ 간편 마법사</button>
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-close">닫기</button>
-                </div>
-              </div>
-              <div class="bs-top-r2">
-                <div class="bs-stat-strip">
-                  <span class="bs-stat-pill" id="st-css" data-st="warn"><span class="bs-dot"></span><b>CSS</b><span id="st-css-txt">확인 중</span></span>
-                  <span class="bs-stat-pill" id="st-html" data-st="warn"><span class="bs-dot"></span><b>HTML</b><span id="st-html-txt">확인 중</span></span>
-                  <span class="bs-stat-pill" id="st-theme" data-st="warn"><span class="bs-dot"></span><b>환경</b><span id="st-theme-txt">${getEffectiveHostLabel(draft)}</span></span>
-                </div>
-                <div class="bs-top-acts">
-                  <button type="button" class="bs-btn bs-btn-xs bs-btn-primary" id="bs-install">✦ 설치 / 업데이트</button>
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-preauth">권한 확인</button>
-                  <button type="button" class="bs-btn bs-btn-xs bs-btn-danger" id="bs-uninstall">제거</button>
+    ensureModalStylesheet();
+    const initHeader = TAB_HEADER_COPY[activeTab] || TAB_HEADER_COPY.theme;
+    const initBmCount = countAllBookmarks();
+
+    document.body.innerHTML = `
+      <div class="bs-sp-page" id="bs-settings-root" data-bs-tab="${activeTab}">
+        <div class="bs-sp-shell">
+          <header class="bs-sp-header">
+            <div class="bs-sp-title-wrap">
+              <div class="bs-crest"><img src="${MENU_ICON_DATA_URI}" width="22" height="22" alt="" /></div>
+              <div>
+                <h1 id="bs-settings-title">${escapeHtml(initHeader.title)}</h1>
+                <div class="bs-sp-title-sub" id="bs-settings-subtitle">${escapeHtml(initHeader.subtitle)}</div>
+                <div style="margin-top:6px;">
+                  <span class="bs-brand-pill"><img class="bs-brand-mark" src="${BRAND_LOGO_DATA_URI}" width="18" height="18" alt="MiroseV" />v${VERSION} · by MiroseV</span>
                 </div>
               </div>
             </div>
+            <button type="button" class="bs-sp-outline-btn" id="bs-close">닫기 ✕</button>
+          </header>
 
-            <nav class="bs-tabs" id="bs-tabs-bar" role="tablist">
-              <button type="button" class="bs-tab" data-tab="theme" data-on="1">테마 설정</button>
-              <button type="button" class="bs-tab" data-tab="perf" data-on="0">성능 설정</button>
-              <button type="button" class="bs-tab" data-tab="bookmarks" data-on="0">책갈피 확인</button>
-              <button type="button" class="bs-tab" data-tab="diff" data-on="0">적용 확인</button>
-            </nav>
-          </div>
+          <nav class="bs-sp-tabs" id="bs-tabs-bar" aria-label="설정 탭">
+            <button type="button" class="bs-btn${activeTab === 'theme' ? ' active' : ''}" data-tab="theme" id="bs-tab-theme">테마 설정</button>
+            <button type="button" class="bs-btn${activeTab === 'perf' ? ' active' : ''}" data-tab="perf" id="bs-tab-perf">성능 설정</button>
+            <button type="button" class="bs-btn${activeTab === 'bookmarks' ? ' active' : ''}" data-tab="bookmarks" id="bs-tab-bookmarks">책갈피 확인${initBmCount ? ` (${initBmCount})` : ''}</button>
+            <button type="button" class="bs-btn${activeTab === 'diff' ? ' active' : ''}" data-tab="diff" id="bs-tab-diff">적용 확인</button>
+          </nav>
 
-          <div class="bs-toast" id="bs-toast" hidden>
-            <span id="bs-toast-txt"></span>
-            <button type="button" class="bs-toast-x" id="bs-toast-x" aria-label="알림 닫기">✕</button>
-          </div>
+          <div id="bs-settings-banner" class="bs-banner" role="status"></div>
 
           <div class="bs-conflict" id="bs-conflict-banner" role="alert" hidden>
             <strong>⚠ 호환 불가 — 장미서재(BriarStudy)와 백합 정원(LilyGarden)은 함께 쓸 수 없습니다</strong>
-            <p id="bs-conflict-css" hidden>현재 <b>${SIBLING_TITLE}</b> 테마 CSS가 설치되어 있습니다. 상단 [전환 설치]를 누르면 ${SIBLING_TITLE} CSS를 안전하게 제거하고 ${PRESET.titleKo}(으)로 교체합니다. (창냄 CNUI 등 다른 CSS는 보존)</p>
+            <p id="bs-conflict-css" hidden>현재 <b>${SIBLING_TITLE}</b> 테마 CSS가 설치되어 있습니다. [✦ 전환 설치]를 누르면 ${SIBLING_TITLE} CSS를 안전하게 제거하고 ${PRESET.titleKo}(으)로 교체합니다. (창냄 CNUI 등 다른 CSS는 보존)</p>
             <p id="bs-conflict-dual" hidden>두 테마 플러그인이 동시에 켜져 있습니다. RisuAI 플러그인 메뉴에서 사용하지 않을 쪽을 끄거나 삭제해 주세요. 비활성 테마의 런타임은 렉·중복 방지를 위해 자동 일시정지됩니다.</p>
             <p id="bs-conflict-paused" hidden>이 플러그인(${PRESET.titleKo})의 런타임은 현재 <b>일시정지</b> 상태입니다.</p>
           </div>
 
           <!-- ==================== 4-TAB FULL SETTINGS VIEW ==================== -->
           <div class="bs-view" id="bs-settings-view">
-            <!-- TAB: 테마 설정 -->
-            <div class="bs-panel" id="panel-theme">
-              <section class="bs-card">
-                <h2>실시간 카드 미리보기</h2>
-                <p class="bs-sub">선택한 장식·줄바꿈·서체·액자 구도가 즉시 반영됩니다. (탐색 중 DB/화면 통신 0회)</p>
-                ${buildPreviewCardHtml('pv-theme')}
-              </section>
-
-              ${buildSharedThreeOptionsHtml('settings')}
-
-              <section class="bs-card">
-                <h2>프로필 이미지 자동 비율 액자 (5종 모드)</h2>
-                <p class="bs-sub">정사각형·세로 캐릭터 일러스트가 잘리지 않도록 비율을 1회만 감지(세션 캐시)해 알맞게 표시합니다.</p>
-                <div class="bs-seg-5" id="seg-portrait">
-                  <button type="button" class="bs-seg-btn" data-val="auto"><b>자동 인식</b><span>비율 자동 판별</span></button>
-                  <button type="button" class="bs-seg-btn" data-val="full"><b>풀와이드</b><span>기본 배너형</span></button>
-                  <button type="button" class="bs-seg-btn" data-val="portrait"><b>초상화 액자</b><span>중앙 액자형</span></button>
-                  <button type="button" class="bs-seg-btn" data-val="split"><b>스플릿</b><span>좌우 컴팩트</span></button>
-                  <button type="button" class="bs-seg-btn" data-val="none"><b>숨기기</b><span>이름표만 표시</span></button>
+            <!-- TAB 1: 테마 설정 -->
+            <div class="bs-panel" id="panel-theme"${activeTab !== 'theme' ? ' hidden' : ''}>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">설치 및 관리 <span class="bs-sp-badge muted" id="st-overall-badge">확인 중</span></h2>
+                <div class="bs-sp-inset">
+                  <div class="bs-sp-row">
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-title" id="st-summary-title">${PRESET.titleKo} v${VERSION}</span>
+                      <span class="bs-sp-row-desc" id="st-summary-desc">CSS 확인 중 · HTML 확인 중 · 환경 ${escapeHtml(getEffectiveHostLabel(draft))}</span>
+                    </div>
+                    <div class="bs-sp-row-ctrl">
+                      <button type="button" class="bs-btn primary" id="bs-install">✦ 설치 / 업데이트</button>
+                      <button type="button" class="bs-sp-outline-btn" id="bs-open-wizard">간편 마법사 ↗</button>
+                    </div>
+                  </div>
+                  <div class="bs-sp-row">
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-desc">최신 DB 상태를 다시 확인하거나 권한 점검·테마 원상 복구 제거를 실행합니다.</span>
+                    </div>
+                    <div class="bs-sp-row-ctrl">
+                      <button type="button" class="bs-sp-outline-btn" id="bs-refresh">상태 다시 확인 ↻</button>
+                      <button type="button" class="bs-sp-outline-btn" id="bs-preauth">권한 확인</button>
+                      <button type="button" class="bs-sp-outline-btn danger" id="bs-uninstall">제거</button>
+                    </div>
+                  </div>
                 </div>
               </section>
 
-              <section class="bs-card">
-                <h2>독서 편의 · 마크다운 자동 보정</h2>
-                <div class="bs-row">
-                  <div>
-                    <strong>턴 표기 (n / m) 및 3색 꽃 책갈피
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">실시간 카드 미리보기 <span class="bs-sp-badge muted">로컬 · IPC 0회</span></h2>
+                <div class="bs-sp-inset">
+                  ${buildPreviewCardHtml('pv-theme')}
+                </div>
+              </section>
+
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">외형 및 서체</h2>
+                ${buildCoreSelectRowsHtml('bs-sel')}
+                <div class="bs-notice-warn" id="bs-font-sys-note" hidden>※ [성능 설정]의 시스템 폰트 우선 모드가 켜져 있어 적용 시 모든 외부 웹폰트가 생략됩니다.</div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">프로필 이미지 자동 비율 액자</span>
+                    <span class="bs-sp-row-desc">정사각형·세로 캐릭터 일러스트가 잘리지 않도록 비율을 1회 감지(세션 캐시)해 알맞게 표시합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-portrait" class="bs-sp-select" aria-label="프로필 이미지 자동 비율 액자">
+                      <option value="auto">자동 인식 (추천)</option>
+                      <option value="full">풀와이드 (배너형)</option>
+                      <option value="portrait">초상화 액자 (중앙형)</option>
+                      <option value="split">스플릿 (좌우 컴팩트)</option>
+                      <option value="none">숨기기 (이름표만)</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">독서 편의 및 마크다운 보정</h2>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">턴 표기 (n / m) 및 3색 꽃 책갈피
                       <span class="bs-bm-swatches" id="bs-bm-swatches" data-orn="svg" aria-hidden="true">
                         <span class="bs-bm-sw bs-bm-sw-red"></span>
                         <span class="bs-bm-sw bs-bm-sw-gray"></span>
                         <span class="bs-bm-sw bs-bm-sw-navy"></span>
                       </span>
-                    </strong>
-                    <small>카드 좌상단 턴 배지를 눌러 최대 3개의 꽃 책갈피를 꽂고, 플로팅 내비게이터에서 바로 이동합니다.</small>
+                    </span>
+                    <span class="bs-sp-row-desc">카드 좌상단 턴 배지를 눌러 최대 3개의 꽃 책갈피를 꽂고, 플로팅 내비게이터에서 바로 이동합니다.</span>
                   </div>
-                  <label class="bs-switch"><input type="checkbox" id="bs-show-turns"><span class="bs-slider"></span></label>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-show-turns', draft.showTurns, '턴 표기 및 3색 꽃 책갈피')}
+                  </div>
                 </div>
-                <div class="bs-row">
-                  <div>
-                    <strong>상태창·삽화(&lt;div&gt;/&lt;img&gt;) 뒤 대사 마크다운 자동 보정</strong>
-                    <small>상태창이나 삽화 직후 빈 줄이 사라져 따옴표 대사·생각 말풍선이 풀리는 현상을 자동 보정합니다. (DB 쓰기 0회)</small>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">상태창·삽화(&lt;div&gt;/&lt;img&gt;) 뒤 대사 마크다운 자동 보정</span>
+                    <span class="bs-sp-row-desc">상태창이나 삽화 직후 빈 줄이 사라져 따옴표 대사·생각 말풍선이 풀리는 현상을 자동 보정합니다. (DB 쓰기 0회)</span>
                   </div>
-                  <label class="bs-switch"><input type="checkbox" id="bs-fix-div-md"><span class="bs-slider"></span></label>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-fix-div-md', draft.fixDivMarkdown, '상태창·삽화 뒤 대사 마크다운 자동 보정')}
+                  </div>
                 </div>
               </section>
             </div>
 
             <!-- TAB 2: 성능 설정 -->
-            <div class="bs-panel" id="panel-perf" hidden>
-              <section class="bs-card">
-                <div class="bs-card-head">
-                  <h2>모바일 경량화 옵션 (Lite Mode)</h2>
-                  <button type="button" class="bs-btn bs-btn-sm" id="bs-lite-preset">구형 모바일 추천 프리셋</button>
+            <div class="bs-panel" id="panel-perf"${activeTab !== 'perf' ? ' hidden' : ''}>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">모바일 경량화 (Lite Mode)</h2>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">구형 모바일 추천 프리셋</span>
+                    <span class="bs-sp-row-desc">구형 아이폰·아이패드 및 초장문 채팅 환경에서 그림자·헤더·웹폰트를 한 번에 경량화합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <button type="button" class="bs-sp-outline-btn" id="bs-lite-preset">추천 프리셋 켜기</button>
+                  </div>
                 </div>
-                <p class="bs-sub">구형 아이폰·아이패드 및 초장문 채팅 환경에서 GPU·네트워크 부하를 줄입니다.</p>
-                <div class="bs-row">
-                  <div><strong>그림자 · 애니메이션 경량화</strong><small>카드·모달 그림자와 전환 애니메이션을 끄고 GPU 부하를 줄입니다.</small></div>
-                  <label class="bs-switch"><input type="checkbox" id="bs-lite-effects"><span class="bs-slider"></span></label>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">그림자 · 애니메이션 경량화</span>
+                    <span class="bs-sp-row-desc">카드·모달 그림자와 전환 애니메이션을 끄고 GPU 부하를 줄입니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-lite-effects', draft.lite.reduceEffects, '그림자 · 애니메이션 경량화')}
+                  </div>
                 </div>
-                <div class="bs-row">
-                  <div><strong>컴팩트 프로필 헤더</strong><small>이미지 헤더 높이를 줄여 모바일에서 한 화면에 더 많은 글을 봅니다.</small></div>
-                  <label class="bs-switch"><input type="checkbox" id="bs-lite-header"><span class="bs-slider"></span></label>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">컴팩트 프로필 헤더</span>
+                    <span class="bs-sp-row-desc">이미지 헤더 높이를 줄여 모바일에서 한 화면에 더 많은 글을 봅니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-lite-header', draft.lite.compactHeader, '컴팩트 프로필 헤더')}
+                  </div>
                 </div>
-                <div class="bs-row">
-                  <div><strong>시스템 폰트 우선 모드 (웹폰트 생략)</strong><small>외부 웹폰트 다운로드 없이 기기 기본 명조·고딕으로 즉시 렌더링합니다.</small></div>
-                  <label class="bs-switch"><input type="checkbox" id="bs-lite-font"><span class="bs-slider"></span></label>
-                </div>
-              </section>
-
-              <section class="bs-card">
-                <h2>장기 채팅 가리기 (모바일 발열·렉 방지)</h2>
-                <p class="bs-sub">최근 지정한 개수만 화면에 남기고 오래된 채팅을 접습니다. LLM 기억에는 영향이 없으며 책갈피 점프 시 자동 해제됩니다.</p>
-                <div class="bs-row">
-                  <div><strong>과거 채팅 가리기 사용</strong><small>상단에 [이전 채팅 펼치기] 배너가 생기고 최근 N개만 표시합니다.</small></div>
-                  <label class="bs-switch"><input type="checkbox" id="bs-fold-enabled"><span class="bs-slider"></span></label>
-                </div>
-                <div class="bs-row" id="row-fold-count">
-                  <div><strong>표시할 최근 채팅 수 (2~20)</strong><small>접힌 메시지는 언제든 +5개 / 전체 보기로 펼칠 수 있습니다.</small></div>
-                  <div class="bs-numctl">
-                    <button type="button" class="bs-step-btn" id="bs-fold-dec">−</button>
-                    <input type="number" class="bs-numinput" id="bs-fold-count" min="${FOLD_MIN}" max="${FOLD_MAX}" step="1" inputmode="numeric">
-                    <button type="button" class="bs-step-btn" id="bs-fold-inc">+</button>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">시스템 폰트 우선 모드 (웹폰트 생략)</span>
+                    <span class="bs-sp-row-desc">외부 웹폰트 다운로드 없이 기기 기본 명조·고딕으로 즉시 렌더링합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-lite-font', draft.lite.systemFont, '시스템 폰트 우선 모드')}
                   </div>
                 </div>
               </section>
 
-              <section class="bs-card">
-                <h2>응답 이동 내비게이터 (DOM 경량화)</h2>
-                <p class="bs-sub">상시 플로팅은 단일 위젯 1개만 사용해 카드별 삽입보다 DOM 부하가 훨씬 적습니다. (PocketRisu 내장 버튼 자동 대체)</p>
-                <div class="bs-seg" id="seg-navmode">
-                  <button type="button" class="bs-seg-btn" data-val="floating"><b>상시 플로팅 (권장)</b><span>단일 위젯 1개 · 책갈피 점프</span></button>
-                  <button type="button" class="bs-seg-btn" data-val="card"><b>카드 상·하단 바</b><span>각 카드 위아래 4분할 바</span></button>
-                  <button type="button" class="bs-seg-btn" data-val="off"><b>사용 안 함</b><span>내비게이터 숨김</span></button>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">장기 채팅 가리기 (모바일 발열·렉 방지)</h2>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">과거 채팅 가리기 사용</span>
+                    <span class="bs-sp-row-desc">최근 지정한 개수만 화면에 남기고 오래된 채팅을 접습니다. LLM 기억에는 영향이 없으며 책갈피 점프 시 자동 해제됩니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-fold-enabled', draft.chatFoldEnabled, '과거 채팅 가리기 사용')}
+                  </div>
                 </div>
-                <div id="row-float-pos" style="margin-top:10px;">
-                  <div class="bs-seg" id="seg-floatpos">
-                    <button type="button" class="bs-seg-btn" data-val="right"><b>우측 중앙</b><span>오른손 엄지 최적화</span></button>
-                    <button type="button" class="bs-seg-btn" data-val="left"><b>좌측 중앙</b><span>왼손 엄지 최적화</span></button>
-                    <button type="button" class="bs-seg-btn" data-val="bottom"><b>하단 (입력창 위)</b><span>입력창 확장 자동 회피</span></button>
+                <div class="bs-sp-row" id="row-fold-count">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">표시할 최근 채팅 수</span>
+                    <span class="bs-sp-row-desc">접힌 메시지는 상단 배너에서 언제든 +5개 보기 / 전체 보기로 펼칠 수 있습니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-fold-count" class="bs-sp-select" aria-label="표시할 최근 채팅 수">
+                      ${buildFoldCountOptionsHtml()}
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">응답 이동 내비게이터 (DOM 경량화)</h2>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">내비게이터 표시 방식</span>
+                    <span class="bs-sp-row-desc">상시 플로팅은 단일 위젯 1개만 사용해 카드별 삽입보다 DOM 부하가 훨씬 적습니다. (PocketRisu 내장 버튼 자동 대체)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-navmode" class="bs-sp-select" aria-label="내비게이터 표시 방식">
+                      <option value="floating">상시 플로팅 (권장)</option>
+                      <option value="card">카드 상·하단 바</option>
+                      <option value="off">사용 안 함</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-inset" id="row-float-pos">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">플로팅 내비게이터 위치</span>
+                    <span class="bs-sp-row-desc">채팅 입력창이나 다른 버튼과 겹치지 않는 자리를 선택하세요.</span>
+                  </div>
+                  <div class="bs-sp-pos-grid" id="seg-floatpos">
+                    <button type="button" class="bs-sp-pos-btn" data-bs-floatpos="left">
+                      <span class="bs-sp-pos-thumb"><span class="bs-sp-pos-dot lm"></span></span>
+                      <span>좌측 중앙</span>
+                      <span class="bs-sp-radio"></span>
+                    </button>
+                    <button type="button" class="bs-sp-pos-btn" data-bs-floatpos="right">
+                      <span class="bs-sp-pos-thumb"><span class="bs-sp-pos-dot rm"></span></span>
+                      <span>우측 중앙 (기본)</span>
+                      <span class="bs-sp-radio"></span>
+                    </button>
+                    <button type="button" class="bs-sp-pos-btn" data-bs-floatpos="bottom">
+                      <span class="bs-sp-pos-thumb"><span class="bs-sp-pos-dot bc"></span></span>
+                      <span>하단 (입력창 위)</span>
+                      <span class="bs-sp-radio"></span>
+                    </button>
                   </div>
                 </div>
               </section>
             </div>
 
-            <!-- TAB: 책갈피 확인 (캐릭터 봇 · 채팅 세션 2단 그룹 통합 뷰, Zero-Lag 온디맨드) -->
-            <div class="bs-panel" id="panel-bookmarks" hidden>
-              <section class="bs-card bs-bm-overview" id="bs-bm-overview" data-orn="svg">
-                <div class="bs-card-head">
-                  <h2>저장된 책갈피 통합 확인</h2>
-                  <div class="bs-actions">
-                    <button type="button" class="bs-btn bs-btn-xs" id="bs-bm-reload">목록 새로고침</button>
-                    <button type="button" class="bs-btn bs-btn-xs bs-btn-danger" id="bs-bm-clear-all">전체 삭제</button>
+            <!-- TAB 3: 책갈피 확인 -->
+            <div class="bs-panel" id="panel-bookmarks"${activeTab !== 'bookmarks' ? ' hidden' : ''}>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">저장된 책갈피 <span class="bs-sp-badge muted" id="bs-bm-count-badge">${initBmCount}개</span></h2>
+                <div class="bs-sp-inset bs-bm-overview" id="bs-bm-overview" data-orn="svg">
+                  <div class="bs-sp-row">
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-title">캐릭터 · 채팅 세션별 통합 목록</span>
+                      <span class="bs-sp-row-desc">책갈피를 누르면 해당 턴으로 바로 이동합니다. (다른 캐릭터의 책갈피는 좌측 목록 클릭 시 자동 이동)</span>
+                    </div>
+                    <div class="bs-sp-row-ctrl">
+                      <button type="button" class="bs-sp-outline-btn" id="bs-bm-reload">목록 새로고침 ↻</button>
+                      <button type="button" class="bs-sp-outline-btn danger" id="bs-bm-clear-all">전체 삭제</button>
+                    </div>
                   </div>
+                  <input type="search" class="bs-input" id="bs-bm-search" placeholder="캐릭터 봇 또는 채팅 세션 이름으로 검색..." autocomplete="off" />
+                  <div class="bs-bm-summary" id="bs-bm-summary"></div>
+                  <div class="bs-bm-groups" id="bs-bm-list"></div>
                 </div>
-                <p class="bs-sub">어느 캐릭터 봇의 어떤 채팅 세션에 몇 번 턴 책갈피가 꽂혀 있는지 모아 보고, 책갈피를 누르면 해당 턴으로 바로 이동합니다. (다른 캐릭터의 책갈피는 좌측 목록에서 해당 캐릭터를 누르면 자동 이동)</p>
-                <div class="bs-bm-toolbar">
-                  <input type="search" class="bs-bm-search" id="bs-bm-search" placeholder="캐릭터 봇 또는 채팅 세션 이름으로 검색..." autocomplete="off">
-                </div>
-                <div class="bs-bm-summary" id="bs-bm-summary"></div>
-                <div class="bs-bm-groups" id="bs-bm-list"></div>
               </section>
             </div>
 
-            <!-- TAB: 적용 확인 (Zero-Lag On-Demand DiffChecker + 환경 · 로그) -->
-            <div class="bs-panel" id="panel-diff" hidden>
-              <section class="bs-card">
-                <div class="bs-card-head">
-                  <h2>변경 전·후 설정 비교 (DiffChecker)</h2>
-                  <div class="bs-actions">
-                    <span class="bs-diff-pill" id="bs-diff-badge">확인 중</span>
-                    <button type="button" class="bs-btn bs-btn-xs" id="bs-diff-only-changed">변경 항목만 보기</button>
+            <!-- TAB 4: 적용 확인 -->
+            <div class="bs-panel" id="panel-diff"${activeTab !== 'diff' ? ' hidden' : ''}>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">변경 전·후 설정 비교 (DiffChecker) <span class="bs-sp-badge muted" id="bs-diff-badge">확인 중</span></h2>
+                <div class="bs-sp-inset">
+                  <div class="bs-sp-row">
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-desc">이 탭을 열었을 때만 메모리 스냅샷으로 비교합니다(추가 DB 읽기 0회).</span>
+                    </div>
+                    <div class="bs-sp-row-ctrl">
+                      <button type="button" class="bs-sp-outline-btn" id="bs-diff-only-changed">변경 항목만 보기</button>
+                      <button type="button" class="bs-sp-outline-btn" id="bs-refresh-diff">상태 다시 확인 ↻</button>
+                    </div>
                   </div>
+                  <table class="bs-diff-tbl">
+                    <thead><tr><th>설정 항목</th><th>현재 적용됨</th><th>변경 예정</th></tr></thead>
+                    <tbody id="bs-diff-tbody"></tbody>
+                  </table>
                 </div>
-                <p class="bs-sub">이 탭을 열었을 때만 메모리 스냅샷으로 비교합니다(추가 DB 읽기 0회). 최신 DB를 다시 읽으려면 상단 [상태 다시 확인]을 눌러 주세요.</p>
-                <table class="bs-diff-tbl">
-                  <thead><tr><th>설정 항목</th><th>현재 적용됨</th><th>변경 예정</th></tr></thead>
-                  <tbody id="bs-diff-tbody"></tbody>
-                </table>
               </section>
 
-              <section class="bs-card">
-                <h2>DB 반영 예상 Diff · 창냄(CNUI) 방화벽 확인</h2>
-                <div class="bs-diff-grid" id="bs-diff-db-grid"></div>
-                <div class="bs-sub-label" style="margin-top:11px;">CSS 포함 모듈 변화</div>
-                <div class="bs-chips" id="bs-diff-chips"></div>
-                <details class="bs-diff-details" id="bs-diff-details">
-                  <summary>마커 경계 · @import · 예상 CSS 요약 보기</summary>
-                  <pre class="bs-diff-pre" id="bs-diff-pre"></pre>
-                </details>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">DB 반영 예상 Diff · 창냄(CNUI) 방화벽</h2>
+                <div class="bs-sp-inset">
+                  <div class="bs-diff-grid" id="bs-diff-db-grid"></div>
+                  <div class="bs-sp-row-title" style="font-size:13px;">CSS 포함 모듈 변화</div>
+                  <div class="bs-chips" id="bs-diff-chips"></div>
+                  <details class="bs-details" id="bs-diff-details">
+                    <summary>마커 경계 · @import · 예상 CSS 요약 보기</summary>
+                    <pre class="bs-log-box" id="bs-diff-pre"></pre>
+                  </details>
+                </div>
               </section>
 
-              <section class="bs-card">
-                <h2>실행 환경 지정 · 최근 작업 기록</h2>
-                <div class="bs-row">
-                  <div>
-                    <strong>실행 환경 지정</strong>
-                    <small>PocketRisu 내장 버튼 제어 및 DB 쓰기 방식을 자동 감지하거나 수동 지정합니다.</small>
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">실행 환경 및 작업 기록</h2>
+                <div class="bs-notice-warn">공식 RisuAI와 PocketRisu만 공식 지원합니다. 그 외 비공식 RisuAI 포크는 지원하지 않습니다.</div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">실행 중인 앱</span>
+                    <span class="bs-sp-row-desc">PocketRisu 내장 버튼 제어 및 DB 쓰기 방식을 자동 감지하거나 수동 지정합니다.</span>
                   </div>
-                  <select class="bs-select" id="bs-host-mode">
-                    <option value="auto">자동 감지</option>
-                    <option value="risuai">RisuAI</option>
-                    <option value="pocketrisu">PocketRisu</option>
-                  </select>
+                  <div class="bs-sp-row-ctrl">
+                    <select class="bs-sp-select" id="bs-host-mode" aria-label="실행 중인 앱">
+                      <option value="auto">자동 감지 (추천)</option>
+                      <option value="risuai">공식 RisuAI</option>
+                      <option value="pocketrisu">PocketRisu</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="bs-log" id="bs-log">옵션을 자유롭게 고른 뒤 하단 [변경 설정 일괄 적용] 또는 상단 [설치 / 업데이트]를 눌러 주세요.</div>
+                <div class="bs-sp-inset">
+                  <pre class="bs-log-box" id="bs-log">옵션을 자유롭게 고른 뒤 하단 [변경 적용] 또는 [✦ 설치 / 업데이트]를 눌러 주세요.</pre>
+                </div>
               </section>
             </div>
           </div>
 
-          <!-- Unified MiroseV Brand & GitHub Footer Card (3-way fallback external links) -->
-          <footer class="bs-brand-foot" aria-label="MiroseV 브랜드 및 프로젝트 링크">
-            <div class="bs-brand-hero">
-              <img class="bs-brand-hero-img" src="${BRAND_BANNER_DATA_URI}" alt="" />
-              <div class="bs-brand-hero-scrim" aria-hidden="true"></div>
-              <div class="bs-brand-hero-inner">
-                <img class="bs-brand-avatar" src="${BRAND_LOGO_DATA_URI}" alt="MiroseV" />
-                <div class="bs-brand-meta">
-                  <div class="bs-brand-title">
-                    <span>MiroseV</span>
-                    <span class="bs-brand-pill">v${VERSION} · 자동 업데이트 지원</span>
+          <!-- Unified MiroseV Brand & GitHub Footer Card (RisuPotify 1:1 style, §2.6 3-way fallback) -->
+          <footer class="bs-brand-card" id="bs-brand-footer" aria-label="브랜드 및 프로젝트 정보">
+            <img class="bs-brand-banner" src="${BRAND_BANNER_DATA_URI}" width="520" height="223" loading="lazy" decoding="async" alt="MiroseV Brand Banner" />
+            <div class="bs-brand-body">
+              <div class="bs-brand-head">
+                <img class="bs-brand-avatar" src="${BRAND_LOGO_DATA_URI}" width="48" height="48" loading="lazy" decoding="async" alt="MiroseV" />
+                <div class="bs-sp-row-text">
+                  <span class="bs-sp-row-title">${PRESET.titleKo} v${VERSION} by MiroseV</span>
+                  <span class="bs-sp-row-desc">공식 RisuAI · PocketRisu 전용 · 네이티브 자동 업데이트 지원 · GNU AGPL-3.0</span>
+                </div>
+              </div>
+              <div class="bs-brand-links">
+                <div class="bs-field">
+                  <label for="bs-url-repo">프로젝트 GitHub 저장소 (자동 업데이트 원본)</label>
+                  <div class="bs-brand-link-row">
+                    <input id="bs-url-repo" class="bs-input bs-brand-url" type="text" readonly value="${REPO_URL}" />
+                    <button type="button" class="bs-sp-outline-btn" id="bs-open-repo">GitHub 열기 ↗</button>
+                    <button type="button" class="bs-sp-outline-btn" id="bs-copy-repo">주소 복사</button>
                   </div>
-                  <div class="bs-brand-sub">Mirose Venner, The Gardener of the Poisoned Labyrinth · GNU AGPL-3.0</div>
                 </div>
-              </div>
-            </div>
-            <div class="bs-brand-links">
-              <div class="bs-link-group">
-                <span class="bs-link-label">프로젝트 저장소 (GitHub · 자동 업데이트 · 문서)</span>
-                <div class="bs-link-row">
-                  <button type="button" class="bs-btn bs-btn-xs bs-btn-primary" id="bs-open-repo">저장소 열기</button>
-                  <input type="text" class="bs-url-input" id="bs-url-repo" readonly value="${REPO_URL}" aria-label="프로젝트 GitHub 주소" />
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-copy-repo">주소 복사</button>
+                <div class="bs-field">
+                  <label for="bs-url-profile">제작자 MiroseV 프로필</label>
+                  <div class="bs-brand-link-row">
+                    <input id="bs-url-profile" class="bs-input bs-brand-url" type="text" readonly value="${PROFILE_URL}" />
+                    <button type="button" class="bs-sp-outline-btn" id="bs-open-profile">MiroseV 열기 ↗</button>
+                    <button type="button" class="bs-sp-outline-btn" id="bs-copy-profile">주소 복사</button>
+                  </div>
                 </div>
-              </div>
-              <div class="bs-link-group">
-                <span class="bs-link-label">제작자 프로필 (MiroseV GitHub)</span>
-                <div class="bs-link-row">
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-open-profile">프로필 열기</button>
-                  <input type="text" class="bs-url-input" id="bs-url-profile" readonly value="${PROFILE_URL}" aria-label="MiroseV GitHub 프로필 주소" />
-                  <button type="button" class="bs-btn bs-btn-xs" id="bs-copy-profile">주소 복사</button>
-                </div>
-              </div>
-              <div class="bs-brand-note">
-                ※ RisuAI · PocketRisu 공식 환경 전용 · 네이티브 자동 업데이트(//@update-url) 지원 · 새 창 열기가 차단되면 주소가 자동으로 복사됩니다.
               </div>
             </div>
           </footer>
         </div>
 
-        <!-- Dedicated Front Modal Overlay: 2-Step Quick Install Wizard -->
-        <div class="bs-wiz-backdrop" id="bs-wizard-view" role="dialog" aria-modal="true" hidden>
-          <div class="bs-wiz-dialog">
-            <div class="bs-wiz-top">
-              <div class="bs-wiz-title">
-                <strong>✦ ${PRESET.titleKo} 간편 설치 마법사</strong>
-                <div class="bs-wiz-steps">
-                  <span class="bs-wiz-step" id="wiz-ind-1" data-on="1">1. 취향 고르기</span>
-                  <span class="bs-wiz-step" id="wiz-ind-2" data-on="0">2. 확인 및 설치</span>
-                </div>
-              </div>
-              <button type="button" class="bs-btn bs-btn-xs" id="bs-wiz-to-full">✕ 전체 설정으로</button>
+        <!-- 2-Step Quick Install Wizard Submodal (RisuPotify Onboarding Style) -->
+        <div class="bs-submodal-backdrop" id="bs-wizard-view" role="dialog" aria-modal="true" hidden>
+          <div class="bs-submodal">
+            <div class="bs-submodal-head">
+              <h3>✦ ${PRESET.titleKo} 간편 시작</h3>
+              <button type="button" class="bs-sp-outline-btn sm" id="bs-wiz-to-full">전체 설정으로 ✕</button>
             </div>
+            <div class="bs-submodal-body" id="bs-wiz-body">
+              <div class="bs-steps">
+                <div class="bs-step active" id="wiz-ind-1">1. 취향 고르기</div>
+                <div class="bs-step" id="wiz-ind-2">2. 확인 및 설치</div>
+              </div>
 
-            <div class="bs-wiz-body" id="bs-wiz-body">
-              <!-- Wizard Step 1 -->
-              <div id="wiz-step-1">
-                <section class="bs-card">
-                  <h2>실시간 카드 미리보기</h2>
-                  <p class="bs-sub">아래 3가지 취향을 고르면 카드 모양이 즉시 바뀝니다. 나머지 기능은 최적 기본값으로 자동 적용됩니다.</p>
+              <div id="wiz-step-1" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="bs-sp-inset">
                   ${buildPreviewCardHtml('pv-wiz')}
-                </section>
-                ${buildSharedThreeOptionsHtml('wizard')}
-                <div class="bs-note-inline">
-                  ※ 나머지 옵션(플로팅 내비게이터 · 프로필 자동 액자 · 턴/책갈피 · 삽화 뒤 대사 보정)은 최적 기본값으로 자동 적용되며, 창냄(CNUI)과 기존 커스텀 CSS는 방화벽으로 안전하게 보존됩니다.
+                </div>
+                <div class="bs-sp-inset">
+                  ${buildCoreSelectRowsHtml('wiz-sel')}
+                </div>
+                <div class="bs-guide">
+                  나머지 옵션(상시 플로팅 내비게이터 · 프로필 자동 액자 · 턴/책갈피 · 삽화 뒤 대사 보정)은 최적 기본값으로 자동 적용되며, 창냄(CNUI)과 기존 커스텀 CSS는 방화벽으로 안전하게 보존됩니다.
                 </div>
               </div>
 
-              <!-- Wizard Step 2 -->
-              <div id="wiz-step-2" hidden>
-                <section class="bs-card">
-                  <h2>선택한 취향으로 바로 설치합니다</h2>
-                  <p class="bs-sub">아래 설정으로 ${PRESET.titleKo} v${VERSION}을(를) 설치합니다. 설치 후에도 [테마 설정]·[성능 설정] 탭에서 언제든 자유롭게 바꿀 수 있습니다.</p>
+              <div id="wiz-step-2" style="display:flex;flex-direction:column;gap:14px;" hidden>
+                <div class="bs-sp-inset">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">선택한 취향으로 바로 설치합니다</span>
+                    <span class="bs-sp-row-desc">아래 설정으로 ${PRESET.titleKo} v${VERSION}을(를) 설치합니다. 설치 후에도 [테마 설정]·[성능 설정] 탭에서 언제든 자유롭게 바꿀 수 있습니다.</span>
+                  </div>
                   <div class="bs-wiz-summary">
                     <div class="bs-wiz-sum-item"><span>카드 장식 스타일</span><strong id="wiz-sum-orn">-</strong></div>
                     <div class="bs-wiz-sum-item"><span>한글 줄바꿈 방식</span><strong id="wiz-sum-wb">-</strong></div>
                     <div class="bs-wiz-sum-item"><span>서체 조합</span><strong id="wiz-sum-font">-</strong></div>
                   </div>
-                  <div class="bs-note-inline">
+                  <div class="bs-guide">
                     기본 적용 항목: 상시 플로팅 내비게이터 · 프로필 자동 액자 · 턴 표기/3색 책갈피 · 삽화 뒤 대사 보정 · 창냄(CNUI) 보존
                   </div>
-                  <div class="bs-wiz-brand-cap">
-                    <img src="${BRAND_LOGO_DATA_URI}" alt="" />
-                    <span>Designed by <b style="color:${PRESET.uiTitle};">MiroseV</b> (Mirose Venner) · RisuAI / PocketRisu 네이티브 자동 업데이트 지원</span>
+                  <div class="bs-row" style="padding-top:4px;">
+                    <span class="bs-brand-pill"><img class="bs-brand-mark" src="${BRAND_LOGO_DATA_URI}" width="18" height="18" alt="MiroseV" />v${VERSION} · by MiroseV · 공식 RisuAI / PocketRisu 전용</span>
                   </div>
-                </section>
+                </div>
               </div>
             </div>
-
-            <div class="bs-wiz-foot-bar">
-              <div class="bs-wiz-foot-group" id="wiz-foot-1">
-                <button type="button" class="bs-btn bs-btn-sm" id="bs-wiz-to-full-b">전체 설정으로 전환</button>
-                <button type="button" class="bs-btn bs-btn-primary" id="bs-wiz-next">다음: 설치 확인 →</button>
+            <div class="bs-submodal-foot">
+              <div class="bs-row-between" id="wiz-foot-1" style="width:100%;">
+                <button type="button" class="bs-btn ghost" id="bs-wiz-to-full-b">전체 설정으로 전환</button>
+                <button type="button" class="bs-btn primary" id="bs-wiz-next">다음 단계로 →</button>
               </div>
-              <div class="bs-wiz-foot-group" id="wiz-foot-2" hidden>
-                <button type="button" class="bs-btn bs-btn-sm" id="bs-wiz-prev">← 이전 단계</button>
-                <button type="button" class="bs-btn bs-btn-primary" id="bs-wiz-install">✦ 설치 / 업데이트</button>
+              <div class="bs-row-between" id="wiz-foot-2" style="width:100%;" hidden>
+                <button type="button" class="bs-btn ghost" id="bs-wiz-prev">← 이전 단계</button>
+                <button type="button" class="bs-btn primary" id="bs-wiz-install">✦ 설치 / 업데이트</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Track B Commit Bar -->
-        <div class="bs-dirty-bar" id="bs-dirty-bar" hidden>
-          <div>
-            <strong>변경 대기 중인 설정이 있습니다</strong>
-            <span id="bs-dirty-desc">고르기를 마친 뒤 [변경 설정 일괄 적용]을 누르면 1회만 반영됩니다.</span>
-          </div>
-          <div class="bs-actions">
-            <button type="button" class="bs-btn bs-btn-sm" id="bs-revert">되돌리기</button>
-            <button type="button" class="bs-btn bs-btn-sm bs-btn-primary" id="bs-apply-all">✦ 변경 설정 일괄 적용</button>
+        <!-- Track B Floating Pending Bar (RisuPotify 1:1 style) -->
+        <div id="bs-pending-bar" class="bs-pending-bar" role="region" aria-label="변경 대기 설정">
+          <span id="bs-pending-summary" class="bs-pending-summary"></span>
+          <div class="bs-pending-actions">
+            <button type="button" class="bs-sp-outline-btn" id="bs-revert">변경 취소</button>
+            <button type="button" class="bs-btn primary" id="bs-apply-all">변경 적용</button>
           </div>
         </div>
 
-        <!-- Post-Apply F5 Guidance Modal (zero backdrop-filter, no broken auto-reload button) -->
-        <div class="bs-modal-backdrop" id="bs-reload-modal" role="dialog" aria-modal="true" hidden>
-          <div class="bs-modal-card">
-            <h3 id="bs-rm-title">✦ 적용이 완료되었습니다</h3>
-            <p id="bs-rm-desc">변경된 테마와 스타일을 화면에 완전히 반영하려면 키보드 F5 또는 브라우저 새로고침 버튼을 눌러 주세요.</p>
-            <div class="bs-modal-note" id="bs-rm-note" hidden></div>
-            <div class="bs-modal-actions">
-              <button type="button" class="bs-btn bs-btn-primary" id="bs-rm-later">확인</button>
+        <!-- Floating Auto-Dismiss Toast (RisuPotify 1:1 style) -->
+        <div id="bs-floating-toast" class="bs-floating-toast" role="status" aria-live="polite"></div>
+
+        <!-- Post-Apply F5 Guidance Submodal (RisuPotify .bs-submodal style) -->
+        <div class="bs-submodal-backdrop" id="bs-reload-modal" role="dialog" aria-modal="true" hidden>
+          <div class="bs-submodal sm">
+            <div class="bs-submodal-head">
+              <h3 id="bs-rm-title">✦ 적용이 완료되었습니다</h3>
+            </div>
+            <div class="bs-submodal-body">
+              <p id="bs-rm-desc" style="margin:0;font-size:13.5px;line-height:1.6;color:var(--bs-text);">변경된 테마와 스타일을 화면에 완전히 반영하려면 키보드 F5 또는 브라우저 새로고침 버튼을 눌러 주세요.</p>
+              <div class="bs-guide" id="bs-rm-note" style="white-space:pre-line;" hidden></div>
+            </div>
+            <div class="bs-submodal-foot" style="justify-content:flex-end;">
+              <button type="button" class="bs-btn primary" id="bs-rm-later">확인</button>
             </div>
           </div>
         </div>
@@ -3929,13 +3862,39 @@
     `;
 
     const $ = (id) => document.getElementById(id);
-    const setLog = (txt, showToast = false) => {
-      if ($('bs-log')) $('bs-log').textContent = txt;
-      if (showToast && $('bs-toast') && $('bs-toast-txt')) {
-        $('bs-toast-txt').textContent = String(txt || '').split('\n')[0];
-        $('bs-toast').hidden = false;
+
+    const setBanner = (type, message, { toast = true, updateLog = true } = {}) => {
+      const text = String(message || '');
+      if (updateLog && $('bs-log') && text) $('bs-log').textContent = text;
+      const el = $('bs-settings-banner');
+      const toastEl = $('bs-floating-toast');
+      if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+      if (!text) {
+        if (el) { el.className = 'bs-banner'; el.textContent = ''; }
+        if (toastEl) { toastEl.className = 'bs-floating-toast'; toastEl.textContent = ''; }
+        return;
+      }
+      const cls = type || 'ok';
+      const firstLine = text.split('\n')[0];
+      if (el) {
+        el.className = `bs-banner show ${cls}`;
+        el.textContent = firstLine;
+      }
+      if (toast && toastEl) {
+        toastEl.className = `bs-floating-toast show ${cls}`;
+        toastEl.textContent = firstLine;
+        toastHideTimer = setTimeout(() => {
+          toastHideTimer = null;
+          if (toastEl) toastEl.className = 'bs-floating-toast';
+        }, 3600);
       }
     };
+
+    const setLog = (txt, showToast = false, type = 'ok') => {
+      if ($('bs-log')) $('bs-log').textContent = txt;
+      if (showToast) setBanner(type, txt, { toast: true, updateLog: false });
+    };
+
     const openReloadModal = (title, desc, note = '') => {
       $('bs-rm-title').textContent = title;
       $('bs-rm-desc').textContent = desc;
@@ -4034,7 +3993,7 @@
         ['Lite 시스템 폰트 우선', config.lite.systemFont ? '켜짐' : '꺼짐', draft.lite.systemFont ? '켜짐' : '꺼짐'],
         ['장기 채팅 가리기', config.chatFoldEnabled ? `켜짐 (최근 ${config.chatFoldCount}개)` : '꺼짐', draft.chatFoldEnabled ? `켜짐 (최근 ${draft.chatFoldCount}개)` : '꺼짐'],
         ['내비게이터', config.navMode === 'floating' ? `${LABEL_NAVMODE.floating} (${LABEL_FLOATPOS[config.floatPos]})` : LABEL_NAVMODE[config.navMode], draft.navMode === 'floating' ? `${LABEL_NAVMODE.floating} (${LABEL_FLOATPOS[draft.floatPos]})` : LABEL_NAVMODE[draft.navMode]],
-        ['실행 환경 지정', LABEL_HOSTMODE[config.hostMode], LABEL_HOSTMODE[draft.hostMode]],
+        ['실행 중인 앱', LABEL_HOSTMODE[config.hostMode], LABEL_HOSTMODE[draft.hostMode]],
       ];
 
       let changedCount = 0;
@@ -4046,12 +4005,12 @@
         trHtml.push(`<tr data-changed="${ch ? '1' : '0'}"><td>${escapeHtml(k)}</td><td>${escapeHtml(curV)}</td><td>${ch ? '→ ' : ''}${escapeHtml(nextV)}</td></tr>`);
       }
       if (!trHtml.length) {
-        trHtml.push('<tr><td colspan="3" style="text-align:center;color:var(--muted,#a8a092);">변경 대기 중인 설정이 없습니다.</td></tr>');
+        trHtml.push('<tr><td colspan="3" style="text-align:center;color:var(--bs-text-sub);">변경 대기 중인 설정이 없습니다.</td></tr>');
       }
       $('bs-diff-tbody').innerHTML = trHtml.join('');
       const badge = $('bs-diff-badge');
       badge.textContent = changedCount > 0 ? `변경 ${changedCount}건 대기` : '현재 적용과 동일';
-      badge.dataset.st = changedCount > 0 ? 'changed' : 'same';
+      badge.className = `bs-sp-badge ${changedCount > 0 ? 'warn' : 'muted'}`;
       $('bs-diff-only-changed').textContent = diffOnlyChanged ? '전체 항목 보기' : '변경 항목만 보기';
 
       // DB Diff & ChangNaem Firewall summary from in-memory lastDbSnapshot (0 DB reads)
@@ -4091,7 +4050,6 @@
         <div class="bs-diff-box"><div class="k">창냄(CNUI) · 외부 CSS 방화벽</div><div class="v">창냄 블록 ${blocks.length}개 · 외부 CSS ${otherUserLen.toLocaleString()}자 100% 보존</div></div>
       `;
 
-      // Module chips diff
       const curMods = new Set(describeCssModules(config));
       const nextMods = describeCssModules(draft);
       const chipHtml = [];
@@ -4106,12 +4064,10 @@
       }
       $('bs-diff-chips').innerHTML = chipHtml.join('');
 
-      // Compact summary snippet inside <details> (never dumps 250KB raw text!)
       const nextImports = nextCss.match(/^[ \t]*@import\s+[^;]+;/gm) || [];
       const curImports = curCss.match(/^[ \t]*@import\s+[^;]+;/gm) || [];
-      const markerLine = CSS_BEGIN;
       const summaryLines = [
-        `[마커 시작] ${markerLine}`,
+        `[마커 시작] ${CSS_BEGIN}`,
         `[마커 종료] ${CSS_END}`,
         `[@import 변화] 현재 ${curImports.length}개 → 예정 ${nextImports.length}개`,
         ...(nextImports.length ? nextImports.map((l) => `  • ${l.trim()}`) : ['  • (외부 @import 없음 — 시스템 폰트 모드)']),
@@ -4129,8 +4085,17 @@
       return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     };
 
+    const syncBookmarkTabLabel = () => {
+      const n = countAllBookmarks();
+      const tabBtn = $('bs-tab-bookmarks');
+      if (tabBtn) tabBtn.textContent = `책갈피 확인${n ? ` (${n})` : ''}`;
+      const badge = $('bs-bm-count-badge');
+      if (badge) badge.textContent = `${n}개`;
+    };
+
     // Zero-Lag On-Demand Bookmarks Overview (renders ONLY when 'bookmarks' tab is active, 0 host IPC!)
     const renderBookmarksPanel = () => {
+      syncBookmarkTabLabel();
       if (uiMode !== 'settings' || activeTab !== 'bookmarks') return;
       const ov = $('bs-bm-overview');
       if (ov) ov.dataset.orn = draft.ornamentStyle;
@@ -4237,7 +4202,7 @@
                 `</span>` +
                 `<span class="bs-bm-sess-right">` +
                   `${timeStr ? `<span>${timeStr}</span>` : ''}` +
-                  `<button type="button" class="bs-btn bs-btn-xs" data-bm-del-sess="${escapeHtml(s.key)}">세션 비우기</button>` +
+                  `<button type="button" class="bs-sp-outline-btn sm" data-bm-del-sess="${escapeHtml(s.key)}">세션 비우기</button>` +
                 `</span>` +
               `</div>` +
               `<div class="bs-bm-chips">${chipsHtml}</div>` +
@@ -4258,15 +4223,37 @@
       listEl.innerHTML = htmlParts.join('');
     };
 
+    const syncPendingBar = () => {
+      const bar = $('bs-pending-bar');
+      if (!bar) return;
+      const isWiz = uiMode === 'wizard';
+      const { labels, cssChanged } = computeDraftDiff(config, draft);
+      if (isWiz || labels.length === 0) {
+        bar.className = 'bs-pending-bar';
+        return;
+      }
+      const preview = labels.slice(0, 3).join(', ') + (labels.length > 3 ? ` 외 ${labels.length - 3}건` : '');
+      const summaryEl = $('bs-pending-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `변경 대기 ${labels.length}건 (${preview})${cssChanged ? ' · CSS 반영 포함' : ''}`;
+      }
+      bar.className = 'bs-pending-bar show';
+    };
+
     // Track A pure memory UI sync (0 DB / 0 host IPC!)
     const syncDraftUI = () => {
       const isWiz = uiMode === 'wizard';
       $('bs-wizard-view').hidden = !isWiz;
       document.body.style.overflow = isWiz ? 'hidden' : '';
 
+      const hdr = TAB_HEADER_COPY[activeTab] || TAB_HEADER_COPY.theme;
+      if ($('bs-settings-title')) $('bs-settings-title').textContent = hdr.title;
+      if ($('bs-settings-subtitle')) $('bs-settings-subtitle').textContent = hdr.subtitle;
+      if ($('bs-settings-root')) $('bs-settings-root').setAttribute('data-bs-tab', activeTab);
+
       if (isWiz) {
-        $('wiz-ind-1').dataset.on = wizStep === 1 ? '1' : '0';
-        $('wiz-ind-2').dataset.on = wizStep === 2 ? '1' : '0';
+        $('wiz-ind-1').className = `bs-step ${wizStep === 1 ? 'active' : 'done'}`;
+        $('wiz-ind-2').className = `bs-step ${wizStep === 2 ? 'active' : ''}`;
         $('wiz-step-1').hidden = wizStep !== 1;
         $('wiz-step-2').hidden = wizStep !== 2;
         $('wiz-foot-1').hidden = wizStep !== 1;
@@ -4277,68 +4264,66 @@
           $('wiz-sum-font').textContent = `${LABEL_BODYFONT[draft.bodyFont]} / 제목: ${LABEL_HEADFONT[draft.headingFont]}`;
         }
       }
-      document.querySelectorAll('.bs-tab').forEach((t) => {
-        t.dataset.on = t.dataset.tab === activeTab ? '1' : '0';
+
+      document.querySelectorAll('#bs-tabs-bar [data-tab]').forEach((t) => {
+        t.classList.toggle('active', t.dataset.tab === activeTab);
       });
       ['theme', 'perf', 'bookmarks', 'diff'].forEach((id) => {
         const p = $('panel-' + id);
         if (p) p.hidden = id !== activeTab;
       });
 
-      // Sync shared 3 option groups across BOTH Wizard & Settings identically
-      document.querySelectorAll('[data-bind="ornament"]').forEach((b) => { b.dataset.on = b.dataset.val === draft.ornamentStyle ? '1' : '0'; });
-      document.querySelectorAll('[data-bind="wordbreak"]').forEach((b) => { b.dataset.on = b.dataset.val === draft.wordBreak ? '1' : '0'; });
-      document.querySelectorAll('[data-bind="bodyfont"]').forEach((b) => { b.dataset.on = b.dataset.val === draft.bodyFont ? '1' : '0'; });
-      document.querySelectorAll('[data-bind="headingfont"]').forEach((b) => { b.dataset.on = b.dataset.val === draft.headingFont ? '1' : '0'; });
+      // Sync shared 4 select controls across BOTH Wizard & Settings identically
+      document.querySelectorAll('[data-bind-select="ornament"]').forEach((s) => { s.value = draft.ornamentStyle; });
+      document.querySelectorAll('[data-bind-select="wordbreak"]').forEach((s) => { s.value = draft.wordBreak; });
+      document.querySelectorAll('[data-bind-select="bodyfont"]').forEach((s) => { s.value = draft.bodyFont; });
+      document.querySelectorAll('[data-bind-select="headingfont"]').forEach((s) => { s.value = draft.headingFont; });
 
       if ($('bs-font-sys-note')) $('bs-font-sys-note').hidden = !draft.lite.systemFont;
-      document.querySelectorAll('#seg-portrait .bs-seg-btn').forEach((b) => { b.dataset.on = b.dataset.val === draft.portraitMode ? '1' : '0'; });
-      document.querySelectorAll('#seg-navmode .bs-seg-btn').forEach((b) => { b.dataset.on = b.dataset.val === draft.navMode ? '1' : '0'; });
-      document.querySelectorAll('#seg-floatpos .bs-seg-btn').forEach((b) => { b.dataset.on = b.dataset.val === draft.floatPos ? '1' : '0'; });
-      $('row-float-pos').hidden = draft.navMode !== 'floating';
-      $('bs-host-mode').value = draft.hostMode;
-      $('bs-show-turns').checked = !!draft.showTurns;
+      if ($('bs-sel-portrait')) $('bs-sel-portrait').value = draft.portraitMode;
+      if ($('bs-sel-navmode')) $('bs-sel-navmode').value = draft.navMode;
+      document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-bs-floatpos') === draft.floatPos);
+      });
+      if ($('row-float-pos')) $('row-float-pos').hidden = draft.navMode !== 'floating';
+      if ($('bs-host-mode')) $('bs-host-mode').value = draft.hostMode;
+
+      setSwitchState($('bs-show-turns'), draft.showTurns);
       if ($('bs-bm-swatches')) $('bs-bm-swatches').dataset.orn = draft.ornamentStyle;
-      $('bs-fix-div-md').checked = !!draft.fixDivMarkdown;
-      $('bs-fold-enabled').checked = !!draft.chatFoldEnabled;
-      $('bs-fold-count').value = String(clampFoldCount(draft.chatFoldCount));
-      $('bs-lite-effects').checked = !!draft.lite.reduceEffects;
-      $('bs-lite-header').checked = !!draft.lite.compactHeader;
-      $('bs-lite-font').checked = !!draft.lite.systemFont;
+      setSwitchState($('bs-fix-div-md'), draft.fixDivMarkdown);
+      setSwitchState($('bs-fold-enabled'), draft.chatFoldEnabled);
+      if ($('bs-fold-count')) $('bs-fold-count').value = String(clampFoldCount(draft.chatFoldCount));
+      setSwitchState($('bs-lite-effects'), draft.lite.reduceEffects);
+      setSwitchState($('bs-lite-header'), draft.lite.compactHeader);
+      setSwitchState($('bs-lite-font'), draft.lite.systemFont);
+
       const allLite = draft.lite.reduceEffects && draft.lite.compactHeader && draft.lite.systemFont;
-      $('bs-lite-preset').textContent = allLite ? '추천 프리셋 해제' : '구형 모바일 추천 프리셋';
+      if ($('bs-lite-preset')) $('bs-lite-preset').textContent = allLite ? '추천 프리셋 해제' : '추천 프리셋 켜기';
 
-      // Update ONLY the visible preview card (0 work when hidden)
       syncVisiblePreview();
-      // Update Bookmarks Overview ONLY when 'bookmarks' tab is active (0 host IPC)
       renderBookmarksPanel();
-      // Update DiffChecker ONLY when 'diff' tab is active (0 work in other tabs)
       renderDiffPanel();
-
-      const dirty = !cfgEqual(draft, config);
-      $('bs-dirty-bar').hidden = isWiz || !dirty;
-      if (!isWiz && dirty) {
-        const needsCss = !cssOptsEqual(draft, config);
-        $('bs-dirty-desc').textContent = needsCss
-          ? 'CSS 및 화면 옵션이 변경 대기 중입니다. [변경 설정 일괄 적용] 시 1회 일괄 저장됩니다.'
-          : '런타임 옵션이 변경 대기 중입니다. (DB 재쓰기 없이 즉시 반영됩니다)';
-      }
+      syncPendingBar();
     };
 
     const renderStatusFromDb = (db, keepLog = false) => {
       if (!db) return null;
       const s = inspectState(db, config);
-      const setStat = (id, st, txt) => {
-        $(id).dataset.st = st;
-        $(id + '-txt').textContent = txt;
-      };
-      setStat(
-        'st-css',
-        s.cssBroken ? 'bad' : s.cssLatest ? 'ok' : 'warn',
-        s.cssBroken ? '복구 필요' : s.cssLatest ? `최신 v${VERSION}` : s.cssInstalled ? '업뎃 필요' : '미설치'
-      );
-      setStat('st-html', s.htmlInstalled ? 'ok' : 'warn', s.htmlInstalled ? '적용됨' : '미적용');
-      setStat('st-theme', s.themeActive ? 'ok' : 'warn', `${s.themeActive ? getEffectiveHostLabel(config) : (s.theme || '기본')}`);
+      const badgeEl = $('st-overall-badge');
+      const descEl = $('st-summary-desc');
+      const cssTxt = s.cssBroken ? '복구 필요' : s.cssLatest ? `최신 v${VERSION}` : s.cssInstalled ? '업뎃 필요' : '미설치';
+      const htmlTxt = s.htmlInstalled ? '적용됨' : '미적용';
+      const hostTxt = s.themeActive ? getEffectiveHostLabel(config) : (s.theme || '기본');
+      if (descEl) {
+        descEl.textContent = `CSS ${cssTxt} · HTML ${htmlTxt} · 환경 ${hostTxt}`;
+      }
+      if (badgeEl) {
+        if (s.statusKey === 'conflict') { badgeEl.className = 'bs-sp-badge danger'; badgeEl.textContent = '충돌 경고'; }
+        else if (s.cssBroken) { badgeEl.className = 'bs-sp-badge danger'; badgeEl.textContent = '복구 필요'; }
+        else if (s.fullyInstalled && s.cssLatest) { badgeEl.className = 'bs-sp-badge ok'; badgeEl.textContent = `최신 v${VERSION}`; }
+        else if (s.cssInstalled || s.htmlInstalled) { badgeEl.className = 'bs-sp-badge warn'; badgeEl.textContent = s.fullyInstalled ? '업뎃 필요' : '일부 설치'; }
+        else { badgeEl.className = 'bs-sp-badge muted'; badgeEl.textContent = '미설치'; }
+      }
       $('bs-uninstall').disabled = !s.anyInstalled;
       const showConflict = s.siblingCssInstalled || dualPluginDetected;
       $('bs-conflict-banner').hidden = !showConflict;
@@ -4356,17 +4341,17 @@
         const cnNote = s.hasChangNaem ? '\n(창냄 CNUI 블록 감지됨 — 방화벽 보호 활성)' : '';
         setLog(
           s.cssBroken
-            ? `CSS 마커 손상이 감지되었습니다. 상단 [마커 복구]를 누르면 창냄·사용자 CSS를 보존한 채 자동 복구됩니다.${cnNote}`
+            ? `CSS 마커 손상이 감지되었습니다. [✦ 마커 복구]를 누르면 창냄·사용자 CSS를 보존한 채 자동 복구됩니다.${cnNote}`
             : s.fullyInstalled && s.cssLatest
               ? `${PRESET.titleKo} v${VERSION} 테마가 최신 상태로 적용되어 있습니다.${cnNote}`
-              : `아직 설치되지 않았거나 업데이트가 필요합니다. 상단 [설치 / 업데이트]를 눌러 주세요.${cnNote}`
+              : `아직 설치되지 않았거나 업데이트가 필요합니다. [✦ 설치 / 업데이트]를 눌러 주세요.${cnNote}`
         );
       }
       renderDiffPanel();
       return s;
     };
 
-    // Shared Track B install executor (used by both sticky [설치 / 업데이트] and Wizard Step 2)
+    // Shared Track B install executor (used by both [✦ 설치 / 업데이트] and Wizard Step 2)
     const executeInstall = async (fromWizard = false) => {
       const pre = lastDbSnapshot ? inspectState(lastDbSnapshot, config) : null;
       const installMsg = pre && pre.siblingCssInstalled
@@ -4379,7 +4364,7 @@
       try {
         config = cloneCfg(draft);
         await saveConfig();
-        setLog('권한 4종 확인 및 설치·저장 검증 중...', true);
+        setLog('권한 4종 확인 및 설치·저장 검증 중...', true, 'ok');
         const res = await installTheme();
         await evaluateConflictState(res.after);
         await syncShortcutButtons();
@@ -4395,14 +4380,14 @@
         if (res.optionalDenied?.length) notes.push(`※ 선택 권한 미승인(${res.optionalDenied.join(', ')}): CSS·HTML 테마는 정상 적용되었으나 해당 보조 기능은 제한됩니다.`);
         if (dualPluginDetected) notes.push(`※ ${SIBLING_TITLE} 플러그인도 켜져 있습니다. 플러그인 메뉴에서 꺼 주세요.`);
         const extraNote = notes.join('\n');
-        setLog(`설치 완료!${res.flushedLive ? ' (실시간 반영됨)' : ' 화면에 바로 보이지 않으면 새로고침(F5)을 눌러 주세요.'}${extraNote ? '\n' + extraNote : ''}`, true);
+        setLog(`설치 완료!${res.flushedLive ? ' (실시간 반영됨)' : ' 화면에 바로 보이지 않으면 새로고침(F5)을 눌러 주세요.'}${extraNote ? '\n' + extraNote : ''}`, true, 'ok');
         openReloadModal(
           `✦ ${PRESET.titleKo} v${VERSION} 설치 완료`,
           '테마 CSS·HTML·컬러스킴 저장이 완료되었습니다. 새 화면을 온전히 불러오려면 키보드 F5 또는 브라우저 새로고침 버튼을 눌러 주세요.',
           extraNote
         );
       } catch (e) {
-        setLog('설치 실패: ' + (e?.message || String(e)), true);
+        setLog('설치 실패: ' + (e?.message || String(e)), true, 'error');
       } finally {
         $('bs-install').disabled = false;
         if ($('bs-wiz-install')) $('bs-wiz-install').disabled = false;
@@ -4410,40 +4395,34 @@
     };
 
     // Track A event bindings (100% in-memory, 0 DB / 0 host IPC!)
-    document.querySelectorAll('.bs-tab').forEach((t) => {
+    document.querySelectorAll('#bs-tabs-bar [data-tab]').forEach((t) => {
       t.onclick = () => { userTouchedUi = true; activeTab = t.dataset.tab; syncDraftUI(); };
     });
-    document.querySelectorAll('[data-bind="ornament"]').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.ornamentStyle = b.dataset.val; syncDraftUI(); };
+    document.querySelectorAll('[data-bind-select="ornament"]').forEach((s) => {
+      s.onchange = (e) => { userTouchedUi = true; draft.ornamentStyle = e.target.value; syncDraftUI(); };
     });
-    document.querySelectorAll('[data-bind="wordbreak"]').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.wordBreak = b.dataset.val; syncDraftUI(); };
+    document.querySelectorAll('[data-bind-select="wordbreak"]').forEach((s) => {
+      s.onchange = (e) => { userTouchedUi = true; draft.wordBreak = e.target.value; syncDraftUI(); };
     });
-    document.querySelectorAll('[data-bind="bodyfont"]').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.bodyFont = b.dataset.val; syncDraftUI(); };
+    document.querySelectorAll('[data-bind-select="bodyfont"]').forEach((s) => {
+      s.onchange = (e) => { userTouchedUi = true; draft.bodyFont = e.target.value; syncDraftUI(); };
     });
-    document.querySelectorAll('[data-bind="headingfont"]').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.headingFont = b.dataset.val; syncDraftUI(); };
+    document.querySelectorAll('[data-bind-select="headingfont"]').forEach((s) => {
+      s.onchange = (e) => { userTouchedUi = true; draft.headingFont = e.target.value; syncDraftUI(); };
     });
-    document.querySelectorAll('#seg-portrait .bs-seg-btn').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.portraitMode = b.dataset.val; syncDraftUI(); };
-    });
-    document.querySelectorAll('#seg-navmode .bs-seg-btn').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.navMode = b.dataset.val; syncDraftUI(); };
-    });
-    document.querySelectorAll('#seg-floatpos .bs-seg-btn').forEach((b) => {
-      b.onclick = () => { userTouchedUi = true; draft.floatPos = b.dataset.val; syncDraftUI(); };
+    $('bs-sel-portrait').onchange = (e) => { userTouchedUi = true; draft.portraitMode = e.target.value; syncDraftUI(); };
+    $('bs-sel-navmode').onchange = (e) => { userTouchedUi = true; draft.navMode = e.target.value; syncDraftUI(); };
+    document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
+      b.onclick = () => { userTouchedUi = true; draft.floatPos = b.getAttribute('data-bs-floatpos'); syncDraftUI(); };
     });
     $('bs-host-mode').onchange = (e) => { userTouchedUi = true; draft.hostMode = e.target.value; syncDraftUI(); };
-    $('bs-show-turns').onchange = (e) => { userTouchedUi = true; draft.showTurns = !!e.target.checked; syncDraftUI(); };
-    $('bs-fix-div-md').onchange = (e) => { userTouchedUi = true; draft.fixDivMarkdown = !!e.target.checked; syncDraftUI(); };
-    $('bs-fold-enabled').onchange = (e) => { userTouchedUi = true; draft.chatFoldEnabled = !!e.target.checked; syncDraftUI(); };
+    $('bs-show-turns').onclick = () => { userTouchedUi = true; draft.showTurns = !draft.showTurns; syncDraftUI(); };
+    $('bs-fix-div-md').onclick = () => { userTouchedUi = true; draft.fixDivMarkdown = !draft.fixDivMarkdown; syncDraftUI(); };
+    $('bs-fold-enabled').onclick = () => { userTouchedUi = true; draft.chatFoldEnabled = !draft.chatFoldEnabled; syncDraftUI(); };
     $('bs-fold-count').onchange = (e) => { userTouchedUi = true; draft.chatFoldCount = clampFoldCount(e.target.value); syncDraftUI(); };
-    $('bs-fold-dec').onclick = () => { userTouchedUi = true; draft.chatFoldCount = clampFoldCount(draft.chatFoldCount - 1); syncDraftUI(); };
-    $('bs-fold-inc').onclick = () => { userTouchedUi = true; draft.chatFoldCount = clampFoldCount(draft.chatFoldCount + 1); syncDraftUI(); };
-    $('bs-lite-effects').onchange = (e) => { userTouchedUi = true; draft.lite.reduceEffects = !!e.target.checked; syncDraftUI(); };
-    $('bs-lite-header').onchange = (e) => { userTouchedUi = true; draft.lite.compactHeader = !!e.target.checked; syncDraftUI(); };
-    $('bs-lite-font').onchange = (e) => { userTouchedUi = true; draft.lite.systemFont = !!e.target.checked; syncDraftUI(); };
+    $('bs-lite-effects').onclick = () => { userTouchedUi = true; draft.lite.reduceEffects = !draft.lite.reduceEffects; syncDraftUI(); };
+    $('bs-lite-header').onclick = () => { userTouchedUi = true; draft.lite.compactHeader = !draft.lite.compactHeader; syncDraftUI(); };
+    $('bs-lite-font').onclick = () => { userTouchedUi = true; draft.lite.systemFont = !draft.lite.systemFont; syncDraftUI(); };
     $('bs-lite-preset').onclick = () => {
       userTouchedUi = true;
       const next = !(draft.lite.reduceEffects && draft.lite.compactHeader && draft.lite.systemFont);
@@ -4453,7 +4432,11 @@
       if (next && draft.ornamentStyle === 'svg') draft.ornamentStyle = 'png';
       syncDraftUI();
     };
-    $('bs-revert').onclick = () => { draft = cloneCfg(config); syncDraftUI(); };
+    $('bs-revert').onclick = () => {
+      draft = cloneCfg(config);
+      syncDraftUI();
+      setBanner('ok', '미적용 변경 사항을 되돌렸습니다.');
+    };
     $('bs-diff-only-changed').onclick = () => { diffOnlyChanged = !diffOnlyChanged; renderDiffPanel(); };
 
     $('bs-bm-search').oninput = (e) => {
@@ -4467,7 +4450,7 @@
         if (latest && typeof latest === 'object') bookmarksStore = latest;
       } catch {}
       renderBookmarksPanel();
-      setLog('저장된 책갈피 목록을 다시 불러왔습니다.', true);
+      setLog('저장된 책갈피 목록을 다시 불러왔습니다.', true, 'ok');
     };
 
     $('bs-bm-clear-all').onclick = async () => {
@@ -4485,14 +4468,26 @@
       lastFloatSig = '';
       await saveBookmarksStore();
       renderBookmarksPanel();
-      setLog('저장된 모든 책갈피를 삭제했습니다.', true);
+      setLog('저장된 모든 책갈피를 삭제했습니다.', true, 'ok');
+    };
+
+    const onWizKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (!$('bs-reload-modal').hidden) { $('bs-reload-modal').hidden = true; return; }
+        if (uiMode === 'wizard') switchToFullSettings();
+        else closeSettingsModal();
+      }
     };
 
     const closeSettingsModal = async () => {
       if (bmClearTimer) { clearTimeout(bmClearTimer); bmClearTimer = null; }
+      if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
       isSettingsModalOpen = false;
       document.body.style.overflow = '';
-      document.removeEventListener('keydown', onWizKeyDown);
+      if (typeof activeModalKeyDownCleanup === 'function') {
+        activeModalKeyDownCleanup();
+        activeModalKeyDownCleanup = null;
+      }
       await API.hideContainer();
       await startRuntime();
       scheduleMenuBadgeSync();
@@ -4505,7 +4500,7 @@
       const goColor = target.getAttribute('data-bm-go-color');
       if (goKey && goColor) {
         const res = await navigateToSavedBookmark(goKey, goColor, closeSettingsModal);
-        if (!res.ok && res.msg) setLog(res.msg, true);
+        if (!res.ok && res.msg) setLog(res.msg, true, 'warn');
         return;
       }
       const delSess = target.getAttribute('data-bm-del-sess');
@@ -4515,7 +4510,7 @@
         lastFloatSig = '';
         await saveBookmarksStore();
         renderBookmarksPanel();
-        setLog('선택한 채팅 세션의 책갈피를 비웠습니다.', true);
+        setLog('선택한 채팅 세션의 책갈피를 비웠습니다.', true, 'ok');
         return;
       }
       const delKey = target.getAttribute('data-bm-del-key');
@@ -4529,10 +4524,9 @@
         lastFloatSig = '';
         await saveBookmarksStore();
         renderBookmarksPanel();
-        setLog('책갈피 1개를 삭제했습니다.', true);
+        setLog('책갈피 1개를 삭제했습니다.', true, 'ok');
       }
     };
-    $('bs-toast-x').onclick = () => { $('bs-toast').hidden = true; };
 
     // Wizard navigation
     const resetWizScroll = () => { if ($('bs-wiz-body')) $('bs-wiz-body').scrollTop = 0; };
@@ -4552,13 +4546,8 @@
     $('bs-wizard-view').onclick = (e) => {
       if (e.target === $('bs-wizard-view')) switchToFullSettings();
     };
-    const onWizKeyDown = (e) => {
-      if (e.key === 'Escape' && $('bs-reload-modal').hidden) {
-        if (uiMode === 'wizard') switchToFullSettings();
-        else closeSettingsModal();
-      }
-    };
     document.addEventListener('keydown', onWizKeyDown);
+    activeModalKeyDownCleanup = () => document.removeEventListener('keydown', onWizKeyDown);
     $('bs-wiz-to-full').onclick = switchToFullSettings;
     $('bs-wiz-to-full-b').onclick = switchToFullSettings;
     $('bs-wiz-next').onclick = () => { userTouchedUi = true; wizStep = 2; syncDraftUI(); resetWizScroll(); };
@@ -4569,10 +4558,10 @@
     $('bs-apply-all').onclick = async () => {
       $('bs-apply-all').disabled = true;
       try {
-        const cssChanged = !cssOptsEqual(draft, config);
+        const { labels, cssChanged } = computeDraftDiff(config, draft);
         const pre = lastDbSnapshot ? inspectState(lastDbSnapshot, config) : null;
         if (cssChanged && pre && pre.siblingCssInstalled && !pre.cssInstalled) {
-          setLog(`현재 ${SIBLING_TITLE} 테마가 설치되어 있어 CSS 옵션을 적용할 수 없습니다. 상단의 [전환 설치]를 이용해 주세요.`, true);
+          setLog(`현재 ${SIBLING_TITLE} 테마가 설치되어 있어 CSS 옵션을 적용할 수 없습니다. [✦ 전환 설치]를 이용해 주세요.`, true, 'warn');
           return;
         }
         config = cloneCfg(draft);
@@ -4594,7 +4583,7 @@
         if (db) { lastDbSnapshot = db; renderStatusFromDb(db, true); }
         await refreshMenuLabel(db);
         syncDraftUI();
-        setLog(`모든 변경 설정을 일괄 적용했습니다.${cssNote}`, true);
+        setLog(`변경 사항 ${labels.length}건을 일괄 적용했습니다.${cssNote}`, true, 'ok');
         if (cssChanged && cssUpdated) {
           openReloadModal(
             '✦ CSS 설정 적용 완료',
@@ -4603,7 +4592,7 @@
           );
         }
       } catch (e) {
-        setLog('일괄 적용 실패: ' + (e?.message || String(e)), true);
+        setLog('일괄 적용 실패: ' + (e?.message || String(e)), true, 'error');
       } finally {
         $('bs-apply-all').disabled = false;
       }
@@ -4615,18 +4604,18 @@
       if (!window.confirm(`${PRESET.titleKo} 테마를 제거하고 이전 설정으로 복원할까요? (창냄 CNUI 등 타 CSS는 보존됩니다)`)) return;
       $('bs-uninstall').disabled = true;
       try {
-        setLog('테마 제거 및 원상 복구 중...', true);
+        setLog('테마 제거 및 원상 복구 중...', true, 'ok');
         const res = await uninstallTheme();
         await refreshMenuLabel(res.after);
         renderStatusFromDb(res.after, true);
-        setLog('테마 제거와 원상 복구가 완료되었습니다. 이제 플러그인을 안전하게 삭제하셔도 됩니다.', true);
+        setLog('테마 제거와 원상 복구가 완료되었습니다. 이제 플러그인을 안전하게 삭제하셔도 됩니다.', true, 'ok');
         openReloadModal(
           '✦ 테마 제거 및 원상 복구 완료',
           '기본 RisuAI 화면으로 돌아가려면 키보드 F5 또는 브라우저 새로고침 버튼을 눌러 주세요.',
           '창냄(CNUI) 등 다른 커스텀 CSS는 그대로 보존되었습니다.'
         );
       } catch (e) {
-        setLog('제거 실패: ' + (e?.message || String(e)), true);
+        setLog('제거 실패: ' + (e?.message || String(e)), true, 'error');
       } finally {
         $('bs-uninstall').disabled = false;
       }
@@ -4635,7 +4624,7 @@
     $('bs-preauth').onclick = async () => {
       $('bs-preauth').disabled = true;
       try {
-        setLog('권한 4종(DB 읽기 · 화면 제어 · 대사 보정 · DB 쓰기)을 확인합니다. 팝업 표시를 위해 설정창이 잠시 닫혔다가 자동 복귀합니다...', true);
+        setLog('권한 4종(DB 읽기 · 화면 제어 · 대사 보정 · DB 쓰기)을 확인합니다. 팝업 표시를 위해 설정창이 잠시 닫혔다가 자동 복귀합니다...', true, 'ok');
         const res = await requestAllFourPermissions('권한 4종 사전 확인', { requireDbWrite: false, forceHide: true });
         if (lastDbSnapshot) {
           await evaluateConflictState(lastDbSnapshot);
@@ -4649,14 +4638,14 @@
           `대사 보정: ${res.replacer ? '허용' : '미승인'}`,
         ].join(' · ');
         if (!res.supported) {
-          setLog(`현재 환경(PocketRisu)은 별도 권한 팝업 없이 바로 사용할 수 있습니다.\n(${summary})`, true);
+          setLog(`현재 환경(PocketRisu)은 별도 권한 팝업 없이 바로 사용할 수 있습니다.\n(${summary})`, true, 'ok');
         } else if (!res.dbWrite) {
-          setLog(`DB 쓰기(dbWrite) 권한이 아직 승인되지 않았습니다. 테마 설치·저장을 위해 허용해 주세요.\n(${summary})`, true);
+          setLog(`DB 쓰기(dbWrite) 권한이 아직 승인되지 않았습니다. 테마 설치·저장을 위해 허용해 주세요.\n(${summary})`, true, 'warn');
         } else {
-          setLog(`권한 확인 완료! 이제 설치·적용이 한 번에 동작합니다.\n(${summary})`, true);
+          setLog(`권한 확인 완료! 이제 설치·적용이 한 번에 동작합니다.\n(${summary})`, true, 'ok');
         }
       } catch (e) {
-        setLog('권한 확인 중단: ' + (e?.message || String(e)), true);
+        setLog('권한 확인 중단: ' + (e?.message || String(e)), true, 'error');
       } finally {
         $('bs-preauth').disabled = false;
       }
@@ -4664,8 +4653,11 @@
 
     $('bs-rm-later').onclick = () => { $('bs-reload-modal').hidden = true; };
 
-    $('bs-refresh').onclick = async () => {
-      $('bs-refresh').disabled = true;
+    const handleRefreshDb = async () => {
+      const b1 = $('bs-refresh');
+      const b2 = $('bs-refresh-diff');
+      if (b1) b1.disabled = true;
+      if (b2) b2.disabled = true;
       try {
         await refreshHostDetection();
         const db = await API.getDatabase(DB_KEYS).catch(() => null);
@@ -4674,30 +4666,33 @@
           await evaluateConflictState(db);
           renderStatusFromDb(db, false);
           await refreshMenuLabel(db);
-          setLog('최신 DB 상태를 다시 확인했습니다.', true);
+          setLog('최신 DB 상태를 다시 확인했습니다.', true, 'ok');
         }
       } finally {
-        $('bs-refresh').disabled = false;
+        if (b1) b1.disabled = false;
+        if (b2) b2.disabled = false;
       }
     };
+    $('bs-refresh').onclick = handleRefreshDb;
+    if ($('bs-refresh-diff')) $('bs-refresh-diff').onclick = handleRefreshDb;
 
     $('bs-close').onclick = closeSettingsModal;
 
     $('bs-open-repo').onclick = async () => {
       const r = await openExternalWithFallback(REPO_URL, { selectEl: $('bs-url-repo'), label: 'MiroseV-BriarStudy 저장소' });
-      setLog(r.message, true);
+      setLog(r.message, true, r.opened ? 'ok' : 'warn');
     };
     $('bs-copy-repo').onclick = async () => {
       const ok = await copyTextReliable(REPO_URL, $('bs-url-repo'));
-      setLog(ok ? '프로젝트 저장소 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 직접 복사해 주세요.', true);
+      setLog(ok ? '프로젝트 저장소 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 직접 복사해 주세요.', true, ok ? 'ok' : 'warn');
     };
     $('bs-open-profile').onclick = async () => {
       const r = await openExternalWithFallback(PROFILE_URL, { selectEl: $('bs-url-profile'), label: 'MiroseV GitHub 프로필' });
-      setLog(r.message, true);
+      setLog(r.message, true, r.opened ? 'ok' : 'warn');
     };
     $('bs-copy-profile').onclick = async () => {
       const ok = await copyTextReliable(PROFILE_URL, $('bs-url-profile'));
-      setLog(ok ? 'MiroseV 프로필 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 직접 복사해 주세요.', true);
+      setLog(ok ? 'MiroseV 프로필 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 직접 복사해 주세요.', true, ok ? 'ok' : 'warn');
     };
 
     // Instant open (ZERO blocking IPC before showContainer!)

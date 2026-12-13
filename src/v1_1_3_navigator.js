@@ -1268,89 +1268,293 @@
   };
 
   /* ============================================================================
-   * 3. Zero-Lag 2-Track Settings Modal
+   * 3. Zero-Lag 2-Track Settings Modal (RisuPotify-Aligned UI/UX)
    * ============================================================================ */
 
+  const NAV_TRACK_A_FIELDS = [
+    ['내비게이터 방식', (c) => c.navMode],
+    ['플로팅 위치', (c) => c.floatPos],
+    ['프로필 자동 액자', (c) => c.portraitMode],
+    ['턴 표기 · 책갈피', (c) => !!c.showTurns],
+    ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
+    ['장기 채팅 가리기', (c) => !!c.chatFoldEnabled],
+    ['표시할 최근 채팅 수', (c) => clampFoldCount(c.chatFoldCount)],
+  ];
+
+  const computeNavDraftDiff = (base, draft) => {
+    const labels = [];
+    for (const [lbl, get] of NAV_TRACK_A_FIELDS) {
+      if (get(base) !== get(draft)) labels.push(lbl);
+    }
+    return labels;
+  };
+
+  const navSpSwitchHtml = (id, checked, label) =>
+    `<button type="button" class="bs-sp-switch${checked ? ' on' : ''}" id="${id}" role="switch" aria-checked="${checked ? 'true' : 'false'}" aria-label="${escHtml(label)}"><span class="bs-sp-switch-track"><span class="bs-sp-switch-thumb"></span></span></button>`;
+
+  const ensureNavModalStylesheet = () => {
+    const head = document.head || document.body;
+    if (!head || document.getElementById('bs-nav-modal-style')) return;
+    const st = document.createElement('style');
+    st.id = 'bs-nav-modal-style';
+    st.textContent =
+      ':root{color-scheme:dark;--bs-bg:#0F1512;--bs-surface:#171E1B;--bs-surface-alt:#1F2823;--bs-surface-elev:#25302B;--bs-surface-hover:#2B3A32;--bs-inset:#1C2420;--bs-select:#25302B;--bs-select-hover:#2B3A32;--bs-border:rgba(158,139,105,0.28);--bs-outline:rgba(158,139,105,0.44);--bs-accent:#6D604B;--bs-accent-hover:#7E6F58;--bs-accent-text:#F5F1EA;--bs-accent-bright:#9E8B69;--bs-text:#D9D3C8;--bs-text-sub:#ABA090;--bs-text-muted:#968F80;--bs-sw-off:#36423B;--bs-sw-knob:#D9D3C8;--bs-sw-knob-on:#E8E1D6;--bs-ok-bg:#1B2821;--bs-ok-border:#4B6452;--bs-ok-text:#CBD3CA;--bs-warn-bg:#241F15;--bs-warn-border:#635232;--bs-warn-text:#D9D0BE;--bs-pos-bg:#131A17;--bs-pos-hover:#1F2823;--bs-pos-active:#25302B;--bs-thumb-bg:#202B25;--bs-thumb-active:#2B3A32;--bs-font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,"Segoe UI",sans-serif}' +
+      '*{box-sizing:border-box}html,body{margin:0;padding:0;min-height:100%;background:var(--bs-surface);color:var(--bs-text);font-family:var(--bs-font);font-size:14px;line-height:1.55;overflow-x:hidden;overflow-wrap:break-word}' +
+      '.bs-sp-page{background:var(--bs-surface);min-height:100vh;width:100%;padding:clamp(16px,3vw,32px) clamp(14px,3vw,28px) 92px;display:flex;flex-direction:column;align-items:center}' +
+      '.bs-sp-shell{width:min(100%,760px);display:flex;flex-direction:column;gap:22px}' +
+      '.bs-sp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--bs-border)}' +
+      '.bs-sp-title-wrap{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}' +
+      '.bs-crest{width:38px;height:38px;border-radius:9999px;background:var(--bs-bg);border:1px solid var(--bs-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--bs-accent-bright);font-size:18px}' +
+      '.bs-sp-title-wrap h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--bs-text);word-break:keep-all}' +
+      '.bs-sp-title-sub{font-size:13px;color:var(--bs-text-sub);margin-top:5px;line-height:1.45;word-break:keep-all}' +
+      '.bs-sp-section{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}' +
+      '.bs-sp-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--bs-text)}' +
+      '.bs-sp-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}' +
+      '.bs-sp-row-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}' +
+      '.bs-sp-row-title{font-size:14px;font-weight:600;color:var(--bs-text);line-height:1.4}' +
+      '.bs-sp-row-desc{font-size:13px;color:var(--bs-text-sub);line-height:1.45;word-break:keep-all}' +
+      '.bs-sp-row-ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}' +
+      '.bs-sp-inset{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
+      '.bs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:10px 18px;border-radius:9999px;border:1px solid transparent;background:var(--bs-surface-elev);color:var(--bs-text);font-family:var(--bs-font);font-size:13.5px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
+      '.bs-btn.primary{background:var(--bs-accent);border-color:var(--bs-accent);color:var(--bs-accent-text)}' +
+      '.bs-btn.primary:hover{background:var(--bs-accent-hover)}' +
+      '.bs-sp-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--bs-outline);background:transparent;color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
+      '.bs-sp-outline-btn:hover{border-color:var(--bs-text);background:var(--bs-surface-hover)}' +
+      '.bs-sp-outline-btn.sm{min-height:34px;padding:5px 12px;font-size:12px}' +
+      '.bs-sp-select{min-height:40px;min-width:170px;max-width:280px;padding:8px 12px;border-radius:6px;border:1px solid var(--bs-border);background:var(--bs-select);color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation}' +
+      '.bs-sp-select:hover{background:var(--bs-select-hover)}' +
+      '.bs-sp-switch{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;flex-shrink:0}' +
+      '.bs-sp-switch-track{width:46px;height:24px;border-radius:9999px;background:var(--bs-sw-off);padding:2px;display:flex;align-items:center;justify-content:flex-start}' +
+      '.bs-sp-switch.on .bs-sp-switch-track{background:var(--bs-accent);justify-content:flex-end}' +
+      '.bs-sp-switch-thumb{width:20px;height:20px;border-radius:9999px;background:var(--bs-sw-knob);display:block}' +
+      '.bs-sp-switch.on .bs-sp-switch-thumb{background:var(--bs-sw-knob-on)}' +
+      '.bs-sp-pos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
+      '.bs-sp-pos-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 8px;border-radius:8px;border:1px solid var(--bs-border);background:var(--bs-pos-bg);color:var(--bs-text-sub);font-family:var(--bs-font);font-size:12.5px;font-weight:700;cursor:pointer;touch-action:manipulation}' +
+      '.bs-sp-pos-btn:hover{background:var(--bs-pos-hover);color:var(--bs-text)}' +
+      '.bs-sp-pos-btn.active{border-color:var(--bs-text);color:var(--bs-text);background:var(--bs-pos-active)}' +
+      '.bs-sp-pos-thumb{width:58px;height:36px;border-radius:4px;border:1px solid var(--bs-outline);background:var(--bs-thumb-bg);position:relative;display:block}' +
+      '.bs-sp-pos-btn.active .bs-sp-pos-thumb{border-color:var(--bs-accent-bright);background:var(--bs-thumb-active)}' +
+      '.bs-sp-pos-dot{position:absolute;border-radius:999px;background:var(--bs-text-muted)}' +
+      '.bs-sp-pos-btn.active .bs-sp-pos-dot{background:var(--bs-accent-bright)}' +
+      '.bs-sp-pos-dot.lm{left:5px;top:50%;transform:translateY(-50%);width:7px;height:18px}' +
+      '.bs-sp-pos-dot.rm{right:5px;top:50%;transform:translateY(-50%);width:7px;height:18px}' +
+      '.bs-sp-pos-dot.bc{left:50%;bottom:5px;transform:translateX(-50%);width:22px;height:7px}' +
+      '.bs-sp-radio{width:14px;height:14px;border-radius:9999px;border:2px solid var(--bs-text-muted);display:inline-block}' +
+      '.bs-sp-pos-btn.active .bs-sp-radio{border-color:var(--bs-accent-bright);border-width:4px;background:var(--bs-surface)}' +
+      '.bs-pending-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9980;width:min(740px,calc(100vw - 24px));padding:10px 14px;border-radius:12px;background:var(--bs-surface-elev);border:1px solid var(--bs-accent-bright);color:var(--bs-text);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
+      '.bs-pending-bar.show{display:flex}' +
+      '.bs-pending-summary{font-size:13px;font-weight:700;color:var(--bs-text);flex:1;min-width:180px;word-break:keep-all}' +
+      '.bs-pending-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
+      '.bs-floating-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;width:min(560px,calc(100vw - 24px));padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.45;display:none;overflow-wrap:break-word}' +
+      '.bs-floating-toast.show{display:block}' +
+      '.bs-floating-toast.ok{background:var(--bs-ok-bg);border:1px solid var(--bs-ok-border);color:var(--bs-ok-text)}' +
+      '.bs-floating-toast.warn{background:var(--bs-warn-bg);border:1px solid var(--bs-warn-border);color:var(--bs-warn-text)}' +
+      '.bs-field{display:flex;flex-direction:column;gap:6px;width:100%}.bs-field label{font-size:13px;font-weight:600;color:var(--bs-text)}' +
+      '.bs-input{width:100%;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid var(--bs-border);background:var(--bs-surface-alt);color:var(--bs-text-sub);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}' +
+      '.bs-brand-link-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bs-brand-url{flex:1;min-width:190px}' +
+      '[hidden]{display:none!important}' +
+      BM_NAV_VARS_CSS +
+      '.bm-char{border:1px solid var(--bs-border);border-radius:10px;margin-top:8px;overflow:hidden;background:var(--bs-bg)}' +
+      '.bm-char>summary{cursor:pointer;padding:10px 14px;background:var(--bs-surface-alt);font-size:13.5px;font-weight:700;color:var(--bs-text);display:flex;justify-content:space-between;list-style:none;min-height:42px;align-items:center}' +
+      '.bm-char>summary::-webkit-details-marker{display:none}' +
+      '.bm-sess{padding:10px 12px;border-top:1px solid var(--bs-border)}' +
+      '.bm-sh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:8px;color:var(--bs-text);gap:8px;flex-wrap:wrap}' +
+      '.bm-chips{display:flex;gap:7px;flex-wrap:wrap}' +
+      '.bm-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 7px 4px 8px;border-radius:9999px;background:var(--bs-surface-elev);border:1px solid var(--bs-border);font-size:12.5px;color:var(--bs-text)}' +
+      '.bm-chip:hover{background:var(--bs-surface-hover)}' +
+      '.bm-go{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:2px 3px;touch-action:manipulation}' +
+      '.bm-ico{display:inline-block;width:15px;height:22px;background-size:contain;background-position:center;background-repeat:no-repeat}' +
+      '.bm-ico-red{background-image:var(--bs-bm-red)}.bm-ico-gray{background-image:var(--bs-bm-gray)}.bm-ico-navy{background-image:var(--bs-bm-navy)}' +
+      '.bm-x{border:0;background:transparent;color:var(--bs-text-sub);cursor:pointer;font-weight:700;padding:2px 5px;border-radius:9999px}' +
+      '.bm-x:hover{color:var(--bs-text);background:var(--bs-surface-alt)}' +
+      '@media (max-width:560px){.bs-sp-row{flex-direction:column;align-items:stretch;gap:8px}.bs-sp-row-ctrl{justify-content:flex-start}.bs-sp-select{max-width:100%;width:100%}.bs-sp-title-wrap h1{font-size:20px}}';
+    head.appendChild(st);
+  };
+
+  let navKeyDownCleanup = null;
+
   async function showSettings(focusBookmarks = false) {
+    if (typeof navKeyDownCleanup === 'function') {
+      navKeyDownCleanup();
+      navKeyDownCleanup = null;
+    }
     isSettingsModalOpen = true;
     let draft = cloneCfg(config);
-    const bmCardHtml = `<div class="c" id="n-bm-card"><h2>책갈피 확인 (캐릭터 · 세션별)</h2><div id="n-bm-list" style="font-size:12.5px;color:#9b9485"></div></div>`;
-    document.body.innerHTML = `<style>
-      *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0f1512;color:#d9d3c8;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
-      .w{max-width:680px;margin:20px auto;padding:0 14px 80px}.c{background:#171e1b;border:1px solid rgba(158,139,105,.38);border-radius:14px;padding:18px;margin-bottom:12px}
-      h1,h2{margin:0 0 8px;color:#f1dbcc}h1{font-size:18px}h2{font-size:15px}
-      .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-      .sb{padding:9px;border-radius:10px;border:1px solid rgba(158,139,105,.26);background:#1f2823;color:#d9d3c8;cursor:pointer;font-size:12.5px;font-weight:700}
-      .sb[data-on="1"]{background:#2b3d33;border-color:#cfa058;color:#fff6f0}
-      .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(158,139,105,.2)}
-      .row:first-of-type{border-top:0}.btn{padding:8px 14px;border-radius:10px;border:1px solid rgba(158,139,105,.4);background:#202a25;color:#f1dbcc;font-weight:700;cursor:pointer}
-      .btn-p{background:#8c4b57;color:#fff}.bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(calc(100% - 24px),660px);display:flex;justify-content:space-between;align-items:center;padding:11px 15px;border-radius:13px;background:#171e1b;border:1.5px solid #cfa058}
-      .bar[hidden]{display:none!important}
-      ${BM_NAV_VARS_CSS}
-      .bm-char{border:1px solid rgba(158,139,105,.32);border-radius:11px;margin-top:8px;overflow:hidden;background:#121915}
-      .bm-char>summary{cursor:pointer;padding:9px 12px;background:#1f2823;font-size:13px;font-weight:700;color:#f1dbcc;display:flex;justify-content:space-between;list-style:none}
-      .bm-sess{padding:8px 11px;border-top:1px solid rgba(158,139,105,.18)}
-      .bm-sh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;color:#d9d3c8}
-      .bm-chips{display:flex;gap:6px;flex-wrap:wrap}
-      .bm-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 7px;border-radius:8px;background:#1f2823;border:1px solid rgba(158,139,105,.35);font-size:12px;color:#f1dbcc}
-      .bm-chip:hover{background:#2b3d33}
-      .bm-go{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0}
-      .bm-ico{display:inline-block;width:15px;height:22px;background-size:contain;background-position:center;background-repeat:no-repeat}
-      .bm-ico-red{background-image:var(--bs-bm-red)}.bm-ico-gray{background-image:var(--bs-bm-gray)}.bm-ico-navy{background-image:var(--bs-bm-navy)}
-      .bm-x{border:0;background:transparent;color:#9b9485;cursor:pointer;font-weight:700}
-      .link-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
-      .link-in{flex:1 1 200px;min-width:0;min-height:36px;padding:6px 10px;border-radius:8px;border:1px solid rgba(158,139,105,.32);background:#0f1512;color:#c7bba8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
-      .link-msg{margin-top:8px;font-size:12px;color:#dfc292;line-height:1.45}
-    </style><div class="w">
-      <div class="c" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <div><h1>장미서재·백합정원 단독 내비게이터 v${VERSION}</h1><div style="font-size:12px;color:#c7bba8">by MiroseV · Zero-Lag 2트랙 설정 (올인원 플러그인과 동시 사용 금지)</div></div>
-        <button type="button" class="btn" id="n-close">닫기</button>
-      </div>
-      ${focusBookmarks ? bmCardHtml : ''}
-      <div class="c"><h2>내비게이터 모드</h2><div class="seg" id="n-mode">
-        <button type="button" class="sb" data-val="floating">상시 플로팅</button>
-        <button type="button" class="sb" data-val="card">카드 상·하단 바</button>
-        <button type="button" class="sb" data-val="off">끄기</button>
-      </div><div class="seg" id="n-pos" style="margin-top:8px">
-        <button type="button" class="sb" data-val="right">우측</button>
-        <button type="button" class="sb" data-val="left">좌측</button>
-        <button type="button" class="sb" data-val="bottom">하단</button>
-      </div></div>
-      <div class="c"><h2>프로필 자동 액자 (5종)</h2><div class="seg5" id="n-pf">
-        <button type="button" class="sb" data-val="auto">자동</button>
-        <button type="button" class="sb" data-val="full">풀와이드</button>
-        <button type="button" class="sb" data-val="portrait">액자</button>
-        <button type="button" class="sb" data-val="split">스플릿</button>
-        <button type="button" class="sb" data-val="none">숨김</button>
-      </div></div>
-      <div class="c"><h2>독서 · 성능 옵션</h2>
-        <div class="row"><span>턴 표기(n/m) &amp; 3색 책갈피</span><input type="checkbox" id="n-turns"></div>
-        <div class="row"><span>상태창·삽화(&lt;div&gt;) 뒤 대사 마크다운 자동 보정</span><input type="checkbox" id="n-md"></div>
-        <div class="row"><span>장기 채팅 가리기 (최근 2~20개)</span><span><input type="checkbox" id="n-fold"> <input type="number" id="n-fold-n" min="2" max="20" style="width:52px"></span></div>
-      </div>
-      ${focusBookmarks ? '' : bmCardHtml}
-      <div class="c">
-        <h2>MiroseV · 프로젝트 GitHub</h2>
-        <div style="font-size:12px;color:#c7bba8;line-height:1.5">Mirose Venner, The Gardener of the Poisoned Labyrinth · GNU AGPL-3.0</div>
-        <div class="link-row">
-          <button type="button" class="btn" id="n-open-repo">저장소 열기</button>
-          <input type="text" class="link-in" id="n-url-repo" readonly value="${REPO_URL}">
-          <button type="button" class="btn" id="n-copy-repo">주소 복사</button>
+    let toastTimer = null;
+    ensureNavModalStylesheet();
+
+    const foldOpts = Array.from({ length: FOLD_MAX - FOLD_MIN + 1 }, (_, i) => {
+      const n = FOLD_MIN + i;
+      return `<option value="${n}">최근 ${n}개${n === 6 ? ' (기본)' : ''}</option>`;
+    }).join('');
+
+    const bmSectionHtml = `
+      <section class="bs-sp-section" id="n-bm-card">
+        <h2 class="bs-sp-sec-head">책갈피 확인 (캐릭터 · 세션별)</h2>
+        <div class="bs-sp-inset">
+          <div id="n-bm-list" style="font-size:13px;color:var(--bs-text-sub)"></div>
         </div>
-        <div class="link-row">
-          <button type="button" class="btn" id="n-open-prof">MiroseV 프로필</button>
-          <input type="text" class="link-in" id="n-url-prof" readonly value="${PROFILE_URL}">
-          <button type="button" class="btn" id="n-copy-prof">주소 복사</button>
+      </section>`;
+
+    document.body.innerHTML = `
+      <div class="bs-sp-page">
+        <div class="bs-sp-shell">
+          <header class="bs-sp-header">
+            <div class="bs-sp-title-wrap">
+              <div class="bs-crest" aria-hidden="true">✦</div>
+              <div>
+                <h1>장미서재·백합정원 단독 내비게이터</h1>
+                <div class="bs-sp-title-sub">v${VERSION} by MiroseV · Zero-Lag 2트랙 설정 (올인원 플러그인과 동시 사용 금지)</div>
+              </div>
+            </div>
+            <button type="button" class="bs-sp-outline-btn" id="n-close">닫기 ✕</button>
+          </header>
+
+          ${focusBookmarks ? bmSectionHtml : ''}
+
+          <section class="bs-sp-section">
+            <h2 class="bs-sp-sec-head">응답 이동 내비게이터</h2>
+            <div class="bs-sp-row">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">내비게이터 표시 방식</span>
+                <span class="bs-sp-row-desc">상시 플로팅은 단일 위젯 1개만 사용해 DOM 부하가 적습니다.</span>
+              </div>
+              <div class="bs-sp-row-ctrl">
+                <select id="n-mode" class="bs-sp-select" aria-label="내비게이터 표시 방식">
+                  <option value="floating">상시 플로팅 (권장)</option>
+                  <option value="card">카드 상·하단 바</option>
+                  <option value="off">사용 안 함</option>
+                </select>
+              </div>
+            </div>
+            <div class="bs-sp-inset" id="n-pos-wrap">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">플로팅 내비게이터 위치</span>
+                <span class="bs-sp-row-desc">채팅 입력창이나 다른 버튼과 겹치지 않는 자리를 선택하세요.</span>
+              </div>
+              <div class="bs-sp-pos-grid" id="n-pos">
+                <button type="button" class="bs-sp-pos-btn" data-val="left">
+                  <span class="bs-sp-pos-thumb"><span class="bs-sp-pos-dot lm"></span></span>
+                  <span>좌측 중앙</span>
+                  <span class="bs-sp-radio"></span>
+                </button>
+                <button type="button" class="bs-sp-pos-btn" data-val="right">
+                  <span class="bs-sp-pos-thumb"><span class="bs-sp-pos-dot rm"></span></span>
+                  <span>우측 중앙 (기본)</span>
+                  <span class="bs-sp-radio"></span>
+                </button>
+                <button type="button" class="bs-sp-pos-btn" data-val="bottom">
+                  <span class="bs-sp-pos-thumb"><span class="bs-sp-pos-dot bc"></span></span>
+                  <span>하단 (입력창 위)</span>
+                  <span class="bs-sp-radio"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="bs-sp-section">
+            <h2 class="bs-sp-sec-head">화면 · 독서 · 성능 옵션</h2>
+            <div class="bs-sp-row">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">프로필 이미지 자동 비율 액자</span>
+                <span class="bs-sp-row-desc">정사각형·세로 일러스트가 잘리지 않도록 알맞게 표시합니다.</span>
+              </div>
+              <div class="bs-sp-row-ctrl">
+                <select id="n-pf" class="bs-sp-select" aria-label="프로필 자동 액자">
+                  <option value="auto">자동 인식 (추천)</option>
+                  <option value="full">풀와이드 (배너형)</option>
+                  <option value="portrait">초상화 액자 (중앙형)</option>
+                  <option value="split">스플릿 (좌우 컴팩트)</option>
+                  <option value="none">숨기기 (이름표만)</option>
+                </select>
+              </div>
+            </div>
+            <div class="bs-sp-row">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">턴 표기 (n / m) 및 3색 꽃 책갈피</span>
+                <span class="bs-sp-row-desc">카드 좌상단 턴 배지를 눌러 최대 3개의 책갈피를 꽂습니다.</span>
+              </div>
+              <div class="bs-sp-row-ctrl">${navSpSwitchHtml('n-turns', draft.showTurns, '턴 표기 및 3색 책갈피')}</div>
+            </div>
+            <div class="bs-sp-row">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">상태창·삽화(&lt;div&gt;) 뒤 대사 마크다운 자동 보정</span>
+                <span class="bs-sp-row-desc">상태창이나 삽화 직후 대사 말풍선이 풀리는 현상을 자동 보정합니다.</span>
+              </div>
+              <div class="bs-sp-row-ctrl">${navSpSwitchHtml('n-md', draft.fixDivMarkdown, '대사 마크다운 자동 보정')}</div>
+            </div>
+            <div class="bs-sp-row">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">과거 채팅 가리기 사용</span>
+                <span class="bs-sp-row-desc">최근 지정한 개수만 화면에 남기고 오래된 채팅을 접습니다.</span>
+              </div>
+              <div class="bs-sp-row-ctrl">${navSpSwitchHtml('n-fold', draft.chatFoldEnabled, '과거 채팅 가리기 사용')}</div>
+            </div>
+            <div class="bs-sp-row">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">표시할 최근 채팅 수</span>
+                <span class="bs-sp-row-desc">접힌 메시지는 상단 배너에서 언제든 펼칠 수 있습니다.</span>
+              </div>
+              <div class="bs-sp-row-ctrl">
+                <select id="n-fold-n" class="bs-sp-select" aria-label="표시할 최근 채팅 수">${foldOpts}</select>
+              </div>
+            </div>
+          </section>
+
+          ${focusBookmarks ? '' : bmSectionHtml}
+
+          <section class="bs-sp-section">
+            <h2 class="bs-sp-sec-head">프로젝트 정보</h2>
+            <div class="bs-sp-inset">
+              <div class="bs-sp-row-text">
+                <span class="bs-sp-row-title">장미서재·백합정원 단독 내비게이터 v${VERSION} by MiroseV</span>
+                <span class="bs-sp-row-desc">공식 RisuAI · PocketRisu 전용 · GNU AGPL-3.0</span>
+              </div>
+              <div class="bs-field">
+                <label for="n-url-repo">프로젝트 GitHub 저장소</label>
+                <div class="bs-brand-link-row">
+                  <input type="text" class="bs-input bs-brand-url" id="n-url-repo" readonly value="${REPO_URL}" />
+                  <button type="button" class="bs-sp-outline-btn" id="n-open-repo">GitHub 열기 ↗</button>
+                  <button type="button" class="bs-sp-outline-btn" id="n-copy-repo">주소 복사</button>
+                </div>
+              </div>
+              <div class="bs-field">
+                <label for="n-url-prof">제작자 MiroseV 프로필</label>
+                <div class="bs-brand-link-row">
+                  <input type="text" class="bs-input bs-brand-url" id="n-url-prof" readonly value="${PROFILE_URL}" />
+                  <button type="button" class="bs-sp-outline-btn" id="n-open-prof">MiroseV 열기 ↗</button>
+                  <button type="button" class="bs-sp-outline-btn" id="n-copy-prof">주소 복사</button>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-        <div class="link-msg" id="n-link-msg" hidden></div>
-      </div>
-    </div>
-    <div class="bar" id="n-bar" hidden>
-      <span style="font-size:12.5px;font-weight:700">변경 대기 중인 설정이 있습니다</span>
-      <span><button type="button" class="btn" id="n-rev">되돌리기</button> <button type="button" class="btn btn-p" id="n-apply">✦ 일괄 적용</button></span>
-    </div>`;
+
+        <div class="bs-pending-bar" id="n-bar" role="region" aria-label="변경 대기 설정">
+          <span class="bs-pending-summary" id="n-bar-summary"></span>
+          <div class="bs-pending-actions">
+            <button type="button" class="bs-sp-outline-btn" id="n-rev">변경 취소</button>
+            <button type="button" class="bs-btn primary" id="n-apply">변경 적용</button>
+          </div>
+        </div>
+        <div class="bs-floating-toast" id="n-toast" role="status" aria-live="polite"></div>
+      </div>`;
 
     const $ = (id) => document.getElementById(id);
+    const setNavToast = (type, msg) => {
+      const el = $('n-toast');
+      if (!el) return;
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+      if (!msg) { el.className = 'bs-floating-toast'; el.textContent = ''; return; }
+      el.className = `bs-floating-toast show ${type || 'ok'}`;
+      el.textContent = String(msg);
+      toastTimer = setTimeout(() => { toastTimer = null; el.className = 'bs-floating-toast'; }, 3600);
+    };
+    const setNavSw = (btn, on) => {
+      if (!btn) return;
+      btn.classList.toggle('on', !!on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    };
     const renderBmList = () => {
       const box = $('n-bm-list');
       if (!box) return;
@@ -1367,64 +1571,94 @@
       }
       if (!cmap.size) { box.textContent = '저장된 책갈피가 없습니다.'; return; }
       box.innerHTML = Array.from(cmap.values()).map((g) =>
-        `<details class="bm-char" open><summary><span>✦ ${escHtml(g.cn)}</span><span>세션 ${g.sessions.length}</span></summary>` +
+        `<details class="bm-char" open><summary><span>✦ ${escHtml(g.cn)}</span><span style="font-size:11.5px;color:var(--bs-text-sub)">세션 ${g.sessions.length}</span></summary>` +
         g.sessions.map((s) =>
-          `<div class="bm-sess"><div class="bm-sh"><span>${escHtml(s.sn)}</span><button type="button" class="bm-x" data-ds="${escHtml(s.k)}">세션 비우기</button></div><div class="bm-chips">` +
-          s.slots.map((sl) => `<span class="bm-chip"><button type="button" class="bm-go" data-gk="${escHtml(s.k)}" data-gc="${sl.c}" title="이 책갈피로 이동"><span class="bm-ico bm-ico-${sl.c}"></span><b>${sl.t}턴</b><span style="font-size:10px;color:#9b9485">↗</span></button><button type="button" class="bm-x" data-dk="${escHtml(s.k)}" data-dc="${sl.c}">✕</button></span>`).join('') +
+          `<div class="bm-sess"><div class="bm-sh"><span>${escHtml(s.sn)}</span><button type="button" class="bs-sp-outline-btn sm" data-ds="${escHtml(s.k)}">세션 비우기</button></div><div class="bm-chips">` +
+          s.slots.map((sl) => `<span class="bm-chip"><button type="button" class="bm-go" data-gk="${escHtml(s.k)}" data-gc="${sl.c}" title="이 책갈피로 이동"><span class="bm-ico bm-ico-${sl.c}"></span><b>${sl.t}턴</b><span style="font-size:11px;color:var(--bs-text-sub)">↗</span></button><button type="button" class="bm-x" data-dk="${escHtml(s.k)}" data-dc="${sl.c}">✕</button></span>`).join('') +
           `</div></div>`
         ).join('') + `</details>`
       ).join('');
     };
     const closeModal = async () => {
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
       isSettingsModalOpen = false;
+      if (typeof navKeyDownCleanup === 'function') {
+        navKeyDownCleanup();
+        navKeyDownCleanup = null;
+      }
       await API.hideContainer();
       await runSync(true);
     };
+    const onNavKeyDown = (e) => {
+      if (e.key === 'Escape') closeModal();
+    };
+    document.addEventListener('keydown', onNavKeyDown);
+    navKeyDownCleanup = () => document.removeEventListener('keydown', onNavKeyDown);
+
     $('n-bm-list').onclick = async (e) => {
       const el = e.target && e.target.closest ? e.target.closest('[data-gk],[data-ds],[data-dk]') : null;
       if (!el) return;
       const gk = el.getAttribute('data-gk'); const gc = el.getAttribute('data-gc');
       if (gk && gc) { await navigateToSavedBm(gk, gc, closeModal); return; }
       const ds = el.getAttribute('data-ds');
-      if (ds) { delete bookmarksStore[ds]; lastSig = ''; lastFloatSig = ''; await saveBookmarksStore(); renderBmList(); return; }
+      if (ds) { delete bookmarksStore[ds]; lastSig = ''; lastFloatSig = ''; await saveBookmarksStore(); renderBmList(); setNavToast('ok', '선택한 채팅 세션의 책갈피를 비웠습니다.'); return; }
       const dk = el.getAttribute('data-dk'); const dc = el.getAttribute('data-dc');
       if (dk && dc && bookmarksStore[dk]) {
         const nx = { ...bookmarksStore[dk] }; delete nx[dc];
         if (hasAnyBm(nx)) bookmarksStore[dk] = nx; else delete bookmarksStore[dk];
-        lastSig = ''; lastFloatSig = ''; await saveBookmarksStore(); renderBmList();
+        lastSig = ''; lastFloatSig = ''; await saveBookmarksStore(); renderBmList(); setNavToast('ok', '책갈피 1개를 삭제했습니다.');
       }
     };
     const syncUi = () => {
-      document.querySelectorAll('#n-mode .sb').forEach((b) => { b.dataset.on = b.dataset.val === draft.navMode ? '1' : '0'; });
-      document.querySelectorAll('#n-pos .sb').forEach((b) => { b.dataset.on = b.dataset.val === draft.floatPos ? '1' : '0'; });
-      document.querySelectorAll('#n-pf .sb').forEach((b) => { b.dataset.on = b.dataset.val === draft.portraitMode ? '1' : '0'; });
-      $('n-pos').hidden = draft.navMode !== 'floating';
-      $('n-turns').checked = !!draft.showTurns;
-      $('n-md').checked = !!draft.fixDivMarkdown;
-      $('n-fold').checked = !!draft.chatFoldEnabled;
+      $('n-mode').value = draft.navMode;
+      document.querySelectorAll('#n-pos [data-val]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-val') === draft.floatPos);
+      });
+      $('n-pos-wrap').hidden = draft.navMode !== 'floating';
+      $('n-pf').value = draft.portraitMode;
+      setNavSw($('n-turns'), draft.showTurns);
+      setNavSw($('n-md'), draft.fixDivMarkdown);
+      setNavSw($('n-fold'), draft.chatFoldEnabled);
       $('n-fold-n').value = String(clampFoldCount(draft.chatFoldCount));
-      $('n-bar').hidden = JSON.stringify(draft) === JSON.stringify(cloneCfg(config));
+      const labels = computeNavDraftDiff(config, draft);
+      const bar = $('n-bar');
+      if (labels.length === 0) {
+        bar.className = 'bs-pending-bar';
+      } else {
+        const preview = labels.slice(0, 3).join(', ') + (labels.length > 3 ? ` 외 ${labels.length - 3}건` : '');
+        $('n-bar-summary').textContent = `변경 대기 ${labels.length}건 (${preview})`;
+        bar.className = 'bs-pending-bar show';
+      }
     };
-    document.querySelectorAll('#n-mode .sb').forEach((b) => { b.onclick = () => { draft.navMode = b.dataset.val; syncUi(); }; });
-    document.querySelectorAll('#n-pos .sb').forEach((b) => { b.onclick = () => { draft.floatPos = b.dataset.val; syncUi(); }; });
-    document.querySelectorAll('#n-pf .sb').forEach((b) => { b.onclick = () => { draft.portraitMode = b.dataset.val; syncUi(); }; });
-    $('n-turns').onchange = (e) => { draft.showTurns = !!e.target.checked; syncUi(); };
-    $('n-md').onchange = (e) => { draft.fixDivMarkdown = !!e.target.checked; syncUi(); };
-    $('n-fold').onchange = (e) => { draft.chatFoldEnabled = !!e.target.checked; syncUi(); };
+    $('n-mode').onchange = (e) => { draft.navMode = e.target.value; syncUi(); };
+    document.querySelectorAll('#n-pos [data-val]').forEach((b) => {
+      b.onclick = () => { draft.floatPos = b.getAttribute('data-val'); syncUi(); };
+    });
+    $('n-pf').onchange = (e) => { draft.portraitMode = e.target.value; syncUi(); };
+    $('n-turns').onclick = () => { draft.showTurns = !draft.showTurns; syncUi(); };
+    $('n-md').onclick = () => { draft.fixDivMarkdown = !draft.fixDivMarkdown; syncUi(); };
+    $('n-fold').onclick = () => { draft.chatFoldEnabled = !draft.chatFoldEnabled; syncUi(); };
     $('n-fold-n').onchange = (e) => { draft.chatFoldCount = clampFoldCount(e.target.value); syncUi(); };
-    $('n-rev').onclick = () => { draft = cloneCfg(config); syncUi(); };
+    $('n-rev').onclick = () => { draft = cloneCfg(config); syncUi(); setNavToast('ok', '미적용 변경 사항을 되돌렸습니다.'); };
     $('n-apply').onclick = async () => {
+      const cnt = computeNavDraftDiff(config, draft).length;
       config = cloneCfg(draft);
       foldExtraShown = 0; foldShowAll = false;
       await saveConfig();
       syncUi();
+      setNavToast('ok', `변경 사항 ${cnt}건을 일괄 적용했습니다.`);
     };
     $('n-close').onclick = closeModal;
-    const setLinkMsg = (m) => { const el = $('n-link-msg'); if (el) { el.textContent = m; el.hidden = !m; } };
-    $('n-open-repo').onclick = async () => setLinkMsg(await openExternalWithFallback(REPO_URL, $('n-url-repo'), '프로젝트 저장소'));
-    $('n-copy-repo').onclick = async () => setLinkMsg((await copyTextReliable(REPO_URL, $('n-url-repo'))) ? '저장소 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 복사해 주세요.');
-    $('n-open-prof').onclick = async () => setLinkMsg(await openExternalWithFallback(PROFILE_URL, $('n-url-prof'), 'MiroseV GitHub 프로필'));
-    $('n-copy-prof').onclick = async () => setLinkMsg((await copyTextReliable(PROFILE_URL, $('n-url-prof'))) ? '프로필 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 복사해 주세요.');
+    $('n-open-repo').onclick = async () => setNavToast('ok', await openExternalWithFallback(REPO_URL, $('n-url-repo'), '프로젝트 저장소'));
+    $('n-copy-repo').onclick = async () => {
+      const ok = await copyTextReliable(REPO_URL, $('n-url-repo'));
+      setNavToast(ok ? 'ok' : 'warn', ok ? '저장소 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 복사해 주세요.');
+    };
+    $('n-open-prof').onclick = async () => setNavToast('ok', await openExternalWithFallback(PROFILE_URL, $('n-url-prof'), 'MiroseV GitHub 프로필'));
+    $('n-copy-prof').onclick = async () => {
+      const ok = await copyTextReliable(PROFILE_URL, $('n-url-prof'));
+      setNavToast(ok ? 'ok' : 'warn', ok ? '프로필 주소를 클립보드에 복사했습니다.' : '복사에 실패했습니다. 주소 칸을 길게 눌러 복사해 주세요.');
+    };
     syncUi();
     renderBmList();
     await API.showContainer('fullscreen');

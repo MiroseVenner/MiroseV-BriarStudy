@@ -1,12 +1,12 @@
 <h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
 
 <p align="center">
-  <b>v1.3.7</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
+  <b>v1.4.0</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
 </p>
 
 <p align="center">
   <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-v1.3.7-345743?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-v1.4.0-345743?style=flat-square" />
   <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GNU_AGPL--3.0-2b3d33?style=flat-square" /></a>
 </p>
@@ -50,7 +50,9 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 
 ## 핵심 기능 및 Zero-Lag 설계
 
-- **Zero-Lag 2트랙 설정 UI**: 옵션을 고르고 로컬 미리보기를 확인하는 동안 DB 읽기/쓰기 및 호스트 DOM IPC를 **0회**로 유지하고, `[변경 설정 일괄 적용]`을 누를 때만 1회 일괄 저장합니다.
+- **Zero-Lag 2트랙 설정 UI & 형제 플러그인(RisuPotify) 통합 UX (`v1.4.0`)**:
+  - 옵션을 고르고 로컬 미리보기를 확인하는 동안 DB 읽기/쓰기 및 호스트 DOM IPC를 **0회**로 유지하고, 하단 변경 대기 바(`변경 대기 N건`)에서 `[변경 적용]`을 누를 때만 1회 일괄 저장합니다.
+  - 형제 프로젝트 **RisuPotify**와 동일한 설정창 출력 구조(영구 `<head>` 스타일시트, 탭별 동적 헤더, 알약 탭 바, `<select>` 드롭다운·스위치·시각적 위치 썸네일 그리드, 장미서재/백합정원 전용 팔레트 토큰)를 적용해 일관된 설정 경험을 제공합니다.
 - **시뮬레이터 · 대형 상태창 봇 완전 호환 (`v1.3.7`)**:
   - 카드 루트 래퍼에 `content-visibility` · `contain` · `overflow: hidden` · `isolation`을 일절 사용하지 않아 상태창 내부 `position: fixed` 모달 가둠 버그를 원천 차단합니다.
   - 심층 `:not(:where(...))` 역탐색을 제거한 직계 구조 선택자 + `0ms CSS 프리폴드` + Fold-First 가시 카드 전용 병렬 처리로 대형 상태창 봇 전환 렉을 제거했습니다.
@@ -72,9 +74,9 @@ python build.py
 
 빌드 산출물:
 - `dist/briarstudy.js`, `dist/lilygarden.js` (네이티브 자동 업데이트용 고정 경로)
-- `dist/BriarStudy_v1.3.7_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/LilyGarden_v1.3.7_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/BriarStudy_v1.3.7_for_RisuAI.zip`, `dist/LilyGarden_v1.3.7_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
+- `dist/BriarStudy_v1.4.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/LilyGarden_v1.4.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/BriarStudy_v1.4.0_for_RisuAI.zip`, `dist/LilyGarden_v1.4.0_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
 - `dist/SHA256SUMS.txt` (SHA-256 무결성 체크섬)
 
 ---
