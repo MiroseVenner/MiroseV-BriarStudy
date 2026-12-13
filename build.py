@@ -155,7 +155,7 @@ def make_css_header(marker_title: str, art_label: str) -> str:
         f" * - Project: {REPO_URL}\n"
         " * - Zero-Lag Core + O(1) Attribute Selectors + 5-Mode Portrait Frame + Bookmarks\n"
         " * - Webfonts: RIDIBatang (본문) + Pretendard (UI)\n"
-        " * - License: CC0 1.0 Universal (excluding third-party fonts & original code)\n"
+        " * - License: GNU AGPL-3.0 (excluding third-party fonts & original code)\n"
         " * ========================================================================== */\n"
     )
 

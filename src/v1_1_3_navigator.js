@@ -1331,7 +1331,7 @@
       ${focusBookmarks ? '' : bmCardHtml}
       <div class="c">
         <h2>MiroseV · 프로젝트 GitHub</h2>
-        <div style="font-size:12px;color:#c7bba8;line-height:1.5">Mirose Venner, The Gardener of the Poisoned Labyrinth · CC0 1.0</div>
+        <div style="font-size:12px;color:#c7bba8;line-height:1.5">Mirose Venner, The Gardener of the Poisoned Labyrinth · GNU AGPL-3.0</div>
         <div class="link-row">
           <button type="button" class="btn" id="n-open-repo">저장소 열기</button>
           <input type="text" class="link-in" id="n-url-repo" readonly value="${REPO_URL}">

@@ -8,7 +8,7 @@
   <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
   <img alt="Version" src="https://img.shields.io/badge/Version-v1.3.7-345743?style=flat-square" />
   <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC0_1.0-2b3d33?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GNU_AGPL--3.0-2b3d33?style=flat-square" /></a>
 </p>
 
 구형 모바일(iPhone/iPad Safari·WebKit)과 50~200턴 장문·시뮬레이터 봇 환경에서도 끊김 없이 쾌적하게 읽을 수 있도록 **Zero-Lag 2트랙 아키텍처**로 설계한 고전 독서 테마 2종입니다.
@@ -81,4 +81,4 @@ python build.py
 
 ## 라이선스
 
-본 프로젝트에서 제작자가 직접 작성한 코드·문서·SVG/PNG 디자인은 **CC0 1.0 Universal** 로 배포됩니다. 외부 웹폰트(`RIDIBatang`, `Pretendard`, `경기천년제목`), RisuAI/PocketRisu 상표, 참고된 제3자 코드 등은 각 원저작자의 라이선스를 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.
+본 프로젝트에서 제작자가 직접 작성한 코드·문서·SVG/PNG 디자인은 **GNU AGPL-3.0** 라이선스로 배포됩니다. 외부 웹폰트(`RIDIBatang`, `Pretendard`, `경기천년제목`), RisuAI/PocketRisu 상표, 참고된 제3자 코드 등은 각 원저작자의 라이선스를 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.

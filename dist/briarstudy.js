@@ -3812,7 +3812,7 @@
                     <span>MiroseV</span>
                     <span class="bs-brand-pill">v${VERSION} · 자동 업데이트 지원</span>
                   </div>
-                  <div class="bs-brand-sub">Mirose Venner, The Gardener of the Poisoned Labyrinth · CC0 1.0</div>
+                  <div class="bs-brand-sub">Mirose Venner, The Gardener of the Poisoned Labyrinth · GNU AGPL-3.0</div>
                 </div>
               </div>
             </div>
