@@ -1,12 +1,7 @@
-<p align="center">
-  <img src="assets/brand/brand_header.jpg" alt="MiroseV — BriarStudy & LilyGarden Header" width="100%" />
-</p>
-
 <h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
 
 <p align="center">
-  <b>v1.3.7</b> · <b>Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b><br/>
-  by <a href="https://github.com/MiroseVenner/"><b>MiroseV</b></a> (<i>Mirose Venner, The Gardener of the Poisoned Labyrinth</i>)
+  <b>v1.3.7</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
 </p>
 
 <p align="center">
@@ -16,23 +11,7 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC0_1.0-2b3d33?style=flat-square" /></a>
 </p>
 
----
-
-## 브랜드 소개 · MiroseV
-
-<table>
-  <tr>
-    <td width="110" align="center">
-      <img src="assets/brand/brand_logo.jpg" alt="MiroseV Brand Logo" width="92" />
-    </td>
-    <td>
-      <b>MiroseV</b> (통칭 <b>Mirose / 미로즈</b> · <i>Mirose Venner, The Gardener of the Poisoned Labyrinth</i>)가 제작·유지보수하는 <b>RisuAI · PocketRisu</b> 전용 고전 독서 테마 2종입니다.<br/>
-      구형 모바일(iPhone/iPad Safari·WebKit)과 50~200턴 장문·시뮬레이터 봇 환경에서도 끊김 없이 쾌적하게 읽을 수 있도록 <b>Zero-Lag 2트랙 아키텍처</b>로 설계했습니다.<br/><br/>
-      • 제작자 프로필: <a href="https://github.com/MiroseVenner/">https://github.com/MiroseVenner/</a><br/>
-      • 프로젝트 저장소: <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy">https://github.com/MiroseVenner/MiroseV-BriarStudy</a>
-    </td>
-  </tr>
-</table>
+구형 모바일(iPhone/iPad Safari·WebKit)과 50~200턴 장문·시뮬레이터 봇 환경에서도 끊김 없이 쾌적하게 읽을 수 있도록 **Zero-Lag 2트랙 아키텍처**로 설계한 고전 독서 테마 2종입니다.
 
 > **지원 환경 안내**: 공식 **RisuAI** (`kwaroran/RisuAI`)와 **PocketRisu** (`PocketRisu/PocketRisu`)만 공식 지원합니다. 비공식 서드파티 포크는 지원하지 않습니다.
 
@@ -71,10 +50,6 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 
 ## 핵심 기능 및 Zero-Lag 설계
 
-<p align="center">
-  <img src="assets/brand/brand_character_header.jpg" alt="MiroseV Character Header" width="100%" />
-</p>
-
 - **Zero-Lag 2트랙 설정 UI**: 옵션을 고르고 로컬 미리보기를 확인하는 동안 DB 읽기/쓰기 및 호스트 DOM IPC를 **0회**로 유지하고, `[변경 설정 일괄 적용]`을 누를 때만 1회 일괄 저장합니다.
 - **시뮬레이터 · 대형 상태창 봇 완전 호환 (`v1.3.7`)**:
   - 카드 루트 래퍼에 `content-visibility` · `contain` · `overflow: hidden` · `isolation`을 일절 사용하지 않아 상태창 내부 `position: fixed` 모달 가둠 버그를 원천 차단합니다.
@@ -107,8 +82,3 @@ python build.py
 ## 라이선스
 
 본 프로젝트에서 제작자가 직접 작성한 코드·문서·SVG/PNG 디자인은 **CC0 1.0 Universal** 로 배포됩니다. 외부 웹폰트(`RIDIBatang`, `Pretendard`, `경기천년제목`), RisuAI/PocketRisu 상표, 참고된 제3자 코드 등은 각 원저작자의 라이선스를 따릅니다. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.
-
-<p align="center">
-  <img src="assets/brand/brand_character.jpg" alt="MiroseV Character Emblem" width="220" /><br/>
-  <sub><b>MiroseV</b> · Mirose Venner, The Gardener of the Poisoned Labyrinth</sub>
-</p>
