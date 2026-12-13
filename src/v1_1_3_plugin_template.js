@@ -23,6 +23,7 @@
   const BTN_HAMBURGER_ID = `${MENU_ID}-bm-hamburger`;
   const BTN_CHAT_ID = `${MENU_ID}-bm-chat`;
   const STORAGE_CFG = PRESET.storageCfg;
+  const STORAGE_SEEN_CHANGELOG = `${PRESET.storageCfg}.seenChangelog`;
   const STORAGE_BACKUP = PRESET.storageBackup;
   const STORAGE_BM = PRESET.storageBm;
   const MARKER_TITLE = PRESET.markerTitle || PRESET.titleKo;
@@ -46,17 +47,137 @@
   const FOLD_MIN = 2;
   const FOLD_MAX = 20;
   const PORTRAIT_MODES = ['auto', 'full', 'portrait', 'split', 'none'];
-  const BODY_FONTS = ['ridi', 'pretendard', 'gyeonggi'];
-  const HEADING_FONTS = ['same', 'gyeonggi', 'ridi', 'pretendard'];
+  const FONT_SIZES = ['small', 'medium', 'large'];
+  const FONT_WEIGHTS = ['light', 'regular', 'bold'];
+  const LINE_HEIGHTS = ['compact', 'normal', 'relaxed'];
+  const LETTER_SPACINGS = ['tight', 'normal', 'wide'];
+  const PARA_GAPS = ['compact', 'normal', 'wide'];
+  const MEASURES = ['narrow', 'normal', 'wide'];
+  const TEXT_ALIGNS = ['left', 'justify'];
+  const DIALOGUE_STYLES = ['card', 'bar', 'pill', 'inline'];
+  const ORNAMENT_INTENSITIES = ['subtle', 'normal', 'strong'];
   const FONT_STACK_RIDI = '"RIDIBatang","리디바탕","AppleMyungjo","Apple 명조","HCR Batang","Batang","바탕","Noto Serif CJK KR","Noto Serif KR","NanumMyeongjo","PCMyungjo",serif';
   const FONT_STACK_GYEONGGI = '"GyeonggiMillenniumTitle","RIDIBatang","AppleMyungjo","HCR Batang","Noto Serif KR",serif';
-  const FONT_STACK_PRETENDARD = 'var(--font-ui)';
+  const FONT_STACK_PRETENDARD = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif';
   const BM_COLORS = ['red', 'gray', 'navy'];
   const BM_JUMP_COLORS = { red: '#f3a8b0', gray: '#d8dfe6', navy: '#a4c2f4' };
 
   const FONT_IMPORT = __FONT_IMPORT__;
   const FONT_FACE_CSS = __FONT_FACE_CSS__;
   const GYEONGGI_FONT_FACE_CSS = __GYEONGGI_FONT_FACE_CSS__;
+
+  const FONT_CATALOG = {
+    // --- Webfonts (PC & Mobile supported, conditional @font-face / @import) ---
+    ridi: {
+      key: 'ridi', label: '리디바탕 (기본)', type: 'webfont', roles: ['body', 'heading'],
+      stack: FONT_STACK_RIDI, css: FONT_FACE_CSS,
+    },
+    pretendard: {
+      key: 'pretendard', label: 'Pretendard (기본)', type: 'webfont', roles: ['ui', 'body', 'heading'],
+      stack: FONT_STACK_PRETENDARD, css: FONT_IMPORT, isImport: true,
+    },
+    gyeonggi: {
+      key: 'gyeonggi', label: '경기천년제목', type: 'webfont', roles: ['body', 'heading', 'ui'],
+      stack: FONT_STACK_GYEONGGI, css: GYEONGGI_FONT_FACE_CSS,
+    },
+    gmarket: {
+      key: 'gmarket', label: 'G마켓 산스', type: 'webfont', roles: ['ui', 'body', 'heading'],
+      stack: '"GMarketSans","GmarketSansMedium",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css:
+        '@font-face{font-family:"GMarketSans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff") format("woff");font-weight:300;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"GMarketSans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"GMarketSans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"GMarketSans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}',
+    },
+    picture_diary: {
+      key: 'picture_diary', label: '학교안심 그림일기', type: 'webfont', roles: ['body'],
+      stack: '"HakgyoansimGeurimilgiTTF-R","RIDIBatang","Noto Serif KR",serif',
+      css: '@font-face{font-family:"HakgyoansimGeurimilgiTTF-R";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimGeurimilgiTTF-R.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}',
+    },
+    universe: {
+      key: 'universe', label: '학교안심 우주', type: 'webfont', roles: ['ui', 'body', 'heading'],
+      stack: '"HakgyoansimWoojuR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css: '@font-face{font-family:"HakgyoansimWoojuR";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimWoojuR.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}',
+    },
+    chalk: {
+      key: 'chalk', label: '학교안심 분필', type: 'webfont', roles: ['body'],
+      stack: '"HakgyoansimBunpilR","RIDIBatang","Noto Serif KR",serif',
+      css: '@font-face{font-family:"HakgyoansimBunpilR";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimBunpilR.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}',
+    },
+    elice: {
+      key: 'elice', label: '엘리스 DX널리체', type: 'webfont', roles: ['ui', 'heading'],
+      stack: '"Elice DX Neolli",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css:
+        '@font-face{font-family:"Elice DX Neolli";src:url("https://cdn.jsdelivr.net/gh/fonts-archive/EliceDXNeolli/EliceDXNeolli-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"Elice DX Neolli";src:url("https://cdn.jsdelivr.net/gh/fonts-archive/EliceDXNeolli/EliceDXNeolli-Medium.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"Elice DX Neolli";src:url("https://cdn.jsdelivr.net/gh/fonts-archive/EliceDXNeolli/EliceDXNeolli-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}',
+    },
+    pyeojin: {
+      key: 'pyeojin', label: '펴진고딕', type: 'webfont', roles: ['ui', 'body', 'heading'],
+      stack: '"PyeojinGothic",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css:
+        '@font-face{font-family:"PyeojinGothic";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"PyeojinGothic";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}' +
+        '@font-face{font-family:"PyeojinGothic";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2504-1@1.0/PyeojinGothic-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}',
+    },
+    nanum_barun: {
+      key: 'nanum_barun', label: '나눔바른고딕', type: 'webfont', roles: ['ui', 'body', 'heading'],
+      stack: '"NanumBarunGothic",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css: '@font-face{font-family:"NanumBarunGothic";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611021659@webfont-36/webfont-36/NanumBarunGothic.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}',
+    },
+    hangeul_nuri: {
+      key: 'hangeul_nuri', label: '한글누리체', type: 'webfont', roles: ['ui', 'heading'],
+      stack: '"HangeulNuri-Bold",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css: '@font-face{font-family:"HangeulNuri-Bold";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/HangeulNuri-Bold.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"HangeulNuri-Bold";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/HangeulNuri-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}',
+      note: '※ 한글누리체는 라이선스상 유해매체에서의 사용이 금지되어 있습니다.',
+    },
+    changwon_round: {
+      key: 'changwon_round', label: '창원단감둥근체', type: 'webfont', roles: ['ui', 'body', 'heading'],
+      stack: '"ChangwonDangamRound-Regular",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css: '@font-face{font-family:"ChangwonDangamRound-Regular";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2511-1@1.0/ChangwonDangamRound-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}',
+    },
+    // --- Local-install only (PC install required, mobile unsupported — ZERO CDN/embedding) ---
+    griun_gowoon: {
+      key: 'griun_gowoon', label: '그리운×국한박 고운 (PC 설치)', type: 'local', roles: ['body'],
+      stack: '"GriunXHangeul Gowoon","그리운X국한박 고운","그리운×국한박 고운","RIDIBatang","AppleMyungjo","Noto Serif KR",serif',
+      css: '',
+      dlUrl: 'https://www.griun.co.kr/fonts/hangeul-gowoon',
+      note: '개작·수정·재배포 제한(OFL 미적용) — 공식 페이지에서 직접 다운로드해 PC에 설치해 주세요.',
+    },
+    vitro_pride: {
+      key: 'vitro_pride', label: '비트로 프라이드체 (PC 설치)', type: 'local', roles: ['ui', 'heading'],
+      stack: '"VITRO PRIDE","Vitro_pride","비트로 프라이드체","비트로 프라이드",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',
+      css: '',
+      dlUrl: 'https://noonnu.cc/font_page/478',
+      note: '라이선스상 모든 형태의 웹폰트 임베딩 금지 (스포츠 업종·유해매체 금지) — PC에 직접 설치해 주세요.',
+    },
+    eulyoo1945: {
+      key: 'eulyoo1945', label: '을유1945 (PC 설치)', type: 'local', roles: ['body'],
+      stack: '"Eulyoo1945","Eulyoo1945-Regular","을유1945","RIDIBatang","AppleMyungjo","Noto Serif KR",serif',
+      css: '',
+      dlUrl: 'https://noonnu.cc/font_page/620',
+      note: '라이선스상 웹폰트 임베딩·서버 배포 전면 금지 — 공식 페이지에서 받아 PC에 직접 설치해 주세요.',
+    },
+    kopub_batang: {
+      key: 'kopub_batang', label: 'KoPub World 바탕 (PC 설치)', type: 'local', roles: ['body'],
+      stack: '"KoPubWorldBatang","KoPubWorld바탕체","KoPubWorldBatang Medium","KoPubBatang","RIDIBatang","AppleMyungjo","Noto Serif KR",serif',
+      css: '',
+      dlUrl: 'https://noonnu.cc/font_page/1632',
+      note: '파일 재배포 금지 및 공식 홈페이지 정보 등록 후 무료 사용 — 공식 링크에서 직접 받아 PC에 설치해 주세요.',
+    },
+    bookk_myungjo: {
+      key: 'bookk_myungjo', label: '부크크 명조 (PC 설치)', type: 'local', roles: ['body'],
+      stack: '"BookkMyungjo","Bookk Myungjo","부크크 명조","부크크명조","RIDIBatang","AppleMyungjo","Noto Serif KR",serif',
+      css: '',
+      dlUrl: 'https://noonnu.cc/font_page/1084',
+      note: '폰트 파일 복제·재배포 금지 — 공식 페이지에서 직접 받아 PC에 설치해 주세요.',
+    },
+  };
+  const FONT_KEYS = Object.keys(FONT_CATALOG);
+  const BODY_FONTS = FONT_KEYS.filter((k) => FONT_CATALOG[k].roles.includes('body'));
+  const UI_FONTS = FONT_KEYS.filter((k) => FONT_CATALOG[k].roles.includes('ui'));
+  const HEADING_FONTS = ['same', ...FONT_KEYS.filter((k) => FONT_CATALOG[k].roles.includes('heading'))];
+  const getFontLabel = (k) => (k === 'same' ? '기본 유지' : (FONT_CATALOG[k]?.label || String(k || '')));
   const THEME_VARS_CSS = __THEME_VARS_CSS__;
   const CORE_CSS = __CORE_CSS__;
   const SVG_VARS_CSS = __SVG_VARS_CSS__;
@@ -97,9 +218,19 @@
     floatPos: c.floatPos,
     floatCollapsed: !!c.floatCollapsed,
     ornamentStyle: c.ornamentStyle,
+    ornamentIntensity: ORNAMENT_INTENSITIES.includes(c.ornamentIntensity) ? c.ornamentIntensity : 'normal',
+    dialogueStyle: DIALOGUE_STYLES.includes(c.dialogueStyle) ? c.dialogueStyle : 'card',
     wordBreak: c.wordBreak === 'normal' ? 'normal' : 'keep-all',
     bodyFont: BODY_FONTS.includes(c.bodyFont) ? c.bodyFont : 'ridi',
     headingFont: HEADING_FONTS.includes(c.headingFont) ? c.headingFont : 'same',
+    uiFont: UI_FONTS.includes(c.uiFont) ? c.uiFont : 'pretendard',
+    fontSize: FONT_SIZES.includes(c.fontSize) ? c.fontSize : 'medium',
+    fontWeight: FONT_WEIGHTS.includes(c.fontWeight) ? c.fontWeight : 'regular',
+    lineHeight: LINE_HEIGHTS.includes(c.lineHeight) ? c.lineHeight : 'normal',
+    letterSpacing: LETTER_SPACINGS.includes(c.letterSpacing) ? c.letterSpacing : 'normal',
+    paraGap: PARA_GAPS.includes(c.paraGap) ? c.paraGap : 'normal',
+    measure: MEASURES.includes(c.measure) ? c.measure : 'normal',
+    textAlign: TEXT_ALIGNS.includes(c.textAlign) ? c.textAlign : 'justify',
     portraitMode: c.portraitMode,
     showTurns: !!c.showTurns,
     fixDivMarkdown: !!c.fixDivMarkdown,
@@ -115,9 +246,19 @@
   const cfgEqual = (a, b) => JSON.stringify(cloneCfg(a)) === JSON.stringify(cloneCfg(b));
   const cssOptsEqual = (a, b) =>
     a.ornamentStyle === b.ornamentStyle &&
+    a.ornamentIntensity === b.ornamentIntensity &&
+    a.dialogueStyle === b.dialogueStyle &&
     a.wordBreak === b.wordBreak &&
     a.bodyFont === b.bodyFont &&
     a.headingFont === b.headingFont &&
+    a.uiFont === b.uiFont &&
+    a.fontSize === b.fontSize &&
+    a.fontWeight === b.fontWeight &&
+    a.lineHeight === b.lineHeight &&
+    a.letterSpacing === b.letterSpacing &&
+    a.paraGap === b.paraGap &&
+    a.measure === b.measure &&
+    a.textAlign === b.textAlign &&
     !!a.lite?.reduceEffects === !!b.lite?.reduceEffects &&
     !!a.lite?.compactHeader === !!b.lite?.compactHeader &&
     !!a.lite?.systemFont === !!b.lite?.systemFont;
@@ -128,9 +269,19 @@
     floatPos: 'right',
     floatCollapsed: false,
     ornamentStyle: 'svg',
+    ornamentIntensity: 'normal',
+    dialogueStyle: 'card',
     wordBreak: 'keep-all',
     bodyFont: 'ridi',
     headingFont: 'same',
+    uiFont: 'pretendard',
+    fontSize: 'medium',
+    fontWeight: 'regular',
+    lineHeight: 'normal',
+    letterSpacing: 'normal',
+    paraGap: 'normal',
+    measure: 'normal',
+    textAlign: 'justify',
     portraitMode: 'auto',
     showTurns: true,
     fixDivMarkdown: true,
@@ -155,9 +306,19 @@
       if (['right', 'left', 'bottom'].includes(saved.floatPos)) config.floatPos = saved.floatPos;
       if (typeof saved.floatCollapsed === 'boolean') config.floatCollapsed = saved.floatCollapsed;
       if (['svg', 'png', 'none'].includes(saved.ornamentStyle)) config.ornamentStyle = saved.ornamentStyle;
+      if (ORNAMENT_INTENSITIES.includes(saved.ornamentIntensity)) config.ornamentIntensity = saved.ornamentIntensity;
+      if (DIALOGUE_STYLES.includes(saved.dialogueStyle)) config.dialogueStyle = saved.dialogueStyle;
       if (['keep-all', 'normal'].includes(saved.wordBreak)) config.wordBreak = saved.wordBreak;
       if (BODY_FONTS.includes(saved.bodyFont)) config.bodyFont = saved.bodyFont;
       if (HEADING_FONTS.includes(saved.headingFont)) config.headingFont = saved.headingFont;
+      if (UI_FONTS.includes(saved.uiFont)) config.uiFont = saved.uiFont;
+      if (FONT_SIZES.includes(saved.fontSize)) config.fontSize = saved.fontSize;
+      if (FONT_WEIGHTS.includes(saved.fontWeight)) config.fontWeight = saved.fontWeight;
+      if (LINE_HEIGHTS.includes(saved.lineHeight)) config.lineHeight = saved.lineHeight;
+      if (LETTER_SPACINGS.includes(saved.letterSpacing)) config.letterSpacing = saved.letterSpacing;
+      if (PARA_GAPS.includes(saved.paraGap)) config.paraGap = saved.paraGap;
+      if (MEASURES.includes(saved.measure)) config.measure = saved.measure;
+      if (TEXT_ALIGNS.includes(saved.textAlign)) config.textAlign = saved.textAlign;
       if (PORTRAIT_MODES.includes(saved.portraitMode)) config.portraitMode = saved.portraitMode;
       if (typeof saved.showTurns === 'boolean') config.showTurns = saved.showTurns;
       if (typeof saved.fixDivMarkdown === 'boolean') config.fixDivMarkdown = saved.fixDivMarkdown;
@@ -174,6 +335,12 @@
   const saveConfig = async () => {
     try { await API.pluginStorage.setItem(STORAGE_CFG, config); } catch {}
   };
+
+  let seenChangelogVersion = '';
+  try {
+    const seen = await API.pluginStorage.getItem(STORAGE_SEEN_CHANGELOG);
+    if (typeof seen === 'string') seenChangelogVersion = seen;
+  } catch {}
 
   let bookmarksStore = {};
   try {
@@ -318,6 +485,18 @@
     return cleaned.join('');
   };
 
+  const getUsedFontKeys = (cfg = config) => {
+    const bFont = BODY_FONTS.includes(cfg.bodyFont) ? cfg.bodyFont : 'ridi';
+    const uFont = UI_FONTS.includes(cfg.uiFont) ? cfg.uiFont : 'pretendard';
+    const hFont = HEADING_FONTS.includes(cfg.headingFont) ? cfg.headingFont : 'same';
+    const used = [bFont, uFont];
+    if (hFont !== 'same') used.push(hFont);
+    return Array.from(new Set(used));
+  };
+
+  const needsPretendardImport = (cfg = config) =>
+    !cfg.lite?.systemFont && getUsedFontKeys(cfg).includes('pretendard');
+
   const composeCssBlock = (cfg = config) => {
     const parts = [];
     parts.push(THEME_VARS_CSS);
@@ -325,23 +504,52 @@
     parts.push(cfg.ornamentStyle === 'png' ? BM_PNG_VARS_CSS : BM_SVG_VARS_CSS);
     const useSystemFont = !!cfg.lite?.systemFont;
     const bFont = BODY_FONTS.includes(cfg.bodyFont) ? cfg.bodyFont : 'ridi';
+    const uFont = UI_FONTS.includes(cfg.uiFont) ? cfg.uiFont : 'pretendard';
     const hFont = HEADING_FONTS.includes(cfg.headingFont) ? cfg.headingFont : 'same';
     if (!useSystemFont) {
-      if (bFont === 'ridi' || hFont === 'ridi') parts.push(FONT_FACE_CSS);
-      if (bFont === 'gyeonggi' || hFont === 'gyeonggi') parts.push(GYEONGGI_FONT_FACE_CSS);
+      for (const fk of getUsedFontKeys(cfg)) {
+        const meta = FONT_CATALOG[fk];
+        if (meta && meta.type === 'webfont' && meta.css && !meta.isImport) {
+          parts.push(meta.css);
+        }
+      }
     }
     parts.push(CORE_CSS);
     if (!useSystemFont) {
       const fontVars = [];
-      if (bFont === 'pretendard') fontVars.push(`--font-main:${FONT_STACK_PRETENDARD}`);
-      else if (bFont === 'gyeonggi') fontVars.push(`--font-main:${FONT_STACK_GYEONGGI}`);
-      if (hFont === 'gyeonggi') fontVars.push(`--font-heading:${FONT_STACK_GYEONGGI}`);
-      else if (hFont === 'ridi') fontVars.push(`--font-heading:${FONT_STACK_RIDI}`);
-      else if (hFont === 'pretendard') fontVars.push(`--font-heading:${FONT_STACK_PRETENDARD}`);
+      if (uFont !== 'pretendard' && FONT_CATALOG[uFont]) fontVars.push(`--font-ui:${FONT_CATALOG[uFont].stack}`);
+      if (bFont !== 'ridi' && FONT_CATALOG[bFont]) fontVars.push(`--font-main:${FONT_CATALOG[bFont].stack}`);
+      if (hFont !== 'same' && FONT_CATALOG[hFont]) fontVars.push(`--font-heading:${FONT_CATALOG[hFont].stack}`);
       if (fontVars.length) parts.push(`:root{${fontVars.join(';')}}`);
     }
     if (cfg.ornamentStyle === 'none') parts.push(NONE_ORNAMENT_CSS);
     if (cfg.wordBreak === 'normal') parts.push(WORD_BREAK_NORMAL_CSS);
+    const customVars = [];
+    if (cfg.fontSize === 'small') customVars.push('--bs-fs-scale:0.9');
+    else if (cfg.fontSize === 'large') customVars.push('--bs-fs-scale:1.12');
+    if (cfg.fontWeight === 'light') customVars.push('--bs-font-weight:300');
+    else if (cfg.fontWeight === 'bold') customVars.push('--bs-font-weight:600');
+    if (cfg.lineHeight === 'compact') customVars.push('--bs-lh-desktop:1.8;--bs-lh-mobile:1.75');
+    else if (cfg.lineHeight === 'relaxed') customVars.push('--bs-lh-desktop:2.35;--bs-lh-mobile:2.25');
+    if (cfg.letterSpacing === 'tight') customVars.push('--bs-letter-spacing:-0.025em');
+    else if (cfg.letterSpacing === 'wide') customVars.push('--bs-letter-spacing:0.03em');
+    if (cfg.paraGap === 'compact') customVars.push('--bs-para-gap:1.25em;--bs-para-gap-m:1.45em');
+    else if (cfg.paraGap === 'wide') customVars.push('--bs-para-gap:2.6em;--bs-para-gap-m:2.85em');
+    if (cfg.measure === 'narrow') customVars.push('--bs-measure:34em;--bs-measure-m:18.5em');
+    else if (cfg.measure === 'wide') customVars.push('--bs-measure:58em;--bs-measure-m:100%;--bs-card-w:940px');
+    customVars.push(cfg.textAlign === 'left' ? '--bs-text-align:start' : '--bs-text-align:justify');
+    if (cfg.dialogueStyle === 'bar') {
+      customVars.push('--bs-q2-bg:transparent;--bs-q2-border:0;--bs-q2-radius:0;--bs-q2-shadow:none;--bs-q2-pad:2px 0 2px 14px;--bs-q2-pad-m:2px 0 2px 12px');
+    } else if (cfg.dialogueStyle === 'pill') {
+      customVars.push('--bs-q2-left:var(--bs-q2-border);--bs-q2-radius:16px;--bs-q2-pad:6px 18px;--bs-q2-pad-m:5px 14px');
+    } else if (cfg.dialogueStyle === 'inline') {
+      customVars.push('--bs-q2-display:inline;--bs-q2-bg:transparent;--bs-q2-border:0;--bs-q2-left:0;--bs-q2-radius:0;--bs-q2-shadow:none;--bs-q2-pad:0;--bs-q2-pad-m:0;--bs-q2-margin:0;--bs-q2-margin-m:0');
+    }
+    if (cfg.ornamentStyle !== 'none') {
+      if (cfg.ornamentIntensity === 'subtle') customVars.push('--bs-orn-opacity:0.45;--bs-orn-scale:0.85');
+      else if (cfg.ornamentIntensity === 'strong') customVars.push('--bs-orn-opacity:1;--bs-orn-scale:1.16');
+    }
+    if (customVars.length) parts.push(`:root{${customVars.join(';')}}`);
     if (cfg.lite?.reduceEffects) parts.push(LITE_EFFECTS_CSS);
     if (cfg.lite?.compactHeader) parts.push(LITE_HEADER_CSS);
     if (useSystemFont) parts.push(LITE_FONT_CSS);
@@ -351,7 +559,8 @@
   const buildInstalledCss = (currentCss, cfg = config) => {
     const { masked, blocks } = shieldForeignCss(currentCss);
     let other = stripSiblingCssBlocks(stripOwnCssBlocks(masked));
-    if (cfg.lite?.systemFont) {
+    const wantImport = needsPretendardImport(cfg);
+    if (!wantImport) {
       other = other.replace(FONT_IMPORT, '');
     }
     const imports = [];
@@ -363,7 +572,7 @@
         imports.push(clean);
       }
     };
-    if (!cfg.lite?.systemFont) addImport(FONT_IMPORT);
+    if (wantImport) addImport(FONT_IMPORT);
     other = other.replace(/^[ \t]*@import\s+[^;]+;\s*/gm, (m) => {
       addImport(m);
       return '';
@@ -426,7 +635,7 @@
     const cssOwn = cssInstalled ? span.ownMasked : '';
     const expectedBlock = composeCssBlock(cfg);
     const hasFontImport = css.includes(FONT_IMPORT);
-    const importMatches = cfg.lite?.systemFont ? !hasFontImport : hasFontImport;
+    const importMatches = needsPretendardImport(cfg) ? hasFontImport : !hasFontImport;
     const isLatestMarker = cssInstalled && span.beginTag === CSS_BEGIN && span.endTag === CSS_END;
     const cssLatest = isLatestMarker && cssOwn === expectedBlock && importMatches;
     const htmlInfo = inspectGuiHtml(html);
@@ -3004,9 +3213,16 @@
       .replace(/"/g, '&quot;');
 
   const LABEL_ORNAMENT = { svg: '기본 SVG 벡터', png: '고화질 PNG', none: '장식 끄기' };
-  const LABEL_WORDBREAK = { 'keep-all': '어절 줄바꿈 (권장)', normal: '글자 줄바꿈' };
-  const LABEL_BODYFONT = { ridi: '리디바탕 (기본)', pretendard: 'Pretendard', gyeonggi: '경기천년제목' };
-  const LABEL_HEADFONT = { same: '기본 유지', gyeonggi: '경기천년제목', ridi: '리디바탕', pretendard: 'Pretendard' };
+  const LABEL_ORNINTENSITY = { subtle: '은은하게', normal: '보통 (기본)', strong: '풍성하게' };
+  const LABEL_DIALOGUE = { card: '카드형 말풍선 (기본)', bar: '포인트 선형 (미니멀)', pill: '라운드 말풍선', inline: '인라인 소설체' };
+  const LABEL_WORDBREAK = { 'keep-all': '어절 단위 끊기 (권장)', normal: '글자 단위 끊기' };
+  const LABEL_FONTSIZE = { small: '작게', medium: '보통 (기본)', large: '크게' };
+  const LABEL_FONTWEIGHT = { light: '얇게 (300)', regular: '보통 (400 · 기본)', bold: '도톰하게 (600)' };
+  const LABEL_LINEHEIGHT = { compact: '좁게', normal: '보통 (기본)', relaxed: '넓게' };
+  const LABEL_LETTERSPACING = { tight: '좁게', normal: '보통 (기본)', wide: '넓게' };
+  const LABEL_PARAGAP = { compact: '좁게', normal: '보통 (기본)', wide: '넓게' };
+  const LABEL_MEASURE = { narrow: '좁게 (집중 독서)', normal: '보통 (기본)', wide: '넓게 (시원하게)' };
+  const LABEL_TEXTALIGN = { left: '왼쪽 정렬', justify: '양쪽 정렬 (기본)' };
   const LABEL_PORTRAIT = { auto: '자동 인식', full: '풀와이드', portrait: '초상화 액자', split: '스플릿', none: '숨기기' };
   const LABEL_NAVMODE = { floating: '상시 플로팅 (권장)', card: '카드 상·하단 바', off: '사용 안 함' };
   const LABEL_FLOATPOS = { right: '우측 중앙', left: '좌측 중앙', bottom: '하단 (입력창 위)' };
@@ -3033,9 +3249,19 @@
 
   const TRACK_A_FIELDS = [
     ['카드 장식 스타일', (c) => c.ornamentStyle],
+    ['장식 강도', (c) => c.ornamentIntensity],
+    ['대사 말풍선 스타일', (c) => c.dialogueStyle],
     ['한글 줄바꿈 방식', (c) => c.wordBreak],
     ['본문 서체', (c) => c.bodyFont],
     ['제목 · 이름표 서체', (c) => c.headingFont],
+    ['UI · 메뉴 서체', (c) => c.uiFont],
+    ['글자 크기', (c) => c.fontSize],
+    ['본문 굵기', (c) => c.fontWeight],
+    ['행간', (c) => c.lineHeight],
+    ['자간', (c) => c.letterSpacing],
+    ['문단 간격', (c) => c.paraGap],
+    ['본문 가로 폭', (c) => c.measure],
+    ['문단 정렬', (c) => c.textAlign],
     ['프로필 자동 액자', (c) => c.portraitMode],
     ['턴 표기 · 책갈피', (c) => !!c.showTurns],
     ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
@@ -3100,7 +3326,7 @@
 
   const getModalCoreCss = () =>
     '*{box-sizing:border-box}' +
-    'html,body{margin:0;padding:0;min-height:100%;background:var(--bs-surface);color:var(--bs-text);font-family:var(--bs-font);font-size:14px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}' +
+    'html,body{margin:0;padding:0;min-height:100%;background:var(--bs-surface);color:var(--bs-text);font-family:var(--bs-font);font-size:14px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}' +
     '.bs-sp-page{background:var(--bs-surface);min-height:100vh;width:100%;padding:clamp(16px,3vw,32px) clamp(14px,3vw,28px) 92px;display:flex;flex-direction:column;align-items:center}' +
     '.bs-sp-shell{width:min(100%,780px);display:flex;flex-direction:column;gap:22px}' +
     '.bs-sp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:4px}' +
@@ -3111,11 +3337,21 @@
     '.bs-sp-title-sub{font-size:13px;color:var(--bs-text-sub);margin-top:5px;line-height:1.45;word-break:keep-all}' +
     '.bs-brand-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 4px;border-radius:9999px;background:var(--bs-surface-elev);border:1px solid var(--bs-border);font-size:11.5px;font-weight:700;color:var(--bs-text-sub);vertical-align:middle}' +
     '.bs-brand-mark{width:18px;height:18px;border-radius:9999px;border:1px solid var(--bs-border);object-fit:cover;flex-shrink:0}' +
+    '.bs-sticky-dock{position:sticky;top:0;z-index:25;background:var(--bs-surface);padding:10px 0 12px;margin:-10px 0 0;border-bottom:1px solid var(--bs-border);display:flex;flex-direction:column;gap:10px}' +
     '.bs-sp-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--bs-border);padding-bottom:14px}' +
+    '.bs-sticky-dock .bs-sp-tabs{border-bottom:0;padding-bottom:0}' +
+    '.bs-sticky-pv{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}' +
+    '.bs-sticky-pv-head{display:flex;align-items:center;justify-content:space-between;gap:8px}' +
+    '.bs-sticky-pv-title{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--bs-text)}' +
+    '.bs-sticky-pv-body{max-height:255px;overflow-y:auto}' +
+    '.bs-sticky-pv .bs-pv-head{min-height:48px;padding:8px 14px}' +
+    '.bs-sticky-pv .bs-pv-card[data-lite-hdr="1"] .bs-pv-head{min-height:38px;padding:6px 12px}' +
+    '.bs-sticky-pv .bs-pv-body{padding:10px 14px 12px}' +
     '.bs-panel[hidden],.bs-view[hidden],[hidden]{display:none!important}' +
-    '.bs-sp-section{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}' +
-    '.bs-panel>.bs-sp-section+.bs-sp-section{margin-top:16px}' +
-    '.bs-sp-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--bs-text)}' +
+    '.bs-sp-section{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}' +
+    '.bs-panel>.bs-sp-section+.bs-sp-section{margin-top:24px}' +
+    '.bs-sp-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding-left:2px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--bs-text)}' +
+    '.bs-sp-sec-head::before{content:"";width:3px;height:15px;border-radius:999px;background:var(--bs-accent-bright);flex-shrink:0}' +
     '.bs-sp-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;background:var(--bs-accent);color:var(--bs-accent-text);font-size:11px;font-weight:800;line-height:1.3}' +
     '.bs-sp-badge.muted{background:var(--bs-surface-elev);color:var(--bs-text-sub)}' +
     '.bs-sp-badge.ok{background:var(--bs-ok-bg);border:1px solid var(--bs-ok-border);color:var(--bs-ok-text)}' +
@@ -3126,7 +3362,14 @@
     '.bs-sp-row-title{font-size:14px;font-weight:600;color:var(--bs-text);line-height:1.4}' +
     '.bs-sp-row-desc{font-size:13px;color:var(--bs-text-sub);line-height:1.45;word-break:keep-all}' +
     '.bs-sp-row-ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}' +
-    '.bs-sp-inset{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
+    '.bs-sp-inset{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
+    '.bs-sp-group{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:12px;padding:4px 16px;display:flex;flex-direction:column}' +
+    '.bs-sp-group>.bs-sp-row{padding:12px 0;border-top:1px solid var(--bs-border)}' +
+    '.bs-sp-group>.bs-sp-row:first-child{border-top:0}' +
+    '.bs-sp-group>.bs-notice-warn{margin:6px 0}' +
+    '.bs-sp-group>.bs-font-guide{margin:8px 0}' +
+    '.bs-sp-group>.bs-details{margin:8px 0 12px}' +
+    '.bs-sp-group>.bs-sp-pos-block{padding:12px 0;border-top:1px solid var(--bs-border);display:flex;flex-direction:column;gap:12px}' +
     '.bs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
     '.bs-row-between{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}' +
     '.bs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:10px 18px;border-radius:9999px;border:1px solid transparent;background:var(--bs-surface-elev);color:var(--bs-text);font-family:var(--bs-font);font-size:13.5px;font-weight:700;line-height:1.25;text-decoration:none;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
@@ -3147,7 +3390,7 @@
     '.bs-sp-outline-btn.danger:hover:not(:disabled){border-color:var(--bs-danger);background:var(--bs-danger-bg)}' +
     '.bs-sp-outline-btn.sm{min-height:34px;padding:5px 12px;font-size:12px}' +
     '.bs-btn:focus-visible,.bs-sp-outline-btn:focus-visible,.bs-sp-select:focus-visible,.bs-sp-switch:focus-visible,.bs-sp-pos-btn:focus-visible,.bs-input:focus{outline:2px solid var(--bs-text);outline-offset:1px}' +
-    '.bs-sp-select{min-height:40px;min-width:170px;max-width:280px;padding:8px 12px;border-radius:6px;border:1px solid var(--bs-border);background:var(--bs-select);color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation}' +
+    '.bs-sp-select{min-height:40px;width:236px;max-width:260px;padding:8px 12px;border-radius:6px;border:1px solid var(--bs-border);background:var(--bs-select);color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation}' +
     '.bs-sp-select:hover{background:var(--bs-select-hover)}' +
     '.bs-sp-switch{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;flex-shrink:0}' +
     '.bs-sp-switch-track{width:46px;height:24px;border-radius:9999px;background:var(--bs-sw-off);padding:2px;display:flex;align-items:center;justify-content:flex-start}' +
@@ -3209,6 +3452,10 @@
     '.bs-submodal-head h3{margin:0;font-size:16px;font-weight:800;line-height:1.3;color:var(--bs-text)}' +
     '.bs-submodal-body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;flex:1}' +
     '.bs-submodal-foot{padding:12px 16px;border-top:1px solid var(--bs-border);background:var(--bs-surface-alt);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
+    '.bs-changelog-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}' +
+    '.bs-changelog-item{background:var(--bs-surface-alt);border:1px solid var(--bs-border);border-radius:10px;padding:11px 14px;font-size:13px;line-height:1.6;color:var(--bs-text-sub);word-break:keep-all}' +
+    '.bs-changelog-item.latest{border-color:var(--bs-accent)}' +
+    '.bs-changelog-item strong{display:block;font-size:13.5px;color:var(--bs-text);margin-bottom:4px}' +
     '.bs-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}' +
     '.bs-step{padding:9px 8px;border-radius:10px;text-align:center;font-size:12.5px;font-weight:700;border:1px solid var(--bs-border);background:var(--bs-surface-alt);color:var(--bs-text-sub)}' +
     '.bs-step.active{background:var(--bs-accent);border-color:var(--bs-accent);color:var(--bs-accent-text)}' +
@@ -3237,16 +3484,27 @@
     '.bs-bm-swatches{display:inline-flex;align-items:center;gap:5px;margin-left:6px;vertical-align:middle}' +
     '.bs-bm-sw{display:inline-block;width:15px;height:22px;background-position:center;background-size:contain;background-repeat:no-repeat}' +
     '.bs-bm-sw-red{background-image:var(--bs-bm-red)}.bs-bm-sw-gray{background-image:var(--bs-bm-gray)}.bs-bm-sw-navy{background-image:var(--bs-bm-navy)}' +
-    `.bs-pv-name{font-size:15px;font-weight:700;color:${PRESET.pvName};letter-spacing:-.01em;font-family:var(--pv-font-head,var(--pv-font-body,inherit))}` +
-    '.bs-pv-body{position:relative;z-index:1;padding:13px 16px 15px;font-size:13.5px;line-height:1.72;font-family:var(--pv-font-body,inherit);word-break:var(--pv-wb,keep-all);overflow-wrap:break-word}' +
-    '.bs-pv-body p{margin:0 0 8px}.bs-pv-body p:last-child{margin-bottom:0}' +
-    `.bs-pv-q2{display:block;padding:7px 11px;border-radius:8px;background:${PRESET.pvQ2Bg};border-left:3px solid ${PRESET.pvQ2Border};color:${PRESET.pvQ2Text}}` +
-    `.bs-pv-q1{display:block;padding:3px 0 3px 10px;border-left:2px dotted ${PRESET.pvQ1Border};color:${PRESET.pvQ1Text};font-size:12.5px}` +
-    '.bs-pv-orn{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;opacity:.9}' +
+    `.bs-pv-name{font-size:15px;font-weight:700;color:${PRESET.pvName};letter-spacing:-.01em;font-family:var(--pv-font-head,var(--pv-font-ui,inherit))}` +
+    '.bs-pv-turn{font-family:var(--pv-font-ui,inherit)}' +
+    '.bs-font-guide{display:flex;flex-direction:column;gap:10px;margin:8px 0}' +
+    '.bs-font-dl-item{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:8px;background:var(--bs-surface-alt);border:1px solid var(--bs-border)}' +
+    '.bs-font-dl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
+    '.bs-font-dl-title{font-size:13px;font-weight:700;color:var(--bs-text)}' +
+    '.bs-font-dl-role{font-size:11px;font-weight:700;padding:2px 8px;border-radius:9999px;background:var(--bs-surface);border:1px solid var(--bs-border);color:var(--bs-text-sub);white-space:nowrap}' +
+    '.bs-font-dl-note{font-size:12px;color:var(--bs-text-sub);line-height:1.45;word-break:keep-all}' +
+    '.bs-font-dir-body{display:flex;flex-direction:column;gap:8px;margin-top:10px}' +
+    '.bs-pv-body{position:relative;z-index:1;width:100%;max-width:var(--pv-measure,94%);margin-inline:auto;padding:13px 16px 15px;font-size:var(--pv-fs,13.5px);font-weight:var(--pv-fw,400);line-height:var(--pv-lh,1.72);letter-spacing:var(--pv-ls,0);text-align:var(--pv-align,justify);text-align-last:start;font-family:var(--pv-font-body,inherit);word-break:var(--pv-wb,keep-all);overflow-wrap:break-word}' +
+    '.bs-pv-body p{margin:0 0 var(--pv-pgap,10px)}.bs-pv-body p:last-child{margin-bottom:0}' +
+    `.bs-pv-q2{display:block;width:fit-content;max-width:100%;padding:7px 11px;border-radius:4px 10px 10px 4px;background:${PRESET.pvQ2Bg};border:1px solid ${PRESET.pvBorder};border-left:3px solid ${PRESET.pvQ2Border};color:${PRESET.pvQ2Text};font-weight:700;text-align:start}` +
+    `.bs-pv-card[data-dialogue="bar"] .bs-pv-q2{background:transparent;border:0;border-left:3px solid ${PRESET.pvQ2Border};border-radius:0;padding:2px 0 2px 11px}` +
+    `.bs-pv-card[data-dialogue="pill"] .bs-pv-q2{border-left:1px solid ${PRESET.pvBorder};border-radius:16px;padding:7px 14px}` +
+    '.bs-pv-card[data-dialogue="inline"] .bs-pv-q2{display:inline;background:transparent;border:0;border-radius:0;padding:0}' +
+    `.bs-pv-q1{display:block;padding:3px 0 3px 10px;border-left:2px dotted ${PRESET.pvQ1Border};color:${PRESET.pvQ1Text};font-size:0.93em;text-align:start}` +
+    '.bs-pv-orn{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;opacity:var(--pv-orn-op,0.9)}' +
     '.bs-pv-card[data-orn="none"] .bs-pv-orn{display:none}' +
-    '.bs-pv-orn-tr{top:2px;right:2px;width:54px;height:54px;background-image:var(--bs-img-rose);background-position:top right;z-index:2}' +
-    '.bs-pv-orn-bl{bottom:3px;left:4px;width:32px;height:36px;background-image:var(--bs-img-seal);background-position:bottom left;z-index:2}' +
-    '.bs-pv-orn-br{bottom:2px;right:3px;width:42px;height:42px;background-image:var(--bs-img-vine-br);background-position:bottom right;z-index:2}' +
+    '.bs-pv-orn-tr{top:2px;right:2px;width:calc(54px * var(--pv-orn-sc,1));height:calc(54px * var(--pv-orn-sc,1));background-image:var(--bs-img-rose);background-position:top right;z-index:2}' +
+    '.bs-pv-orn-bl{bottom:3px;left:4px;width:calc(32px * var(--pv-orn-sc,1));height:calc(36px * var(--pv-orn-sc,1));background-image:var(--bs-img-seal);background-position:bottom left;z-index:2}' +
+    '.bs-pv-orn-br{bottom:2px;right:3px;width:calc(42px * var(--pv-orn-sc,1));height:calc(42px * var(--pv-orn-sc,1));background-image:var(--bs-img-vine-br);background-position:bottom right;z-index:2}' +
     '.bs-pv-cap{font-size:12px;color:var(--bs-text-sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}' +
     '.bs-bm-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}' +
     '.bs-bm-stat{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;background:var(--bs-surface-alt);border:1px solid var(--bs-border);font-size:12px;color:var(--bs-text-sub)}' +
@@ -3292,7 +3550,7 @@
     '.bs-chip{padding:3px 9px;border-radius:9999px;font-size:11.5px;font-weight:600;background:var(--bs-surface-alt);border:1px solid var(--bs-border);color:var(--bs-text-sub)}' +
     '.bs-chip[data-kind="add"]{background:var(--bs-ok-bg);border-color:var(--bs-ok-border);color:var(--bs-ok-text)}' +
     '.bs-chip[data-kind="rem"]{background:var(--bs-danger-bg);border-color:var(--bs-danger-border);color:var(--bs-danger-text);text-decoration:line-through}' +
-    '@media (max-width:560px){.bs-sp-row{flex-direction:column;align-items:stretch;gap:8px}.bs-sp-row-ctrl{justify-content:flex-start}.bs-sp-select{max-width:100%;width:100%}.bs-sp-title-wrap h1{font-size:21px}.bs-diff-grid,.bs-wiz-summary{grid-template-columns:1fr}}';
+    '@media (max-width:560px){.bs-sticky-dock{padding:8px 0 10px;gap:8px}.bs-sticky-pv-body{max-height:185px}.bs-sp-row{flex-direction:column;align-items:stretch;gap:8px}.bs-sp-row-ctrl{justify-content:flex-start}.bs-sp-select{max-width:100%;width:100%}.bs-sp-title-wrap h1{font-size:21px}.bs-diff-grid,.bs-wiz-summary{grid-template-columns:1fr}}';
 
   const ensureModalStylesheet = () => {
     const head = document.head || document.body;
@@ -3316,7 +3574,7 @@
 
   const buildPreviewCardHtml = (idPrefix) => `
     <div class="bs-pv-wrap">
-      <div class="bs-pv-card" id="${idPrefix}-card" data-orn="svg" data-wb="keep-all" data-portrait="auto" data-lite-fx="0" data-lite-hdr="0" data-turns="1">
+      <div class="bs-pv-card" id="${idPrefix}-card" data-orn="svg" data-wb="keep-all" data-dialogue="card" data-portrait="auto" data-lite-fx="0" data-lite-hdr="0" data-turns="1">
         <span class="bs-pv-orn bs-pv-orn-tr" aria-hidden="true"></span>
         <span class="bs-pv-orn bs-pv-orn-bl" aria-hidden="true"></span>
         <span class="bs-pv-orn bs-pv-orn-br" aria-hidden="true"></span>
@@ -3327,9 +3585,10 @@
           <div class="bs-pv-name">${PRESET.pvSampleName}</div>
         </div>
         <div class="bs-pv-body">
-          <p>오래된 창가 너머로 잔잔한 빗소리가 번져 들었다. 문장을 천천히 따라 읽다 보면 서체와 어절 줄바꿈의 차이를 한눈에 느낄 수 있다.</p>
-          <p><span class="bs-pv-q2">“선택하신 서체와 장식, 줄바꿈이 실제 채팅 카드에 이렇게 반영됩니다.”</span></p>
-          <p><span class="bs-pv-q1">‘마음에 드는 조합을 고른 뒤 설치 또는 변경 적용을 눌러 보세요.’</span></p>
+          <p>오래된 창가 너머로 잔잔한 빗소리가 번져 들었다. 문장을 천천히 따라 읽다 보면 서체와 크기, 행간·자간, 어절 끊기의 차이를 한눈에 느낄 수 있다.</p>
+          <p>등불 아래 펼쳐진 원고 위로 문단 간격과 가로 폭, 정렬이 차분하게 자리를 잡았다.</p>
+          <p><span class="bs-pv-q2">“선택하신 대사 스타일과 조판이 실제 채팅 카드에 이렇게 반영됩니다.”</span></p>
+          <p><span class="bs-pv-q1">‘마음에 드는 조합을 고른 뒤 하단 [변경 적용]을 눌러 보세요.’</span></p>
         </div>
       </div>
       <div class="bs-pv-cap">
@@ -3345,6 +3604,59 @@
       opts.push(`<option value="${n}">최근 ${n}개${n === 6 ? ' (기본)' : ''}</option>`);
     }
     return opts.join('');
+  };
+
+  const buildFontOptionsHtml = (role, includeSame = false) => {
+    const webOpts = [];
+    const localOpts = [];
+    for (const k of FONT_KEYS) {
+      const m = FONT_CATALOG[k];
+      if (!m || !m.roles.includes(role)) continue;
+      const opt = `<option value="${m.key}">${escapeHtml(m.label)}</option>`;
+      if (m.type === 'local') localOpts.push(opt);
+      else webOpts.push(opt);
+    }
+    const parts = [];
+    if (includeSame) parts.push('<option value="same">기본 유지 (본문·UI 따름)</option>');
+    if (webOpts.length) parts.push(`<optgroup label="웹폰트 (PC · 모바일 지원)">${webOpts.join('')}</optgroup>`);
+    if (localOpts.length) parts.push(`<optgroup label="로컬 설치 전용 (PC 전용 · 모바일 미지원)">${localOpts.join('')}</optgroup>`);
+    return parts.join('');
+  };
+
+  const LOCAL_FONT_METAS = FONT_KEYS.map((k) => FONT_CATALOG[k]).filter((m) => m && m.type === 'local');
+  const getFontRoleTag = (m) => {
+    if (!m || !Array.isArray(m.roles)) return '서체';
+    if (!m.roles.includes('body')) return 'UI · 제목 전용';
+    if (m.roles.length === 1 && m.roles[0] === 'body') return '본문 전용';
+    return '본문 · UI 공용';
+  };
+  const buildFontDownloadItemHtml = (m) =>
+    `<div class="bs-font-dl-item">` +
+      `<div class="bs-font-dl-head">` +
+        `<div class="bs-font-dl-title">${escapeHtml(m.label)}</div>` +
+        `<span class="bs-font-dl-role">${escapeHtml(getFontRoleTag(m))}</span>` +
+      `</div>` +
+      `<div class="bs-font-dl-note">${escapeHtml(m.note || '')}</div>` +
+      `<div class="bs-brand-link-row">` +
+        `<input class="bs-input bs-brand-url" type="text" readonly value="${escapeHtml(m.dlUrl || '')}" data-font-url-input="${m.key}" aria-label="${escapeHtml(m.label)} 다운로드 주소" />` +
+        `<button type="button" class="bs-sp-outline-btn sm" data-font-open="${m.key}">다운로드 열기 ↗</button>` +
+        `<button type="button" class="bs-sp-outline-btn sm" data-font-copy="${m.key}">주소 복사</button>` +
+      `</div>` +
+    `</div>`;
+  const buildAllLocalFontsDirHtml = () =>
+    `<details class="bs-details" id="bs-local-fonts-dir">` +
+      `<summary>PC 설치 전용 서체 ${LOCAL_FONT_METAS.length}종 다운로드 링크 모아보기 (모바일 미지원)</summary>` +
+      `<div class="bs-font-dir-body">` +
+        `<div class="bs-guide">아래 ${LOCAL_FONT_METAS.length}종 서체는 라이선스상 웹폰트 탑재·재배포가 금지되어 있어, 공식 페이지에서 직접 내려받아 <strong>PC에 설치한 뒤 브라우저를 새로고침(F5)</strong>하면 적용됩니다. 모바일(iOS/Android) 및 미설치 기기에서는 기본 대체 서체로 표시됩니다.</div>` +
+        LOCAL_FONT_METAS.map(buildFontDownloadItemHtml).join('') +
+      `</div>` +
+    `</details>`;
+  const getSelectedLocalFontNames = (cfg = config) => {
+    if (cfg?.lite?.systemFont) return [];
+    return getUsedFontKeys(cfg)
+      .map((k) => FONT_CATALOG[k])
+      .filter((m) => m && m.type === 'local')
+      .map((m) => m.label.replace(' (PC 설치)', ''));
   };
 
   const buildCoreSelectRowsHtml = (prefix) => `
@@ -3368,8 +3680,8 @@
       </div>
       <div class="bs-sp-row-ctrl">
         <select id="${prefix}-wordbreak" class="bs-sp-select" data-bind-select="wordbreak" aria-label="한글 줄바꿈 방식">
-          <option value="keep-all">어절 줄바꿈 (권장)</option>
-          <option value="normal">글자 줄바꿈</option>
+          <option value="keep-all">어절 단위 끊기 (권장)</option>
+          <option value="normal">글자 단위 끊기</option>
         </select>
       </div>
     </div>
@@ -3380,9 +3692,7 @@
       </div>
       <div class="bs-sp-row-ctrl">
         <select id="${prefix}-bodyfont" class="bs-sp-select" data-bind-select="bodyfont" aria-label="본문 서체">
-          <option value="ridi">리디바탕 (기본 · 명조)</option>
-          <option value="pretendard">Pretendard (깔끔한 고딕)</option>
-          <option value="gyeonggi">경기천년제목 (고전 서체)</option>
+          ${buildFontOptionsHtml('body', false)}
         </select>
       </div>
     </div>
@@ -3393,10 +3703,7 @@
       </div>
       <div class="bs-sp-row-ctrl">
         <select id="${prefix}-headingfont" class="bs-sp-select" data-bind-select="headingfont" aria-label="제목 · 이름표 서체">
-          <option value="same">기본 유지 (본문·UI 따름)</option>
-          <option value="gyeonggi">경기천년제목</option>
-          <option value="ridi">리디바탕</option>
-          <option value="pretendard">Pretendard</option>
+          ${buildFontOptionsHtml('heading', true)}
         </select>
       </div>
     </div>
@@ -3415,6 +3722,7 @@
     let uiMode = 'settings'; // 'settings' | 'wizard'
     let wizStep = 1; // 1 | 2
     let diffOnlyChanged = false;
+    let previewCollapsed = false;
     let bmSearchQuery = '';
     let bmClearConfirm = false;
     let bmClearTimer = null;
@@ -3451,12 +3759,23 @@
             <button type="button" class="bs-sp-outline-btn" id="bs-close">닫기 ✕</button>
           </header>
 
-          <nav class="bs-sp-tabs" id="bs-tabs-bar" aria-label="설정 탭">
-            <button type="button" class="bs-btn${activeTab === 'theme' ? ' active' : ''}" data-tab="theme" id="bs-tab-theme">테마 설정</button>
-            <button type="button" class="bs-btn${activeTab === 'perf' ? ' active' : ''}" data-tab="perf" id="bs-tab-perf">성능 설정</button>
-            <button type="button" class="bs-btn${activeTab === 'bookmarks' ? ' active' : ''}" data-tab="bookmarks" id="bs-tab-bookmarks">책갈피 확인${initBmCount ? ` (${initBmCount})` : ''}</button>
-            <button type="button" class="bs-btn${activeTab === 'diff' ? ' active' : ''}" data-tab="diff" id="bs-tab-diff">적용 확인</button>
-          </nav>
+          <div class="bs-sticky-dock" id="bs-sticky-dock">
+            <nav class="bs-sp-tabs" id="bs-tabs-bar" aria-label="설정 탭">
+              <button type="button" class="bs-btn${activeTab === 'theme' ? ' active' : ''}" data-tab="theme" id="bs-tab-theme">테마 설정</button>
+              <button type="button" class="bs-btn${activeTab === 'perf' ? ' active' : ''}" data-tab="perf" id="bs-tab-perf">성능 설정</button>
+              <button type="button" class="bs-btn${activeTab === 'bookmarks' ? ' active' : ''}" data-tab="bookmarks" id="bs-tab-bookmarks">책갈피 확인${initBmCount ? ` (${initBmCount})` : ''}</button>
+              <button type="button" class="bs-btn${activeTab === 'diff' ? ' active' : ''}" data-tab="diff" id="bs-tab-diff">적용 확인</button>
+            </nav>
+            <div class="bs-sticky-pv" id="bs-sticky-preview"${activeTab !== 'theme' ? ' hidden' : ''}>
+              <div class="bs-sticky-pv-head">
+                <span class="bs-sticky-pv-title">실시간 카드 미리보기 <span class="bs-sp-badge muted">로컬 · IPC 0회</span></span>
+                <button type="button" class="bs-sp-outline-btn sm" id="bs-pv-toggle">접기 ▴</button>
+              </div>
+              <div class="bs-sticky-pv-body" id="bs-sticky-pv-body">
+                ${buildPreviewCardHtml('pv-theme')}
+              </div>
+            </div>
+          </div>
 
           <div id="bs-settings-banner" class="bs-banner" role="status"></div>
 
@@ -3482,6 +3801,7 @@
                     <div class="bs-sp-row-ctrl">
                       <button type="button" class="bs-btn primary" id="bs-install">✦ 설치 / 업데이트</button>
                       <button type="button" class="bs-sp-outline-btn" id="bs-open-wizard">간편 마법사 ↗</button>
+                      <button type="button" class="bs-sp-outline-btn" id="bs-open-changelog">변경 사항</button>
                     </div>
                   </div>
                   <div class="bs-sp-row">
@@ -3498,16 +3818,48 @@
               </section>
 
               <section class="bs-sp-section">
-                <h2 class="bs-sp-sec-head">실시간 카드 미리보기 <span class="bs-sp-badge muted">로컬 · IPC 0회</span></h2>
-                <div class="bs-sp-inset">
-                  ${buildPreviewCardHtml('pv-theme')}
+                <h2 class="bs-sp-sec-head">외형 · 장식 · 대사 스타일</h2>
+                <div class="bs-sp-group">
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">카드 장식 스타일</span>
+                    <span class="bs-sp-row-desc">모서리 보태니컬 장식 방식을 고릅니다. 고화질 PNG는 1회 GPU 텍스처 디코딩으로 모바일에서 가볍습니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-ornament" class="bs-sp-select" data-bind-select="ornament" aria-label="카드 장식 스타일">
+                      <option value="svg">기본 SVG 벡터 (초경량)</option>
+                      <option value="png">고화질 PNG (회화풍 아트워크)</option>
+                      <option value="none">장식 끄기 (텍스트 집중)</option>
+                    </select>
+                  </div>
                 </div>
-              </section>
-
-              <section class="bs-sp-section">
-                <h2 class="bs-sp-sec-head">외형 및 서체</h2>
-                ${buildCoreSelectRowsHtml('bs-sel')}
-                <div class="bs-notice-warn" id="bs-font-sys-note" hidden>※ [성능 설정]의 시스템 폰트 우선 모드가 켜져 있어 적용 시 모든 외부 웹폰트가 생략됩니다.</div>
+                <div class="bs-sp-row" id="row-orn-intensity">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">장식 강도</span>
+                    <span class="bs-sp-row-desc">모서리 장식과 밀랍 인장의 선명도와 크기를 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-orn-intensity" class="bs-sp-select" aria-label="장식 강도">
+                      <option value="subtle">은은하게</option>
+                      <option value="normal">보통 (기본)</option>
+                      <option value="strong">풍성하게</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">대사 말풍선 스타일</span>
+                    <span class="bs-sp-row-desc">큰따옴표 대사(“...”)의 강조 형식을 취향에 맞게 고릅니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-dialogue" class="bs-sp-select" aria-label="대사 말풍선 스타일">
+                      <option value="card">카드형 말풍선 (기본)</option>
+                      <option value="bar">포인트 선형 (미니멀)</option>
+                      <option value="pill">라운드 말풍선</option>
+                      <option value="inline">인라인 소설체</option>
+                    </select>
+                  </div>
+                </div>
                 <div class="bs-sp-row">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">프로필 이미지 자동 비율 액자</span>
@@ -3523,10 +3875,156 @@
                     </select>
                   </div>
                 </div>
+                </div>
+              </section>
+
+              <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">서체 및 읽기 조판 <button type="button" class="bs-sp-outline-btn sm" id="bs-typo-reset" style="margin-left:auto;">조판 기본값</button></h2>
+                <div class="bs-sp-group">
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">본문 서체</span>
+                    <span class="bs-sp-row-desc">선택한 서체만 조건부로 불러오므로 미선택 폰트는 다운로드하지 않습니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-bodyfont" class="bs-sp-select" data-bind-select="bodyfont" aria-label="본문 서체">
+                      ${buildFontOptionsHtml('body', false)}
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">제목 · 이름표 서체</span>
+                    <span class="bs-sp-row-desc">캐릭터 이름표와 제목에 사용할 서체를 선택합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-headingfont" class="bs-sp-select" data-bind-select="headingfont" aria-label="제목 · 이름표 서체">
+                      ${buildFontOptionsHtml('heading', true)}
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">UI · 메뉴 서체</span>
+                    <span class="bs-sp-row-desc">사이드바·버튼·컨트롤 바 등 화면 UI 전반에 적용할 서체를 선택합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-uifont" class="bs-sp-select" aria-label="UI · 메뉴 서체">
+                      ${buildFontOptionsHtml('ui', false)}
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-notice-warn" id="bs-font-sys-note" hidden>※ [성능 설정]의 시스템 폰트 우선 모드가 켜져 있어 적용 시 모든 외부 웹폰트가 생략됩니다.</div>
+                <div class="bs-font-guide" id="bs-font-guide-slot" hidden></div>
+                ${buildAllLocalFontsDirHtml()}
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">글자 크기</span>
+                    <span class="bs-sp-row-desc">PC·태블릿·모바일 본문 글자 크기를 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-fontsize" class="bs-sp-select" aria-label="글자 크기">
+                      <option value="small">작게</option>
+                      <option value="medium">보통 (기본)</option>
+                      <option value="large">크게</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">본문 굵기</span>
+                    <span class="bs-sp-row-desc">본문 글자의 두께를 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-fontweight" class="bs-sp-select" aria-label="본문 굵기">
+                      <option value="light">얇게 (300)</option>
+                      <option value="regular">보통 (400 · 기본)</option>
+                      <option value="bold">도톰하게 (600)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">행간</span>
+                    <span class="bs-sp-row-desc">줄과 줄 사이의 세로 간격을 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-lineheight" class="bs-sp-select" aria-label="행간">
+                      <option value="compact">좁게</option>
+                      <option value="normal">보통 (기본)</option>
+                      <option value="relaxed">넓게</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">자간</span>
+                    <span class="bs-sp-row-desc">글자와 글자 사이의 가로 간격을 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-letterspacing" class="bs-sp-select" aria-label="자간">
+                      <option value="tight">좁게</option>
+                      <option value="normal">보통 (기본)</option>
+                      <option value="wide">넓게</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">문단 간격</span>
+                    <span class="bs-sp-row-desc">문단과 문단 사이의 여백을 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-paragap" class="bs-sp-select" aria-label="문단 간격">
+                      <option value="compact">좁게</option>
+                      <option value="normal">보통 (기본)</option>
+                      <option value="wide">넓게</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">본문 가로 폭 (한 줄 길이)</span>
+                    <span class="bs-sp-row-desc">한 줄에 들어가는 글의 가로 너비를 3단계로 조절합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-measure" class="bs-sp-select" aria-label="본문 가로 폭">
+                      <option value="narrow">좁게 (집중 독서)</option>
+                      <option value="normal">보통 (기본)</option>
+                      <option value="wide">넓게 (시원하게)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">문단 정렬</span>
+                    <span class="bs-sp-row-desc">서술 문단의 정렬 방식을 왼쪽 정렬 또는 양쪽 정렬로 선택합니다.</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-textalign" class="bs-sp-select" aria-label="문단 정렬">
+                      <option value="left">왼쪽 정렬</option>
+                      <option value="justify">양쪽 정렬 (기본)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">한글 줄바꿈 방식</span>
+                    <span class="bs-sp-row-desc">장문 서술·대사의 줄바꿈을 어절 단위로 끊을지 글자 단위로 끊을지 고릅니다. (상태창·표·편집창 제외)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-wordbreak" class="bs-sp-select" data-bind-select="wordbreak" aria-label="한글 줄바꿈 방식">
+                      <option value="keep-all">어절 단위 끊기 (권장)</option>
+                      <option value="normal">글자 단위 끊기</option>
+                    </select>
+                  </div>
+                </div>
+                </div>
               </section>
 
               <section class="bs-sp-section">
                 <h2 class="bs-sp-sec-head">독서 편의 및 마크다운 보정</h2>
+                <div class="bs-sp-group">
                 <div class="bs-sp-row">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">턴 표기 (n / m) 및 3색 꽃 책갈피
@@ -3551,13 +4049,47 @@
                     ${spSwitchHtml('bs-fix-div-md', draft.fixDivMarkdown, '상태창·삽화 뒤 대사 마크다운 자동 보정')}
                   </div>
                 </div>
+                </div>
               </section>
+
+              <!-- Unified MiroseV Brand & GitHub Footer Card (Theme Tab ONLY, §2.6 3-way fallback) -->
+              <footer class="bs-brand-card" id="bs-brand-footer" aria-label="브랜드 및 프로젝트 정보">
+                <img class="bs-brand-banner" src="${BRAND_BANNER_DATA_URI}" width="520" height="223" loading="lazy" decoding="async" alt="MiroseV Brand Banner" />
+                <div class="bs-brand-body">
+                  <div class="bs-brand-head">
+                    <img class="bs-brand-avatar" src="${BRAND_LOGO_DATA_URI}" width="48" height="48" loading="lazy" decoding="async" alt="MiroseV" />
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-title">${PRESET.titleKo} v${VERSION} by MiroseV</span>
+                      <span class="bs-sp-row-desc">공식 RisuAI · PocketRisu 전용 · 네이티브 자동 업데이트 지원 · GNU AGPL-3.0</span>
+                    </div>
+                  </div>
+                  <div class="bs-brand-links">
+                    <div class="bs-field">
+                      <label for="bs-url-repo">프로젝트 GitHub 저장소 (자동 업데이트 원본)</label>
+                      <div class="bs-brand-link-row">
+                        <input id="bs-url-repo" class="bs-input bs-brand-url" type="text" readonly value="${REPO_URL}" />
+                        <button type="button" class="bs-sp-outline-btn" id="bs-open-repo">GitHub 열기 ↗</button>
+                        <button type="button" class="bs-sp-outline-btn" id="bs-copy-repo">주소 복사</button>
+                      </div>
+                    </div>
+                    <div class="bs-field">
+                      <label for="bs-url-profile">제작자 MiroseV 프로필</label>
+                      <div class="bs-brand-link-row">
+                        <input id="bs-url-profile" class="bs-input bs-brand-url" type="text" readonly value="${PROFILE_URL}" />
+                        <button type="button" class="bs-sp-outline-btn" id="bs-open-profile">MiroseV 열기 ↗</button>
+                        <button type="button" class="bs-sp-outline-btn" id="bs-copy-profile">주소 복사</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </footer>
             </div>
 
             <!-- TAB 2: 성능 설정 -->
             <div class="bs-panel" id="panel-perf"${activeTab !== 'perf' ? ' hidden' : ''}>
               <section class="bs-sp-section">
                 <h2 class="bs-sp-sec-head">모바일 경량화 (Lite Mode)</h2>
+                <div class="bs-sp-group">
                 <div class="bs-sp-row">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">구형 모바일 추천 프리셋</span>
@@ -3594,10 +4126,12 @@
                     ${spSwitchHtml('bs-lite-font', draft.lite.systemFont, '시스템 폰트 우선 모드')}
                   </div>
                 </div>
+                </div>
               </section>
 
               <section class="bs-sp-section">
                 <h2 class="bs-sp-sec-head">장기 채팅 가리기 (모바일 발열·렉 방지)</h2>
+                <div class="bs-sp-group">
                 <div class="bs-sp-row">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">과거 채팅 가리기 사용</span>
@@ -3618,10 +4152,12 @@
                     </select>
                   </div>
                 </div>
+                </div>
               </section>
 
               <section class="bs-sp-section">
                 <h2 class="bs-sp-sec-head">응답 이동 내비게이터 (DOM 경량화)</h2>
+                <div class="bs-sp-group">
                 <div class="bs-sp-row">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">내비게이터 표시 방식</span>
@@ -3635,7 +4171,7 @@
                     </select>
                   </div>
                 </div>
-                <div class="bs-sp-inset" id="row-float-pos">
+                <div class="bs-sp-pos-block" id="row-float-pos">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">플로팅 내비게이터 위치</span>
                     <span class="bs-sp-row-desc">채팅 입력창이나 다른 버튼과 겹치지 않는 자리를 선택하세요.</span>
@@ -3657,6 +4193,7 @@
                       <span class="bs-sp-radio"></span>
                     </button>
                   </div>
+                </div>
                 </div>
               </section>
             </div>
@@ -3719,58 +4256,26 @@
 
               <section class="bs-sp-section">
                 <h2 class="bs-sp-sec-head">실행 환경 및 작업 기록</h2>
-                <div class="bs-notice-warn">공식 RisuAI와 PocketRisu만 공식 지원합니다. 그 외 비공식 RisuAI 포크는 지원하지 않습니다.</div>
-                <div class="bs-sp-row">
-                  <div class="bs-sp-row-text">
-                    <span class="bs-sp-row-title">실행 중인 앱</span>
-                    <span class="bs-sp-row-desc">PocketRisu 내장 버튼 제어 및 DB 쓰기 방식을 자동 감지하거나 수동 지정합니다.</span>
-                  </div>
-                  <div class="bs-sp-row-ctrl">
-                    <select class="bs-sp-select" id="bs-host-mode" aria-label="실행 중인 앱">
-                      <option value="auto">자동 감지 (추천)</option>
-                      <option value="risuai">공식 RisuAI</option>
-                      <option value="pocketrisu">PocketRisu</option>
-                    </select>
-                  </div>
-                </div>
                 <div class="bs-sp-inset">
+                  <div class="bs-notice-warn">공식 RisuAI와 PocketRisu만 공식 지원합니다. 그 외 비공식 RisuAI 포크는 지원하지 않습니다.</div>
+                  <div class="bs-sp-row">
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-title">실행 중인 앱</span>
+                      <span class="bs-sp-row-desc">PocketRisu 내장 버튼 제어 및 DB 쓰기 방식을 자동 감지하거나 수동 지정합니다.</span>
+                    </div>
+                    <div class="bs-sp-row-ctrl">
+                      <select class="bs-sp-select" id="bs-host-mode" aria-label="실행 중인 앱">
+                        <option value="auto">자동 감지 (추천)</option>
+                        <option value="risuai">공식 RisuAI</option>
+                        <option value="pocketrisu">PocketRisu</option>
+                      </select>
+                    </div>
+                  </div>
                   <pre class="bs-log-box" id="bs-log">옵션을 자유롭게 고른 뒤 하단 [변경 적용] 또는 [✦ 설치 / 업데이트]를 눌러 주세요.</pre>
                 </div>
               </section>
             </div>
           </div>
-
-          <!-- Unified MiroseV Brand & GitHub Footer Card (RisuPotify 1:1 style, §2.6 3-way fallback) -->
-          <footer class="bs-brand-card" id="bs-brand-footer" aria-label="브랜드 및 프로젝트 정보">
-            <img class="bs-brand-banner" src="${BRAND_BANNER_DATA_URI}" width="520" height="223" loading="lazy" decoding="async" alt="MiroseV Brand Banner" />
-            <div class="bs-brand-body">
-              <div class="bs-brand-head">
-                <img class="bs-brand-avatar" src="${BRAND_LOGO_DATA_URI}" width="48" height="48" loading="lazy" decoding="async" alt="MiroseV" />
-                <div class="bs-sp-row-text">
-                  <span class="bs-sp-row-title">${PRESET.titleKo} v${VERSION} by MiroseV</span>
-                  <span class="bs-sp-row-desc">공식 RisuAI · PocketRisu 전용 · 네이티브 자동 업데이트 지원 · GNU AGPL-3.0</span>
-                </div>
-              </div>
-              <div class="bs-brand-links">
-                <div class="bs-field">
-                  <label for="bs-url-repo">프로젝트 GitHub 저장소 (자동 업데이트 원본)</label>
-                  <div class="bs-brand-link-row">
-                    <input id="bs-url-repo" class="bs-input bs-brand-url" type="text" readonly value="${REPO_URL}" />
-                    <button type="button" class="bs-sp-outline-btn" id="bs-open-repo">GitHub 열기 ↗</button>
-                    <button type="button" class="bs-sp-outline-btn" id="bs-copy-repo">주소 복사</button>
-                  </div>
-                </div>
-                <div class="bs-field">
-                  <label for="bs-url-profile">제작자 MiroseV 프로필</label>
-                  <div class="bs-brand-link-row">
-                    <input id="bs-url-profile" class="bs-input bs-brand-url" type="text" readonly value="${PROFILE_URL}" />
-                    <button type="button" class="bs-sp-outline-btn" id="bs-open-profile">MiroseV 열기 ↗</button>
-                    <button type="button" class="bs-sp-outline-btn" id="bs-copy-profile">주소 복사</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </footer>
         </div>
 
         <!-- 2-Step Quick Install Wizard Submodal (RisuPotify Onboarding Style) -->
@@ -3790,9 +4295,10 @@
                 <div class="bs-sp-inset">
                   ${buildPreviewCardHtml('pv-wiz')}
                 </div>
-                <div class="bs-sp-inset">
+                <div class="bs-sp-group">
                   ${buildCoreSelectRowsHtml('wiz-sel')}
                 </div>
+                <div class="bs-font-guide" id="wiz-font-guide-slot" hidden></div>
                 <div class="bs-guide">
                   나머지 옵션(상시 플로팅 내비게이터 · 프로필 자동 액자 · 턴/책갈피 · 삽화 뒤 대사 보정)은 최적 기본값으로 자동 적용되며, 창냄(CNUI)과 기존 커스텀 CSS는 방화벽으로 안전하게 보존됩니다.
                 </div>
@@ -3809,6 +4315,7 @@
                     <div class="bs-wiz-sum-item"><span>한글 줄바꿈 방식</span><strong id="wiz-sum-wb">-</strong></div>
                     <div class="bs-wiz-sum-item"><span>서체 조합</span><strong id="wiz-sum-font">-</strong></div>
                   </div>
+                  <div class="bs-notice-warn" id="wiz-step2-font-note" hidden></div>
                   <div class="bs-guide">
                     기본 적용 항목: 상시 플로팅 내비게이터 · 프로필 자동 액자 · 턴 표기/3색 책갈피 · 삽화 뒤 대사 보정 · 창냄(CNUI) 보존
                   </div>
@@ -3842,6 +4349,48 @@
 
         <!-- Floating Auto-Dismiss Toast (RisuPotify 1:1 style) -->
         <div id="bs-floating-toast" class="bs-floating-toast" role="status" aria-live="polite"></div>
+
+        <!-- Version Changelog Submodal (v1.1.1 -> v2.0.0, NO backdrop-filter) -->
+        <div class="bs-submodal-backdrop" id="bs-changelog-modal" role="dialog" aria-modal="true" aria-labelledby="bs-changelog-title" hidden>
+          <div class="bs-submodal" tabindex="-1">
+            <div class="bs-submodal-head">
+              <div>
+                <h3 id="bs-changelog-title">${escapeHtml(PRESET.titleKo)} v${VERSION} · 버전별 변경 사항</h3>
+                <div class="bs-sp-row-desc" style="margin-top:3px;">v1.1.1 → v${VERSION} 누적 업데이트 요약 · by MiroseV</div>
+              </div>
+              <button type="button" class="bs-sp-outline-btn sm" id="bs-changelog-close-top">닫기 ✕</button>
+            </div>
+            <div class="bs-submodal-body">
+              <ul class="bs-changelog-list">
+                <li class="bs-changelog-item latest">
+                  <strong>v2.0.0 (최신) — 서체 17종 · 조판 커스텀 9종 · 상단 고정 미리보기</strong>
+                  본문·제목·UI 서체 17종(웹폰트 12종 조건부 로딩 + PC 설치 전용 5종 다운로드 링크 안내), 조판 커스텀 9종(글자 크기·굵기·행간·자간·문단 간격·가로 폭·정렬·대사 말풍선 4종·장식 강도) + 어절/글자 줄바꿈 명확화, 상단 고정 실시간 카드 미리보기, 버전별 변경 사항 안내 모달 추가.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v1.4.0 — 설정창 UI/UX · 팔레트 통합</strong>
+                  형제 플러그인 RisuPotify 설정창 UI/UX·팔레트 통합, 4탭 구조, 하단 변경 대기 일괄 적용 바 도입.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v1.3.7 — 대형 상태창 봇 전환 렉 해소 · 자동 업데이트</strong>
+                  시뮬레이터·대형 상태창 봇 전환 렉 해소(직계 구조 선택자, 0ms CSS 프리폴드, Fold-First 병렬 처리), MiroseV 브랜딩 &amp; 네이티브 자동 업데이트(<code>dist/briarstudy.js</code>, <code>dist/lilygarden.js</code>), GNU AGPL-3.0 전환.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v1.2.7 ~ v1.3.6 — 플로팅 네비게이터 · 3색 꽃 책갈피 · 마법사</strong>
+                  PocketRisu 내장 네비게이터 통합 플로팅 바, 2단계 간편 마법사 &amp; 로컬 미리보기, 턴 표기(n / m) &amp; 테마별 3색 꽃 책갈피(장미/백합 SVG·PNG 동기화), 책갈피 확인 캐릭터·세션 2단 그룹 탭 &amp; 즉시 이동, 좌측·채팅바 햄버거 1클릭 책갈피 바로가기.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v1.1.3 ~ v1.1.4 — 백합 정원 출시 · 방화벽 · 자동 액자</strong>
+                  백합 정원(LilyGarden) 단독 테마 출시(세이지 프레임 + 아이보리 편지지 + 백합 4종 SVG/PNG + 어두운 상태창 보호), 장미서재↔백합정원 상호 배타 전환·충돌 보호, 창냄(CNUI) 방화벽 &amp; 1클릭 자가복구, 프로필 자동 비율 액자 5종, 상태창·삽화 뒤 대사 마크다운 자동 보정(DB 쓰기 0회).
+                </li>
+              </ul>
+              <div class="bs-guide">서체·조판·대사 스타일 변경은 상단 <b>테마 설정</b> 탭에서 실시간 카드 미리보기를 보며 고른 뒤, 하단 <b>[변경 적용]</b> 버튼을 누르면 1회 일괄 저장됩니다.</div>
+            </div>
+            <div class="bs-submodal-foot">
+              <span class="bs-sp-row-desc">이 버전에서는 다시 자동으로 뜨지 않습니다. (설치 및 관리 → [변경 사항]으로 언제든 다시 열기)</span>
+              <button type="button" class="bs-btn primary" id="bs-changelog-confirm">확인했습니다 ✓</button>
+            </div>
+          </div>
+        </div>
 
         <!-- Post-Apply F5 Guidance Submodal (RisuPotify .bs-submodal style) -->
         <div class="bs-submodal-backdrop" id="bs-reload-modal" role="dialog" aria-modal="true" hidden>
@@ -3903,18 +4452,15 @@
       $('bs-reload-modal').hidden = false;
     };
 
-    // On-demand single-injection webfont loader for preview ONLY (never downloads unselected fonts)
+    // On-demand single-injection webfont loader for preview ONLY (never downloads unselected or local-only fonts)
     const ensurePreviewFont = (fontKey) => {
       if (draft.lite.systemFont || !fontKey || fontKey === 'same' || loadedPreviewFonts.has(fontKey)) return;
-      let cssText = '';
-      if (fontKey === 'ridi') cssText = FONT_FACE_CSS;
-      else if (fontKey === 'gyeonggi') cssText = GYEONGGI_FONT_FACE_CSS;
-      else if (fontKey === 'pretendard') cssText = FONT_IMPORT;
-      if (!cssText) return;
+      const meta = FONT_CATALOG[fontKey];
+      if (!meta || meta.type !== 'webfont' || !meta.css) return;
       loadedPreviewFonts.add(fontKey);
       const st = document.createElement('style');
       st.setAttribute('data-pv-font', fontKey);
-      st.textContent = cssText;
+      st.textContent = meta.css;
       document.head.appendChild(st);
     };
 
@@ -3922,16 +4468,14 @@
       if (draft.lite.systemFont) {
         return '"AppleMyungjo","Apple 명조","HCR Batang","Batang","Noto Serif KR",serif';
       }
-      if (key === 'ridi') return FONT_STACK_RIDI;
-      if (key === 'gyeonggi') return FONT_STACK_GYEONGGI;
-      if (key === 'pretendard') return '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-      return fallbackStack;
+      const meta = FONT_CATALOG[key];
+      return (meta && meta.stack) || fallbackStack;
     };
 
     const syncVisiblePreview = () => {
       let idPrefix = '';
       if (uiMode === 'wizard' && wizStep === 1) idPrefix = 'pv-wiz';
-      else if (uiMode === 'settings' && activeTab === 'theme') idPrefix = 'pv-theme';
+      else if (uiMode === 'settings' && activeTab === 'theme' && !previewCollapsed) idPrefix = 'pv-theme';
       if (!idPrefix) return;
 
       const card = $(`${idPrefix}-card`);
@@ -3940,38 +4484,104 @@
 
       ensurePreviewFont(draft.bodyFont);
       ensurePreviewFont(draft.headingFont);
+      ensurePreviewFont(draft.uiFont);
 
+      const uiStack = resolvePreviewFontStack(draft.uiFont, FONT_STACK_PRETENDARD);
       const bodyStack = resolvePreviewFontStack(draft.bodyFont, FONT_STACK_RIDI);
-      const headStack = draft.headingFont === 'same' ? bodyStack : resolvePreviewFontStack(draft.headingFont, bodyStack);
+      const headStack = draft.headingFont === 'same' ? uiStack : resolvePreviewFontStack(draft.headingFont, uiStack);
 
       card.dataset.orn = draft.ornamentStyle;
       card.dataset.wb = draft.wordBreak;
+      card.dataset.dialogue = draft.dialogueStyle;
       card.dataset.portrait = uiMode === 'wizard' ? 'auto' : draft.portraitMode;
       card.dataset.liteFx = draft.lite.reduceEffects ? '1' : '0';
       card.dataset.liteHdr = draft.lite.compactHeader ? '1' : '0';
       card.dataset.turns = draft.showTurns ? '1' : '0';
       card.style.setProperty('--pv-wb', draft.wordBreak);
+      card.style.setProperty('--pv-font-ui', uiStack);
       card.style.setProperty('--pv-font-body', bodyStack);
       card.style.setProperty('--pv-font-head', headStack);
+      card.style.setProperty('--pv-fs', draft.fontSize === 'small' ? '12.5px' : draft.fontSize === 'large' ? '15px' : '13.5px');
+      card.style.setProperty('--pv-fw', draft.fontWeight === 'light' ? '300' : draft.fontWeight === 'bold' ? '600' : '400');
+      card.style.setProperty('--pv-lh', draft.lineHeight === 'compact' ? '1.52' : draft.lineHeight === 'relaxed' ? '1.98' : '1.72');
+      card.style.setProperty('--pv-ls', draft.letterSpacing === 'tight' ? '-0.025em' : draft.letterSpacing === 'wide' ? '0.03em' : '0');
+      card.style.setProperty('--pv-pgap', draft.paraGap === 'compact' ? '6px' : draft.paraGap === 'wide' ? '16px' : '10px');
+      card.style.setProperty('--pv-measure', draft.measure === 'narrow' ? '82%' : draft.measure === 'wide' ? '100%' : '94%');
+      card.style.setProperty('--pv-align', draft.textAlign === 'left' ? 'start' : 'justify');
+      card.style.setProperty('--pv-orn-op', draft.ornamentIntensity === 'subtle' ? '0.45' : '0.92');
+      card.style.setProperty('--pv-orn-sc', draft.ornamentIntensity === 'subtle' ? '0.85' : draft.ornamentIntensity === 'strong' ? '1.16' : '1');
 
       if (cap) {
         const fontLabel = draft.lite.systemFont
           ? '시스템 기본 폰트'
-          : `${LABEL_BODYFONT[draft.bodyFont]} / 제목: ${LABEL_HEADFONT[draft.headingFont]}`;
-        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${draft.wordBreak === 'normal' ? '글자 줄바꿈' : '어절 줄바꿈'} · ${fontLabel}`;
+          : `${getFontLabel(draft.bodyFont)} / 제목: ${getFontLabel(draft.headingFont)} / UI: ${getFontLabel(draft.uiFont)}`;
+        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
+      }
+    };
+
+    const renderFontGuideSlot = () => {
+      const slots = [$('bs-font-guide-slot'), $('wiz-font-guide-slot')].filter(Boolean);
+      const step2Note = $('wiz-step2-font-note');
+      const used = getUsedFontKeys(draft);
+      const localMetas = used.map((k) => FONT_CATALOG[k]).filter((m) => m && m.type === 'local');
+      const webNotes = used.map((k) => FONT_CATALOG[k]).filter((m) => m && m.type === 'webfont' && m.note);
+      if (step2Note) {
+        if (localMetas.length && !draft.lite.systemFont) {
+          const names = localMetas.map((m) => m.label.replace(' (PC 설치)', '')).join(', ');
+          step2Note.textContent = `⚠ PC 설치 전용 서체(${names})가 선택되었습니다. 설치 후 PC에 폰트가 없으면 기본 대체 서체로 보입니다. (이전 단계 또는 [테마 설정]에서 다운로드 링크 확인)`;
+          step2Note.hidden = false;
+        } else {
+          step2Note.textContent = '';
+          step2Note.hidden = true;
+        }
+      }
+      if (!localMetas.length && !webNotes.length) {
+        for (const slot of slots) {
+          slot.hidden = true;
+          slot.innerHTML = '';
+        }
+        return;
+      }
+      const blocks = [];
+      if (localMetas.length) {
+        const itemsHtml = localMetas.map(buildFontDownloadItemHtml).join('');
+        blocks.push(
+          `<div class="bs-notice-warn">` +
+            `<strong>⚠ 로컬 설치 전용 서체 안내 (PC 전용 · 모바일 미지원)</strong><br>` +
+            `선택하신 서체는 라이선스상 웹폰트 탑재·재배포가 불가하여 PC에 직접 설치해야 적용됩니다. 다운로드한 .ttf/.otf 파일을 PC에 설치한 뒤 브라우저를 새로고침(F5)하면 적용됩니다. 모바일(iOS/Android) 및 미설치 기기에서는 기본 대체 서체로 표시됩니다.` +
+          `</div>` + itemsHtml
+        );
+      }
+      for (const m of webNotes) {
+        blocks.push(`<div class="bs-guide">${escapeHtml(m.note)}</div>`);
+      }
+      const html = blocks.join('');
+      for (const slot of slots) {
+        slot.innerHTML = html;
+        slot.hidden = false;
       }
     };
 
     const describeCssModules = (cfg) => {
       const mods = ['공통 골격'];
       mods.push(cfg.ornamentStyle === 'png' ? '고화질 PNG 장식' : cfg.ornamentStyle === 'none' ? '장식 숨김' : '기본 SVG 장식');
+      if (cfg.ornamentStyle !== 'none' && cfg.ornamentIntensity !== 'normal') mods.push(`장식:${LABEL_ORNINTENSITY[cfg.ornamentIntensity]}`);
+      if (cfg.dialogueStyle !== 'card') mods.push(`대사:${LABEL_DIALOGUE[cfg.dialogueStyle]}`);
       if (cfg.lite?.systemFont) {
         mods.push('시스템 폰트 (웹폰트 생략)');
       } else {
-        mods.push(`본문:${LABEL_BODYFONT[cfg.bodyFont]}`);
-        if (cfg.headingFont !== 'same') mods.push(`제목:${LABEL_HEADFONT[cfg.headingFont]}`);
+        mods.push(`본문:${getFontLabel(cfg.bodyFont)}`);
+        if (cfg.headingFont !== 'same') mods.push(`제목:${getFontLabel(cfg.headingFont)}`);
+        if (cfg.uiFont !== 'pretendard') mods.push(`UI:${getFontLabel(cfg.uiFont)}`);
       }
-      mods.push(cfg.wordBreak === 'normal' ? '글자 줄바꿈' : '어절 줄바꿈');
+      if (cfg.fontSize !== 'medium') mods.push(`크기:${LABEL_FONTSIZE[cfg.fontSize]}`);
+      if (cfg.fontWeight !== 'regular') mods.push(`굵기:${LABEL_FONTWEIGHT[cfg.fontWeight]}`);
+      if (cfg.lineHeight !== 'normal') mods.push(`행간:${LABEL_LINEHEIGHT[cfg.lineHeight]}`);
+      if (cfg.letterSpacing !== 'normal') mods.push(`자간:${LABEL_LETTERSPACING[cfg.letterSpacing]}`);
+      if (cfg.paraGap !== 'normal') mods.push(`문단:${LABEL_PARAGAP[cfg.paraGap]}`);
+      if (cfg.measure !== 'normal') mods.push(`가로폭:${LABEL_MEASURE[cfg.measure]}`);
+      mods.push(cfg.textAlign === 'left' ? '왼쪽 정렬' : '양쪽 정렬');
+      mods.push(cfg.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기');
       if (cfg.lite?.reduceEffects) mods.push('Lite 그림자·애니 생략');
       if (cfg.lite?.compactHeader) mods.push('Lite 컴팩트 헤더');
       return mods;
@@ -3982,9 +4592,19 @@
       if (uiMode !== 'settings' || activeTab !== 'diff') return;
       const rows = [
         ['카드 장식 스타일', LABEL_ORNAMENT[config.ornamentStyle], LABEL_ORNAMENT[draft.ornamentStyle]],
+        ['장식 강도', LABEL_ORNINTENSITY[config.ornamentIntensity], LABEL_ORNINTENSITY[draft.ornamentIntensity]],
+        ['대사 말풍선 스타일', LABEL_DIALOGUE[config.dialogueStyle], LABEL_DIALOGUE[draft.dialogueStyle]],
         ['한글 줄바꿈 방식', LABEL_WORDBREAK[config.wordBreak], LABEL_WORDBREAK[draft.wordBreak]],
-        ['본문 서체', LABEL_BODYFONT[config.bodyFont], LABEL_BODYFONT[draft.bodyFont]],
-        ['제목 · 이름표 서체', LABEL_HEADFONT[config.headingFont], LABEL_HEADFONT[draft.headingFont]],
+        ['본문 서체', getFontLabel(config.bodyFont), getFontLabel(draft.bodyFont)],
+        ['제목 · 이름표 서체', getFontLabel(config.headingFont), getFontLabel(draft.headingFont)],
+        ['UI · 메뉴 서체', getFontLabel(config.uiFont), getFontLabel(draft.uiFont)],
+        ['글자 크기', LABEL_FONTSIZE[config.fontSize], LABEL_FONTSIZE[draft.fontSize]],
+        ['본문 굵기', LABEL_FONTWEIGHT[config.fontWeight], LABEL_FONTWEIGHT[draft.fontWeight]],
+        ['행간', LABEL_LINEHEIGHT[config.lineHeight], LABEL_LINEHEIGHT[draft.lineHeight]],
+        ['자간', LABEL_LETTERSPACING[config.letterSpacing], LABEL_LETTERSPACING[draft.letterSpacing]],
+        ['문단 간격', LABEL_PARAGAP[config.paraGap], LABEL_PARAGAP[draft.paraGap]],
+        ['본문 가로 폭', LABEL_MEASURE[config.measure], LABEL_MEASURE[draft.measure]],
+        ['문단 정렬', LABEL_TEXTALIGN[config.textAlign], LABEL_TEXTALIGN[draft.textAlign]],
         ['프로필 자동 액자', LABEL_PORTRAIT[config.portraitMode], LABEL_PORTRAIT[draft.portraitMode]],
         ['턴 표기 · 3색 책갈피', config.showTurns ? '켜짐' : '꺼짐', draft.showTurns ? '켜짐' : '꺼짐'],
         ['삽화 뒤 대사 보정', config.fixDivMarkdown ? '켜짐' : '꺼짐', draft.fixDivMarkdown ? '켜짐' : '꺼짐'],
@@ -4261,7 +4881,7 @@
         if (wizStep === 2) {
           $('wiz-sum-orn').textContent = LABEL_ORNAMENT[draft.ornamentStyle];
           $('wiz-sum-wb').textContent = LABEL_WORDBREAK[draft.wordBreak];
-          $('wiz-sum-font').textContent = `${LABEL_BODYFONT[draft.bodyFont]} / 제목: ${LABEL_HEADFONT[draft.headingFont]}`;
+          $('wiz-sum-font').textContent = `${getFontLabel(draft.bodyFont)} / 제목: ${getFontLabel(draft.headingFont)}`;
         }
       }
 
@@ -4272,6 +4892,9 @@
         const p = $('panel-' + id);
         if (p) p.hidden = id !== activeTab;
       });
+      if ($('bs-sticky-preview')) $('bs-sticky-preview').hidden = activeTab !== 'theme';
+      if ($('bs-sticky-pv-body')) $('bs-sticky-pv-body').hidden = previewCollapsed;
+      if ($('bs-pv-toggle')) $('bs-pv-toggle').textContent = previewCollapsed ? '미리보기 펼치기 ▾' : '접기 ▴';
 
       // Sync shared 4 select controls across BOTH Wizard & Settings identically
       document.querySelectorAll('[data-bind-select="ornament"]').forEach((s) => { s.value = draft.ornamentStyle; });
@@ -4280,6 +4903,18 @@
       document.querySelectorAll('[data-bind-select="headingfont"]').forEach((s) => { s.value = draft.headingFont; });
 
       if ($('bs-font-sys-note')) $('bs-font-sys-note').hidden = !draft.lite.systemFont;
+      if ($('bs-sel-uifont')) $('bs-sel-uifont').value = draft.uiFont;
+      renderFontGuideSlot();
+      if ($('row-orn-intensity')) $('row-orn-intensity').hidden = draft.ornamentStyle === 'none';
+      if ($('bs-sel-orn-intensity')) $('bs-sel-orn-intensity').value = draft.ornamentIntensity;
+      if ($('bs-sel-dialogue')) $('bs-sel-dialogue').value = draft.dialogueStyle;
+      if ($('bs-sel-fontsize')) $('bs-sel-fontsize').value = draft.fontSize;
+      if ($('bs-sel-fontweight')) $('bs-sel-fontweight').value = draft.fontWeight;
+      if ($('bs-sel-lineheight')) $('bs-sel-lineheight').value = draft.lineHeight;
+      if ($('bs-sel-letterspacing')) $('bs-sel-letterspacing').value = draft.letterSpacing;
+      if ($('bs-sel-paragap')) $('bs-sel-paragap').value = draft.paraGap;
+      if ($('bs-sel-measure')) $('bs-sel-measure').value = draft.measure;
+      if ($('bs-sel-textalign')) $('bs-sel-textalign').value = draft.textAlign;
       if ($('bs-sel-portrait')) $('bs-sel-portrait').value = draft.portraitMode;
       if ($('bs-sel-navmode')) $('bs-sel-navmode').value = draft.navMode;
       document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
@@ -4379,6 +5014,8 @@
         const notes = [];
         if (res.optionalDenied?.length) notes.push(`※ 선택 권한 미승인(${res.optionalDenied.join(', ')}): CSS·HTML 테마는 정상 적용되었으나 해당 보조 기능은 제한됩니다.`);
         if (dualPluginDetected) notes.push(`※ ${SIBLING_TITLE} 플러그인도 켜져 있습니다. 플러그인 메뉴에서 꺼 주세요.`);
+        const localFontNames = getSelectedLocalFontNames(config);
+        if (localFontNames.length) notes.push(`※ 로컬 설치 전용 서체(${localFontNames.join(', ')})를 사용 중입니다. 아직 PC에 설치하지 않으셨다면 [테마 설정 → 서체 및 읽기 조판]의 다운로드 링크에서 설치 후 새로고침(F5)해 주세요.`);
         const extraNote = notes.join('\n');
         setLog(`설치 완료!${res.flushedLive ? ' (실시간 반영됨)' : ' 화면에 바로 보이지 않으면 새로고침(F5)을 눌러 주세요.'}${extraNote ? '\n' + extraNote : ''}`, true, 'ok');
         openReloadModal(
@@ -4395,6 +5032,9 @@
     };
 
     // Track A event bindings (100% in-memory, 0 DB / 0 host IPC!)
+    if ($('bs-pv-toggle')) {
+      $('bs-pv-toggle').onclick = () => { previewCollapsed = !previewCollapsed; syncDraftUI(); };
+    }
     document.querySelectorAll('#bs-tabs-bar [data-tab]').forEach((t) => {
       t.onclick = () => { userTouchedUi = true; activeTab = t.dataset.tab; syncDraftUI(); };
     });
@@ -4410,6 +5050,51 @@
     document.querySelectorAll('[data-bind-select="headingfont"]').forEach((s) => {
       s.onchange = (e) => { userTouchedUi = true; draft.headingFont = e.target.value; syncDraftUI(); };
     });
+    $('bs-sel-uifont').onchange = (e) => { userTouchedUi = true; draft.uiFont = e.target.value; syncDraftUI(); };
+    const bindFontLinkActions = (el) => {
+      if (!el) return;
+      el.onclick = async (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-font-open],[data-font-copy]') : null;
+        if (!btn) return;
+        const openKey = btn.getAttribute('data-font-open');
+        const copyKey = btn.getAttribute('data-font-copy');
+        const key = openKey || copyKey;
+        const meta = FONT_CATALOG[key];
+        if (!meta || !meta.dlUrl) return;
+        const inputEl = el.querySelector(`[data-font-url-input="${key}"]`);
+        if (openKey) {
+          const r = await openExternalWithFallback(meta.dlUrl, { selectEl: inputEl, label: `${meta.label} 공식 다운로드 페이지` });
+          setLog(r.message, true, r.opened ? 'ok' : 'warn');
+        } else {
+          const ok = await copyTextReliable(meta.dlUrl, inputEl);
+          setLog(ok ? `${meta.label} 다운로드 주소를 복사했습니다.` : '복사에 실패했습니다. 주소 칸을 길게 눌러 복사해 주세요.', true, ok ? 'ok' : 'warn');
+        }
+      };
+    };
+    bindFontLinkActions($('bs-font-guide-slot'));
+    bindFontLinkActions($('bs-local-fonts-dir'));
+    bindFontLinkActions($('wiz-font-guide-slot'));
+    $('bs-sel-orn-intensity').onchange = (e) => { userTouchedUi = true; draft.ornamentIntensity = e.target.value; syncDraftUI(); };
+    $('bs-sel-dialogue').onchange = (e) => { userTouchedUi = true; draft.dialogueStyle = e.target.value; syncDraftUI(); };
+    $('bs-sel-fontsize').onchange = (e) => { userTouchedUi = true; draft.fontSize = e.target.value; syncDraftUI(); };
+    $('bs-sel-fontweight').onchange = (e) => { userTouchedUi = true; draft.fontWeight = e.target.value; syncDraftUI(); };
+    $('bs-sel-lineheight').onchange = (e) => { userTouchedUi = true; draft.lineHeight = e.target.value; syncDraftUI(); };
+    $('bs-sel-letterspacing').onchange = (e) => { userTouchedUi = true; draft.letterSpacing = e.target.value; syncDraftUI(); };
+    $('bs-sel-paragap').onchange = (e) => { userTouchedUi = true; draft.paraGap = e.target.value; syncDraftUI(); };
+    $('bs-sel-measure').onchange = (e) => { userTouchedUi = true; draft.measure = e.target.value; syncDraftUI(); };
+    $('bs-sel-textalign').onchange = (e) => { userTouchedUi = true; draft.textAlign = e.target.value; syncDraftUI(); };
+    $('bs-typo-reset').onclick = () => {
+      userTouchedUi = true;
+      draft.fontSize = 'medium';
+      draft.fontWeight = 'regular';
+      draft.lineHeight = 'normal';
+      draft.letterSpacing = 'normal';
+      draft.paraGap = 'normal';
+      draft.measure = 'normal';
+      draft.textAlign = 'justify';
+      draft.wordBreak = 'keep-all';
+      syncDraftUI();
+    };
     $('bs-sel-portrait').onchange = (e) => { userTouchedUi = true; draft.portraitMode = e.target.value; syncDraftUI(); };
     $('bs-sel-navmode').onchange = (e) => { userTouchedUi = true; draft.navMode = e.target.value; syncDraftUI(); };
     document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
@@ -4471,9 +5156,21 @@
       setLog('저장된 모든 책갈피를 삭제했습니다.', true, 'ok');
     };
 
+    const openChangelogModal = () => {
+      const m = $('bs-changelog-modal');
+      if (m) m.hidden = false;
+    };
+    const closeChangelogModal = async () => {
+      const m = $('bs-changelog-modal');
+      if (m) m.hidden = true;
+      seenChangelogVersion = VERSION;
+      try { await API.pluginStorage.setItem(STORAGE_SEEN_CHANGELOG, VERSION); } catch {}
+    };
+
     const onWizKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (!$('bs-reload-modal').hidden) { $('bs-reload-modal').hidden = true; return; }
+        if ($('bs-changelog-modal') && !$('bs-changelog-modal').hidden) { closeChangelogModal(); return; }
         if (uiMode === 'wizard') switchToFullSettings();
         else closeSettingsModal();
       }
@@ -4538,10 +5235,20 @@
     };
     $('bs-open-wizard').onclick = () => {
       userTouchedUi = true;
+      if ($('bs-changelog-modal')) $('bs-changelog-modal').hidden = true;
       uiMode = 'wizard';
       wizStep = 1;
       syncDraftUI();
       resetWizScroll();
+    };
+    $('bs-open-changelog').onclick = () => {
+      userTouchedUi = true;
+      openChangelogModal();
+    };
+    $('bs-changelog-close-top').onclick = closeChangelogModal;
+    $('bs-changelog-confirm').onclick = closeChangelogModal;
+    $('bs-changelog-modal').onclick = (e) => {
+      if (e.target === $('bs-changelog-modal')) closeChangelogModal();
     };
     $('bs-wizard-view').onclick = (e) => {
       if (e.target === $('bs-wizard-view')) switchToFullSettings();
@@ -4585,10 +5292,14 @@
         syncDraftUI();
         setLog(`변경 사항 ${labels.length}건을 일괄 적용했습니다.${cssNote}`, true, 'ok');
         if (cssChanged && cssUpdated) {
+          const applyNotes = [];
+          if (cssFlushed) applyNotes.push('일부 스타일은 이미 실시간 반영되었으며, F5 새로고침 시 모든 요소가 깔끔하게 정렬됩니다.');
+          const localFontNames = getSelectedLocalFontNames(config);
+          if (localFontNames.length) applyNotes.push(`※ 로컬 설치 전용 서체(${localFontNames.join(', ')})를 사용 중입니다. 아직 PC에 설치하지 않으셨다면 [테마 설정 → 서체 및 읽기 조판]의 다운로드 링크에서 설치 후 새로고침(F5)해 주세요.`);
           openReloadModal(
             '✦ CSS 설정 적용 완료',
             '변경된 스타일과 서체·줄바꿈 옵션을 화면에 완전히 반영하려면 키보드 F5 또는 브라우저 새로고침 버튼을 눌러 주세요.',
-            cssFlushed ? '일부 스타일은 이미 실시간 반영되었으며, F5 새로고침 시 모든 요소가 깔끔하게 정렬됩니다.' : ''
+            applyNotes.join('\n')
           );
         }
       } catch (e) {
@@ -4698,6 +5409,9 @@
     // Instant open (ZERO blocking IPC before showContainer!)
     syncDraftUI();
     if (lastDbSnapshot) renderStatusFromDb(lastDbSnapshot, false);
+    if (!openBookmarksDirect && uiMode === 'settings' && seenChangelogVersion !== VERSION) {
+      openChangelogModal();
+    }
     await API.showContainer('fullscreen');
 
     // Non-blocking post-open status read (skipped on Bookmarks shortcut when snapshot is already cached)
@@ -4709,6 +5423,7 @@
           await evaluateConflictState(db);
           const st = renderStatusFromDb(db, false);
           if (!openBookmarksDirect && st && !st.fullyInstalled && !st.cssInstalled && !st.siblingCssInstalled && !userTouchedUi && !userDismissedWizard && uiMode !== 'wizard') {
+            if ($('bs-changelog-modal')) $('bs-changelog-modal').hidden = true;
             uiMode = 'wizard';
             wizStep = 1;
             syncDraftUI();

@@ -1307,21 +1307,26 @@
       '.bs-crest{width:38px;height:38px;border-radius:9999px;background:var(--bs-bg);border:1px solid var(--bs-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--bs-accent-bright);font-size:18px}' +
       '.bs-sp-title-wrap h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--bs-text);word-break:keep-all}' +
       '.bs-sp-title-sub{font-size:13px;color:var(--bs-text-sub);margin-top:5px;line-height:1.45;word-break:keep-all}' +
-      '.bs-sp-section{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}' +
-      '.bs-sp-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--bs-text)}' +
+      '.bs-sp-section{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}' +
+      '.bs-sp-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding-left:2px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--bs-text)}' +
+      '.bs-sp-sec-head::before{content:"";width:3px;height:15px;border-radius:999px;background:var(--bs-accent-bright);flex-shrink:0}' +
       '.bs-sp-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}' +
       '.bs-sp-row-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}' +
       '.bs-sp-row-title{font-size:14px;font-weight:600;color:var(--bs-text);line-height:1.4}' +
       '.bs-sp-row-desc{font-size:13px;color:var(--bs-text-sub);line-height:1.45;word-break:keep-all}' +
       '.bs-sp-row-ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}' +
-      '.bs-sp-inset{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
+      '.bs-sp-inset{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
+      '.bs-sp-group{background:var(--bs-inset);border:1px solid var(--bs-border);border-radius:12px;padding:4px 16px;display:flex;flex-direction:column}' +
+      '.bs-sp-group>.bs-sp-row{padding:12px 0;border-top:1px solid var(--bs-border)}' +
+      '.bs-sp-group>.bs-sp-row:first-child{border-top:0}' +
+      '.bs-sp-group>.bs-sp-pos-block{padding:12px 0;border-top:1px solid var(--bs-border);display:flex;flex-direction:column;gap:12px}' +
       '.bs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:10px 18px;border-radius:9999px;border:1px solid transparent;background:var(--bs-surface-elev);color:var(--bs-text);font-family:var(--bs-font);font-size:13.5px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
       '.bs-btn.primary{background:var(--bs-accent);border-color:var(--bs-accent);color:var(--bs-accent-text)}' +
       '.bs-btn.primary:hover{background:var(--bs-accent-hover)}' +
       '.bs-sp-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--bs-outline);background:transparent;color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap}' +
       '.bs-sp-outline-btn:hover{border-color:var(--bs-text);background:var(--bs-surface-hover)}' +
       '.bs-sp-outline-btn.sm{min-height:34px;padding:5px 12px;font-size:12px}' +
-      '.bs-sp-select{min-height:40px;min-width:170px;max-width:280px;padding:8px 12px;border-radius:6px;border:1px solid var(--bs-border);background:var(--bs-select);color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation}' +
+      '.bs-sp-select{min-height:40px;width:236px;max-width:260px;padding:8px 12px;border-radius:6px;border:1px solid var(--bs-border);background:var(--bs-select);color:var(--bs-text);font-family:var(--bs-font);font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation}' +
       '.bs-sp-select:hover{background:var(--bs-select-hover)}' +
       '.bs-sp-switch{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;flex-shrink:0}' +
       '.bs-sp-switch-track{width:46px;height:24px;border-radius:9999px;background:var(--bs-sw-off);padding:2px;display:flex;align-items:center;justify-content:flex-start}' +
@@ -1414,6 +1419,7 @@
 
           <section class="bs-sp-section">
             <h2 class="bs-sp-sec-head">응답 이동 내비게이터</h2>
+            <div class="bs-sp-group">
             <div class="bs-sp-row">
               <div class="bs-sp-row-text">
                 <span class="bs-sp-row-title">내비게이터 표시 방식</span>
@@ -1427,7 +1433,7 @@
                 </select>
               </div>
             </div>
-            <div class="bs-sp-inset" id="n-pos-wrap">
+            <div class="bs-sp-pos-block" id="n-pos-wrap">
               <div class="bs-sp-row-text">
                 <span class="bs-sp-row-title">플로팅 내비게이터 위치</span>
                 <span class="bs-sp-row-desc">채팅 입력창이나 다른 버튼과 겹치지 않는 자리를 선택하세요.</span>
@@ -1450,10 +1456,12 @@
                 </button>
               </div>
             </div>
+            </div>
           </section>
 
           <section class="bs-sp-section">
             <h2 class="bs-sp-sec-head">화면 · 독서 · 성능 옵션</h2>
+            <div class="bs-sp-group">
             <div class="bs-sp-row">
               <div class="bs-sp-row-text">
                 <span class="bs-sp-row-title">프로필 이미지 자동 비율 액자</span>
@@ -1498,6 +1506,7 @@
               <div class="bs-sp-row-ctrl">
                 <select id="n-fold-n" class="bs-sp-select" aria-label="표시할 최근 채팅 수">${foldOpts}</select>
               </div>
+            </div>
             </div>
           </section>
 

@@ -25,7 +25,7 @@ from ornaments_svg import (  # noqa: E402
     get_lily_svgs,
 )
 
-VERSION = "1.4.0"
+VERSION = "2.0.0"
 VERSION_US = VERSION.replace(".", "_")
 
 FONT_IMPORT = '@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css");'

@@ -1,12 +1,12 @@
 <h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
 
 <p align="center">
-  <b>v1.4.0</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
+  <b>v2.0.0</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
 </p>
 
 <p align="center">
   <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-v1.4.0-345743?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-v2.0.0-345743?style=flat-square" />
   <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GNU_AGPL--3.0-2b3d33?style=flat-square" /></a>
 </p>
@@ -50,6 +50,10 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 
 ## 핵심 기능 및 Zero-Lag 설계
 
+- **서체 17종 · 조판 커스텀 9종 · 상단 고정 실시간 미리보기 (`v2.0.0`)**:
+  - **서체 17종**: 본문·제목·UI 서체를 자유롭게 조합할 수 있습니다. 웹폰트 12종은 선택한 서체만 조건부 로딩(미사용 서체 네트워크 비용 0)하며, 라이선스상 웹 재배포가 금지된 PC 설치 전용 서체 5종은 공식 다운로드 링크 안내 및 원클릭 주소 복사를 제공합니다.
+  - **조판·스타일 커스텀 9종**: 글자 크기·굵기·행간·자간·문단 간격·가로 폭·정렬·대사 말풍선 4종·장식 강도 세밀 조절과 어절/글자 줄바꿈 명확화를 지원합니다.
+  - **상단 고정 실시간 카드 미리보기 & 버전별 변경 사항 모달**: 테마 설정 탭 상단에 접고 펼칠 수 있는 실시간 카드 미리보기를 고정해 스크롤 없이 즉시 확인(로컬 · IPC 0회)할 수 있으며, 버전 업데이트 시 1회 자동 안내되는 변경 사항 모달(`설치 및 관리 → [변경 사항]`)을 추가했습니다.
 - **Zero-Lag 2트랙 설정 UI & 형제 플러그인(RisuPotify) 통합 UX (`v1.4.0`)**:
   - 옵션을 고르고 로컬 미리보기를 확인하는 동안 DB 읽기/쓰기 및 호스트 DOM IPC를 **0회**로 유지하고, 하단 변경 대기 바(`변경 대기 N건`)에서 `[변경 적용]`을 누를 때만 1회 일괄 저장합니다.
   - 형제 프로젝트 **RisuPotify**와 동일한 설정창 출력 구조(영구 `<head>` 스타일시트, 탭별 동적 헤더, 알약 탭 바, `<select>` 드롭다운·스위치·시각적 위치 썸네일 그리드, 장미서재/백합정원 전용 팔레트 토큰)를 적용해 일관된 설정 경험을 제공합니다.
@@ -60,7 +64,7 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 - **턴 표기(`n / m`) & 3색 꽃 책갈피**: 테마별 전용 장미/백합 꽃 책갈피(SVG/PNG 자동 동기화), 좌측/채팅바 햄버거 1클릭 책갈피 확인 직행, 캐릭터·세션 2단 그룹 통합 뷰 및 즉시 이동을 지원합니다.
 - **상태창·삽화 뒤 대사 마크다운 자동 보정**: `<div>`·`<img>`·커스텀 삽화 태그 직후 빈 줄이 사라져 대사 말풍선(`quote2`)이 풀리는 현상을 DB 쓰기 0회로 자동 보정합니다.
 - **프로필 자동 비율 액자 5종 & 모바일 Lite 모드**: `자동 인식`/`풀와이드`/`초상화 액자`/`스플릿`/`숨기기` 5종 모드, 장기 채팅 가리기(최근 2~20개), 상시 플로팅 내비게이터(PocketRisu 내장 버튼 통합 대체), 시스템 폰트/컴팩트 헤더/그림자 경량화 옵션을 제공합니다.
-- **서체 · 장식 · 줄바꿈 맞춤 설정**: `RIDIBatang` · `Pretendard` · `경기천년제목` 조건부 로딩, 초경량 SVG / 회화풍 고화질 PNG / 장식 끄기 3종 선택, 어절/글자 줄바꿈 전환을 지원합니다.
+- **장식 · 줄바꿈 맞춤 설정**: 초경량 SVG / 회화풍 고화질 PNG / 장식 끄기 3종 선택 및 장식 강도 조절, 어절(`keep-all`)/글자(`normal`) 줄바꿈 전환을 지원합니다.
 
 ---
 
@@ -74,9 +78,9 @@ python build.py
 
 빌드 산출물:
 - `dist/briarstudy.js`, `dist/lilygarden.js` (네이티브 자동 업데이트용 고정 경로)
-- `dist/BriarStudy_v1.4.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/LilyGarden_v1.4.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/BriarStudy_v1.4.0_for_RisuAI.zip`, `dist/LilyGarden_v1.4.0_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
+- `dist/BriarStudy_v2.0.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/LilyGarden_v2.0.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/BriarStudy_v2.0.0_for_RisuAI.zip`, `dist/LilyGarden_v2.0.0_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
 - `dist/SHA256SUMS.txt` (SHA-256 무결성 체크섬)
 
 ---
