@@ -53,6 +53,7 @@
   const LETTER_SPACINGS = ['tight', 'normal', 'wide'];
   const PARA_GAPS = ['compact', 'normal', 'wide'];
   const MEASURES = ['narrow', 'normal', 'wide'];
+  const CHAT_WIDTHS = ['compact', 'medium', 'wide'];
   const TEXT_ALIGNS = ['left', 'justify'];
   const DIALOGUE_STYLES = ['card', 'bar', 'pill', 'inline'];
   const ORNAMENT_INTENSITIES = ['subtle', 'normal', 'strong'];
@@ -230,6 +231,7 @@
     letterSpacing: LETTER_SPACINGS.includes(c.letterSpacing) ? c.letterSpacing : 'normal',
     paraGap: PARA_GAPS.includes(c.paraGap) ? c.paraGap : 'normal',
     measure: MEASURES.includes(c.measure) ? c.measure : 'normal',
+    chatWidth: CHAT_WIDTHS.includes(c.chatWidth) ? c.chatWidth : 'compact',
     textAlign: TEXT_ALIGNS.includes(c.textAlign) ? c.textAlign : 'justify',
     portraitMode: c.portraitMode,
     showTurns: !!c.showTurns,
@@ -258,6 +260,7 @@
     a.letterSpacing === b.letterSpacing &&
     a.paraGap === b.paraGap &&
     a.measure === b.measure &&
+    a.chatWidth === b.chatWidth &&
     a.textAlign === b.textAlign &&
     !!a.lite?.reduceEffects === !!b.lite?.reduceEffects &&
     !!a.lite?.compactHeader === !!b.lite?.compactHeader &&
@@ -281,6 +284,7 @@
     letterSpacing: 'normal',
     paraGap: 'normal',
     measure: 'normal',
+    chatWidth: 'compact',
     textAlign: 'justify',
     portraitMode: 'auto',
     showTurns: true,
@@ -318,6 +322,7 @@
       if (LETTER_SPACINGS.includes(saved.letterSpacing)) config.letterSpacing = saved.letterSpacing;
       if (PARA_GAPS.includes(saved.paraGap)) config.paraGap = saved.paraGap;
       if (MEASURES.includes(saved.measure)) config.measure = saved.measure;
+      if (CHAT_WIDTHS.includes(saved.chatWidth)) config.chatWidth = saved.chatWidth;
       if (TEXT_ALIGNS.includes(saved.textAlign)) config.textAlign = saved.textAlign;
       if (PORTRAIT_MODES.includes(saved.portraitMode)) config.portraitMode = saved.portraitMode;
       if (typeof saved.showTurns === 'boolean') config.showTurns = saved.showTurns;
@@ -535,8 +540,16 @@
     else if (cfg.letterSpacing === 'wide') customVars.push('--bs-letter-spacing:0.03em');
     if (cfg.paraGap === 'compact') customVars.push('--bs-para-gap:1.25em;--bs-para-gap-m:1.45em');
     else if (cfg.paraGap === 'wide') customVars.push('--bs-para-gap:2.6em;--bs-para-gap-m:2.85em');
-    if (cfg.measure === 'narrow') customVars.push('--bs-measure:34em;--bs-measure-m:18.5em');
-    else if (cfg.measure === 'wide') customVars.push('--bs-measure:58em;--bs-measure-m:100%;--bs-card-w:940px');
+    if (cfg.chatWidth === 'medium') {
+      customVars.push('--bs-card-width:max(840px,87%);--bs-card-width-t:max(800px,88%);--bs-card-width-m:calc(100vw - 18px)');
+    } else if (cfg.chatWidth === 'wide') {
+      customVars.push('--bs-card-width:max(840px,95%);--bs-card-width-t:max(800px,95%);--bs-card-width-m:calc(100vw - 12px)');
+    }
+    if (cfg.measure === 'narrow') {
+      customVars.push('--bs-measure:34em;--bs-measure-m:18.5em');
+    } else if (cfg.measure === 'wide' || cfg.chatWidth !== 'compact') {
+      customVars.push('--bs-measure:100%;--bs-measure-m:100%');
+    }
     customVars.push(cfg.textAlign === 'left' ? '--bs-text-align:start' : '--bs-text-align:justify');
     if (cfg.dialogueStyle === 'bar') {
       customVars.push('--bs-q2-bg:transparent;--bs-q2-border:0;--bs-q2-radius:0;--bs-q2-shadow:none;--bs-q2-pad:2px 0 2px 14px;--bs-q2-pad-m:2px 0 2px 12px');
@@ -3222,6 +3235,7 @@
   const LABEL_LETTERSPACING = { tight: '좁게', normal: '보통 (기본)', wide: '넓게' };
   const LABEL_PARAGAP = { compact: '좁게', normal: '보통 (기본)', wide: '넓게' };
   const LABEL_MEASURE = { narrow: '좁게 (집중 독서)', normal: '보통 (기본)', wide: '넓게 (시원하게)' };
+  const LABEL_CHATWIDTH = { compact: '현재 너비 (좁게 · 기본)', medium: '중간 너비 (기본보다 약간 좁게)', wide: '넓은 너비 (기본 너비에 근접)' };
   const LABEL_TEXTALIGN = { left: '왼쪽 정렬', justify: '양쪽 정렬 (기본)' };
   const LABEL_PORTRAIT = { auto: '자동 인식', full: '풀와이드', portrait: '초상화 액자', split: '스플릿', none: '숨기기' };
   const LABEL_NAVMODE = { floating: '상시 플로팅 (권장)', card: '카드 상·하단 바', off: '사용 안 함' };
@@ -3263,6 +3277,7 @@
     ['본문 가로 폭', (c) => c.measure],
     ['문단 정렬', (c) => c.textAlign],
     ['프로필 자동 액자', (c) => c.portraitMode],
+    ['대화창 너비', (c) => c.chatWidth],
     ['턴 표기 · 책갈피', (c) => !!c.showTurns],
     ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
     ['그림자·애니 경량화', (c) => !!c.lite?.reduceEffects],
@@ -3469,7 +3484,7 @@
     BM_SVG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="svg"],.bs-pv-card[data-orn="none"],.bs-bm-swatches[data-orn="svg"],.bs-bm-swatches[data-orn="none"],.bs-bm-overview[data-orn="svg"],.bs-bm-overview[data-orn="none"]') +
     BM_PNG_VARS_CSS.replace(':root', '.bs-pv-card[data-orn="png"],.bs-bm-swatches[data-orn="png"],.bs-bm-overview[data-orn="png"]') +
     '.bs-pv-wrap{display:flex;flex-direction:column;gap:8px}' +
-    `.bs-pv-card{position:relative;overflow:hidden;border-radius:12px;background:${PRESET.pvBg};border:1px solid ${PRESET.pvBorder};color:${PRESET.pvText}}` +
+    `.bs-pv-card{position:relative;width:clamp(min(100%,280px),var(--pv-card-w,72%),100%);margin-inline:auto;overflow:hidden;border-radius:12px;background:${PRESET.pvBg};border:1px solid ${PRESET.pvBorder};color:${PRESET.pvText}}` +
     `.bs-pv-head{position:relative;padding:12px 16px;display:flex;align-items:flex-end;gap:10px;min-height:66px;background:${PRESET.pvHeaderBg};border-bottom:1px solid ${PRESET.pvBorder}}` +
     '.bs-pv-card[data-lite-hdr="1"] .bs-pv-head{min-height:46px;padding:8px 14px}' +
     '.bs-pv-card[data-portrait="portrait"] .bs-pv-head{flex-direction:column;align-items:center;text-align:center;min-height:82px}' +
@@ -3872,6 +3887,19 @@
                       <option value="portrait">초상화 액자 (중앙형)</option>
                       <option value="split">스플릿 (좌우 컴팩트)</option>
                       <option value="none">숨기기 (이름표만)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">대화창 너비</span>
+                    <span class="bs-sp-row-desc">채팅 카드와 입력창의 전체 가로 폭을 조절합니다. (현재 서재 폭 / RisuAI·PocketRisu 기본 폭에서 약간 줄임 / 조금만 줄임)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-chatwidth" class="bs-sp-select" aria-label="대화창 너비">
+                      <option value="compact">현재 너비 (좁게 · 기본)</option>
+                      <option value="medium">중간 너비 (기본보다 약간 좁게)</option>
+                      <option value="wide">넓은 너비 (기본 너비에 근접)</option>
                     </select>
                   </div>
                 </div>
@@ -4363,7 +4391,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.0.0 (최신) — 서체 17종 · 조판 커스텀 9종 · 상단 고정 미리보기</strong>
+                  <strong>v2.0.1 (최신) — 대화창 너비 3단계 조절 추가</strong>
+                  장미서재·백합정원 공통으로 채팅 카드와 하단 입력창의 전체 가로 폭을 3단계(현재 너비 840px · 중간 너비 87% · RisuAI/PocketRisu 기본 너비에 근접한 95%)로 조절하는 [대화창 너비] 설정을 추가하고 상단 실시간 미리보기에 반영했습니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.0.0 — 서체 17종 · 조판 커스텀 9종 · 상단 고정 미리보기</strong>
                   본문·제목·UI 서체 17종(웹폰트 12종 조건부 로딩 + PC 설치 전용 5종 다운로드 링크 안내), 조판 커스텀 9종(글자 크기·굵기·행간·자간·문단 간격·가로 폭·정렬·대사 말풍선 4종·장식 강도) + 어절/글자 줄바꿈 명확화, 상단 고정 실시간 카드 미리보기, 버전별 변경 사항 안내 모달 추가.
                 </li>
                 <li class="bs-changelog-item">
@@ -4506,7 +4538,8 @@
       card.style.setProperty('--pv-lh', draft.lineHeight === 'compact' ? '1.52' : draft.lineHeight === 'relaxed' ? '1.98' : '1.72');
       card.style.setProperty('--pv-ls', draft.letterSpacing === 'tight' ? '-0.025em' : draft.letterSpacing === 'wide' ? '0.03em' : '0');
       card.style.setProperty('--pv-pgap', draft.paraGap === 'compact' ? '6px' : draft.paraGap === 'wide' ? '16px' : '10px');
-      card.style.setProperty('--pv-measure', draft.measure === 'narrow' ? '82%' : draft.measure === 'wide' ? '100%' : '94%');
+      card.style.setProperty('--pv-card-w', draft.chatWidth === 'wide' ? '98%' : draft.chatWidth === 'medium' ? '87%' : '72%');
+      card.style.setProperty('--pv-measure', draft.measure === 'narrow' ? '82%' : (draft.measure === 'wide' || draft.chatWidth !== 'compact') ? '100%' : '94%');
       card.style.setProperty('--pv-align', draft.textAlign === 'left' ? 'start' : 'justify');
       card.style.setProperty('--pv-orn-op', draft.ornamentIntensity === 'subtle' ? '0.45' : '0.92');
       card.style.setProperty('--pv-orn-sc', draft.ornamentIntensity === 'subtle' ? '0.85' : draft.ornamentIntensity === 'strong' ? '1.16' : '1');
@@ -4515,7 +4548,7 @@
         const fontLabel = draft.lite.systemFont
           ? '시스템 기본 폰트'
           : `${getFontLabel(draft.bodyFont)} / 제목: ${getFontLabel(draft.headingFont)} / UI: ${getFontLabel(draft.uiFont)}`;
-        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
+        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_CHATWIDTH[draft.chatWidth]} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
       }
     };
 
@@ -4580,6 +4613,7 @@
       if (cfg.letterSpacing !== 'normal') mods.push(`자간:${LABEL_LETTERSPACING[cfg.letterSpacing]}`);
       if (cfg.paraGap !== 'normal') mods.push(`문단:${LABEL_PARAGAP[cfg.paraGap]}`);
       if (cfg.measure !== 'normal') mods.push(`가로폭:${LABEL_MEASURE[cfg.measure]}`);
+      if (cfg.chatWidth !== 'compact') mods.push(`대화창:${LABEL_CHATWIDTH[cfg.chatWidth]}`);
       mods.push(cfg.textAlign === 'left' ? '왼쪽 정렬' : '양쪽 정렬');
       mods.push(cfg.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기');
       if (cfg.lite?.reduceEffects) mods.push('Lite 그림자·애니 생략');
@@ -4606,6 +4640,7 @@
         ['본문 가로 폭', LABEL_MEASURE[config.measure], LABEL_MEASURE[draft.measure]],
         ['문단 정렬', LABEL_TEXTALIGN[config.textAlign], LABEL_TEXTALIGN[draft.textAlign]],
         ['프로필 자동 액자', LABEL_PORTRAIT[config.portraitMode], LABEL_PORTRAIT[draft.portraitMode]],
+        ['대화창 너비', LABEL_CHATWIDTH[config.chatWidth], LABEL_CHATWIDTH[draft.chatWidth]],
         ['턴 표기 · 3색 책갈피', config.showTurns ? '켜짐' : '꺼짐', draft.showTurns ? '켜짐' : '꺼짐'],
         ['삽화 뒤 대사 보정', config.fixDivMarkdown ? '켜짐' : '꺼짐', draft.fixDivMarkdown ? '켜짐' : '꺼짐'],
         ['Lite 그림자·애니 경량화', config.lite.reduceEffects ? '켜짐' : '꺼짐', draft.lite.reduceEffects ? '켜짐' : '꺼짐'],
@@ -4916,6 +4951,7 @@
       if ($('bs-sel-measure')) $('bs-sel-measure').value = draft.measure;
       if ($('bs-sel-textalign')) $('bs-sel-textalign').value = draft.textAlign;
       if ($('bs-sel-portrait')) $('bs-sel-portrait').value = draft.portraitMode;
+      if ($('bs-sel-chatwidth')) $('bs-sel-chatwidth').value = draft.chatWidth;
       if ($('bs-sel-navmode')) $('bs-sel-navmode').value = draft.navMode;
       document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-bs-floatpos') === draft.floatPos);
@@ -5096,6 +5132,7 @@
       syncDraftUI();
     };
     $('bs-sel-portrait').onchange = (e) => { userTouchedUi = true; draft.portraitMode = e.target.value; syncDraftUI(); };
+    $('bs-sel-chatwidth').onchange = (e) => { userTouchedUi = true; draft.chatWidth = e.target.value; syncDraftUI(); };
     $('bs-sel-navmode').onchange = (e) => { userTouchedUi = true; draft.navMode = e.target.value; syncDraftUI(); };
     document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
       b.onclick = () => { userTouchedUi = true; draft.floatPos = b.getAttribute('data-bs-floatpos'); syncDraftUI(); };

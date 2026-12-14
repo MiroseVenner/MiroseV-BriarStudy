@@ -1,12 +1,12 @@
 <h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
 
 <p align="center">
-  <b>v2.0.0</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
+  <b>v2.0.1</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
 </p>
 
 <p align="center">
   <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-v2.0.0-345743?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-v2.0.1-345743?style=flat-square" />
   <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GNU_AGPL--3.0-2b3d33?style=flat-square" /></a>
 </p>
@@ -50,6 +50,8 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 
 ## 핵심 기능 및 Zero-Lag 설계
 
+- **대화창 너비 3단계 조절 (`v2.0.1`)**:
+  - `테마 설정 → 외형 · 장식 · 대사 스타일 → 대화창 너비`에서 채팅 카드와 하단 입력창의 전체 가로 폭을 **현재 너비(840px · 기본)** · **중간 너비(87%)** · **넓은 너비(RisuAI·PocketRisu 기본 너비에 근접한 95%)** 3단계로 선택하고 상단 실시간 미리보기에서 바로 확인할 수 있습니다.
 - **서체 17종 · 조판 커스텀 9종 · 상단 고정 실시간 미리보기 (`v2.0.0`)**:
   - **서체 17종**: 본문·제목·UI 서체를 자유롭게 조합할 수 있습니다. 웹폰트 12종은 선택한 서체만 조건부 로딩(미사용 서체 네트워크 비용 0)하며, 라이선스상 웹 재배포가 금지된 PC 설치 전용 서체 5종은 공식 다운로드 링크 안내 및 원클릭 주소 복사를 제공합니다.
   - **조판·스타일 커스텀 9종**: 글자 크기·굵기·행간·자간·문단 간격·가로 폭·정렬·대사 말풍선 4종·장식 강도 세밀 조절과 어절/글자 줄바꿈 명확화를 지원합니다.
@@ -78,9 +80,9 @@ python build.py
 
 빌드 산출물:
 - `dist/briarstudy.js`, `dist/lilygarden.js` (네이티브 자동 업데이트용 고정 경로)
-- `dist/BriarStudy_v2.0.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/LilyGarden_v2.0.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/BriarStudy_v2.0.0_for_RisuAI.zip`, `dist/LilyGarden_v2.0.0_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
+- `dist/BriarStudy_v2.0.1_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/LilyGarden_v2.0.1_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/BriarStudy_v2.0.1_for_RisuAI.zip`, `dist/LilyGarden_v2.0.1_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
 - `dist/SHA256SUMS.txt` (SHA-256 무결성 체크섬)
 
 ---
