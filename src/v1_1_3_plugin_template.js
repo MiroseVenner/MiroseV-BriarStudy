@@ -54,6 +54,7 @@
   const PARA_GAPS = ['compact', 'normal', 'wide'];
   const MEASURES = ['narrow', 'normal', 'wide'];
   const CHAT_WIDTHS = ['compact', 'medium', 'wide'];
+  const SIDEBAR_LAYOUTS = ['default', 'grid2', 'wide'];
   const TEXT_ALIGNS = ['left', 'justify'];
   const DIALOGUE_STYLES = ['card', 'bar', 'pill', 'inline'];
   const ORNAMENT_INTENSITIES = ['subtle', 'normal', 'strong'];
@@ -190,6 +191,8 @@
   const LITE_EFFECTS_CSS = __LITE_EFFECTS_CSS__;
   const LITE_HEADER_CSS = __LITE_HEADER_CSS__;
   const LITE_FONT_CSS = __LITE_FONT_CSS__;
+  const WIDE_SIDEBAR_CSS = __WIDE_SIDEBAR_CSS__;
+  const GRID2_SIDEBAR_VARS_CSS = __GRID2_SIDEBAR_VARS_CSS__;
   const BUNDLED_HTML = __BUNDLED_HTML__;
   const BUNDLED_COLOR_SCHEME = __BUNDLED_COLOR_SCHEME__;
   const MENU_ICON_DATA_URI = __MENU_ICON_DATA_URI__;
@@ -232,6 +235,7 @@
     paraGap: PARA_GAPS.includes(c.paraGap) ? c.paraGap : 'normal',
     measure: MEASURES.includes(c.measure) ? c.measure : 'normal',
     chatWidth: CHAT_WIDTHS.includes(c.chatWidth) ? c.chatWidth : 'compact',
+    sidebarLayout: SIDEBAR_LAYOUTS.includes(c.sidebarLayout) ? c.sidebarLayout : 'default',
     textAlign: TEXT_ALIGNS.includes(c.textAlign) ? c.textAlign : 'justify',
     portraitMode: c.portraitMode,
     showTurns: !!c.showTurns,
@@ -261,6 +265,7 @@
     a.paraGap === b.paraGap &&
     a.measure === b.measure &&
     a.chatWidth === b.chatWidth &&
+    a.sidebarLayout === b.sidebarLayout &&
     a.textAlign === b.textAlign &&
     !!a.lite?.reduceEffects === !!b.lite?.reduceEffects &&
     !!a.lite?.compactHeader === !!b.lite?.compactHeader &&
@@ -285,6 +290,7 @@
     paraGap: 'normal',
     measure: 'normal',
     chatWidth: 'compact',
+    sidebarLayout: 'default',
     textAlign: 'justify',
     portraitMode: 'auto',
     showTurns: true,
@@ -323,6 +329,7 @@
       if (PARA_GAPS.includes(saved.paraGap)) config.paraGap = saved.paraGap;
       if (MEASURES.includes(saved.measure)) config.measure = saved.measure;
       if (CHAT_WIDTHS.includes(saved.chatWidth)) config.chatWidth = saved.chatWidth;
+      if (SIDEBAR_LAYOUTS.includes(saved.sidebarLayout)) config.sidebarLayout = saved.sidebarLayout;
       if (TEXT_ALIGNS.includes(saved.textAlign)) config.textAlign = saved.textAlign;
       if (PORTRAIT_MODES.includes(saved.portraitMode)) config.portraitMode = saved.portraitMode;
       if (typeof saved.showTurns === 'boolean') config.showTurns = saved.showTurns;
@@ -563,6 +570,10 @@
       else if (cfg.ornamentIntensity === 'strong') customVars.push('--bs-orn-opacity:1;--bs-orn-scale:1.16');
     }
     if (customVars.length) parts.push(`:root{${customVars.join(';')}}`);
+    if (cfg.sidebarLayout === 'wide' || cfg.sidebarLayout === 'grid2') {
+      parts.push(WIDE_SIDEBAR_CSS);
+      if (cfg.sidebarLayout === 'grid2') parts.push(GRID2_SIDEBAR_VARS_CSS);
+    }
     if (cfg.lite?.reduceEffects) parts.push(LITE_EFFECTS_CSS);
     if (cfg.lite?.compactHeader) parts.push(LITE_HEADER_CSS);
     if (useSystemFont) parts.push(LITE_FONT_CSS);
@@ -3236,6 +3247,7 @@
   const LABEL_PARAGAP = { compact: '좁게', normal: '보통 (기본)', wide: '넓게' };
   const LABEL_MEASURE = { narrow: '좁게 (집중 독서)', normal: '보통 (기본)', wide: '넓게 (시원하게)' };
   const LABEL_CHATWIDTH = { compact: '현재 너비 (좁게 · 기본)', medium: '중간 너비 (기본보다 약간 좁게)', wide: '넓은 너비 (기본 너비에 근접)' };
+  const LABEL_SIDEBAR = { default: '기본 1열 (슬림 · 기본)', grid2: '다단 2열 (PC 2열 · 모바일 2열)', wide: '다단 3열 확장 (PC 3열 · 모바일 2열)' };
   const LABEL_TEXTALIGN = { left: '왼쪽 정렬', justify: '양쪽 정렬 (기본)' };
   const LABEL_PORTRAIT = { auto: '자동 인식', full: '풀와이드', portrait: '초상화 액자', split: '스플릿', none: '숨기기' };
   const LABEL_NAVMODE = { floating: '상시 플로팅 (권장)', card: '카드 상·하단 바', off: '사용 안 함' };
@@ -3278,6 +3290,7 @@
     ['문단 정렬', (c) => c.textAlign],
     ['프로필 자동 액자', (c) => c.portraitMode],
     ['대화창 너비', (c) => c.chatWidth],
+    ['캐릭터 사이드바 배치', (c) => c.sidebarLayout],
     ['턴 표기 · 책갈피', (c) => !!c.showTurns],
     ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
     ['그림자·애니 경량화', (c) => !!c.lite?.reduceEffects],
@@ -3903,6 +3916,19 @@
                     </select>
                   </div>
                 </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">캐릭터 사이드바 배치</span>
+                    <span class="bs-sp-row-desc">좌측 캐릭터·폴더 사이드바 폭을 넓혀 여러 줄 격자로 한눈에 배치합니다. (RisuAI · PocketRisu 공통, 열린 폴더 가로 정렬·드래그 이동·밀랍 인장 호환)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-sidebar" class="bs-sp-select" aria-label="캐릭터 사이드바 배치">
+                      <option value="default">기본 1열 (슬림 · 기본)</option>
+                      <option value="grid2">다단 2열 (PC 2열 · 모바일 2열)</option>
+                      <option value="wide">다단 3열 확장 (PC 3열 · 모바일 2열)</option>
+                    </select>
+                  </div>
+                </div>
                 </div>
               </section>
 
@@ -4391,7 +4417,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.0.1 (최신) — 대화창 너비 3단계 조절 추가</strong>
+                  <strong>v2.1.0 (최신) — 다단 확장 캐릭터 사이드바 옵션 추가</strong>
+                  장미서재·백합정원 공통으로 좌측 캐릭터·폴더 사이드바를 넓혀 한눈에 보는 [캐릭터 사이드바 배치] 옵션(기본 1열 · 다단 2열 · PC 3열/모바일 2열 다단 확장)을 추가했습니다. Zero-Lag O(1) <code>.rs-sidebar</code> 스코핑으로 상태창·햄버거 플러그인 아이콘 충돌 없이 열린 폴더 가로 정렬·드래그 이동·밀랍 인장을 완벽히 호환합니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.0.1 — 대화창 너비 3단계 조절 추가</strong>
                   장미서재·백합정원 공통으로 채팅 카드와 하단 입력창의 전체 가로 폭을 3단계(현재 너비 840px · 중간 너비 87% · RisuAI/PocketRisu 기본 너비에 근접한 95%)로 조절하는 [대화창 너비] 설정을 추가하고 상단 실시간 미리보기에 반영했습니다.
                 </li>
                 <li class="bs-changelog-item">
@@ -4548,7 +4578,8 @@
         const fontLabel = draft.lite.systemFont
           ? '시스템 기본 폰트'
           : `${getFontLabel(draft.bodyFont)} / 제목: ${getFontLabel(draft.headingFont)} / UI: ${getFontLabel(draft.uiFont)}`;
-        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_CHATWIDTH[draft.chatWidth]} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
+        const sbNote = draft.sidebarLayout === 'wide' ? ' · 사이드바 3열 확장' : draft.sidebarLayout === 'grid2' ? ' · 사이드바 2열 확장' : '';
+        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_CHATWIDTH[draft.chatWidth]}${sbNote} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
       }
     };
 
@@ -4614,6 +4645,7 @@
       if (cfg.paraGap !== 'normal') mods.push(`문단:${LABEL_PARAGAP[cfg.paraGap]}`);
       if (cfg.measure !== 'normal') mods.push(`가로폭:${LABEL_MEASURE[cfg.measure]}`);
       if (cfg.chatWidth !== 'compact') mods.push(`대화창:${LABEL_CHATWIDTH[cfg.chatWidth]}`);
+      if (cfg.sidebarLayout !== 'default') mods.push(`사이드바:${LABEL_SIDEBAR[cfg.sidebarLayout]}`);
       mods.push(cfg.textAlign === 'left' ? '왼쪽 정렬' : '양쪽 정렬');
       mods.push(cfg.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기');
       if (cfg.lite?.reduceEffects) mods.push('Lite 그림자·애니 생략');
@@ -4641,6 +4673,7 @@
         ['문단 정렬', LABEL_TEXTALIGN[config.textAlign], LABEL_TEXTALIGN[draft.textAlign]],
         ['프로필 자동 액자', LABEL_PORTRAIT[config.portraitMode], LABEL_PORTRAIT[draft.portraitMode]],
         ['대화창 너비', LABEL_CHATWIDTH[config.chatWidth], LABEL_CHATWIDTH[draft.chatWidth]],
+        ['캐릭터 사이드바 배치', LABEL_SIDEBAR[config.sidebarLayout], LABEL_SIDEBAR[draft.sidebarLayout]],
         ['턴 표기 · 3색 책갈피', config.showTurns ? '켜짐' : '꺼짐', draft.showTurns ? '켜짐' : '꺼짐'],
         ['삽화 뒤 대사 보정', config.fixDivMarkdown ? '켜짐' : '꺼짐', draft.fixDivMarkdown ? '켜짐' : '꺼짐'],
         ['Lite 그림자·애니 경량화', config.lite.reduceEffects ? '켜짐' : '꺼짐', draft.lite.reduceEffects ? '켜짐' : '꺼짐'],
@@ -4952,6 +4985,7 @@
       if ($('bs-sel-textalign')) $('bs-sel-textalign').value = draft.textAlign;
       if ($('bs-sel-portrait')) $('bs-sel-portrait').value = draft.portraitMode;
       if ($('bs-sel-chatwidth')) $('bs-sel-chatwidth').value = draft.chatWidth;
+      if ($('bs-sel-sidebar')) $('bs-sel-sidebar').value = draft.sidebarLayout;
       if ($('bs-sel-navmode')) $('bs-sel-navmode').value = draft.navMode;
       document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-bs-floatpos') === draft.floatPos);
@@ -5133,6 +5167,7 @@
     };
     $('bs-sel-portrait').onchange = (e) => { userTouchedUi = true; draft.portraitMode = e.target.value; syncDraftUI(); };
     $('bs-sel-chatwidth').onchange = (e) => { userTouchedUi = true; draft.chatWidth = e.target.value; syncDraftUI(); };
+    $('bs-sel-sidebar').onchange = (e) => { userTouchedUi = true; draft.sidebarLayout = e.target.value; syncDraftUI(); };
     $('bs-sel-navmode').onchange = (e) => { userTouchedUi = true; draft.navMode = e.target.value; syncDraftUI(); };
     document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
       b.onclick = () => { userTouchedUi = true; draft.floatPos = b.getAttribute('data-bs-floatpos'); syncDraftUI(); };

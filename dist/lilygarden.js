@@ -1,11 +1,11 @@
 //@name lily_garden_theme
-//@display-name 백합 정원(LilyGarden) 올인원 테마 v2.0.1 by MiroseV
+//@display-name 백합 정원(LilyGarden) 올인원 테마 v2.1.0 by MiroseV
 //@api 3.0
-//@version 2.0.1
+//@version 2.1.0
 //@update-url https://raw.githubusercontent.com/MiroseVenner/MiroseV-BriarStudy/main/dist/lilygarden.js
 //@link https://github.com/MiroseVenner/MiroseV-BriarStudy MiroseV GitHub
 //@link https://github.com/MiroseVenner/ MiroseV
-//@description 백합 정원(LilyGarden) v2.0.1 by MiroseV — 세이지 정원 & 아이보리 편지지 단독 올인원 테마, Zero-Lag 2트랙 UI, 1줄 메뉴 상태 배지, 창냄(CNUI) 공존·자가복구, 상태창·삽화 뒤 대사 마크다운 자동 보정, 턴 표기·3색 책갈피, 프로필 자동 액자 5종, PocketRisu 통합 내비게이터
+//@description 백합 정원(LilyGarden) v2.1.0 by MiroseV — 세이지 정원 & 아이보리 편지지 단독 올인원 테마, Zero-Lag 2트랙 UI, 1줄 메뉴 상태 배지, 창냄(CNUI) 공존·자가복구, 상태창·삽화 뒤 대사 마크다운 자동 보정, 턴 표기·3색 책갈피, 프로필 자동 액자 5종, PocketRisu 통합 내비게이터
 // Author: MiroseV (Mirose Venner, The Gardener of the Poisoned Labyrinth)
 
 (async () => {
@@ -18,7 +18,7 @@
   }
 
   const PRESET = {"logTag": "LilyGarden", "markerTitle": "백합 정원(LilyGarden)", "titleKo": "백합 정원 (LilyGarden)", "subtitleKo": "세이지 정원 프레임과 아이보리 편지지", "menuId": "lily-garden-theme-settings", "menuLabel": "백합정원", "anchorKey": "lg_menu_anchor", "badgeAttr": "x-lg-menu-badge", "badgeStateAttr": "x-lg-menu-state", "storageCfg": "lilygarden.config.v1", "storageBackup": "lilygarden.themeBackup.v1", "storageBm": "lilygarden.bookmarks.v1", "markerPrefix": "LILYGARDEN", "siblingMarkerPrefix": "BRIARSTUDY", "siblingTitleKo": "장미서재 (BriarStudy)", "siblingAnchorKey": "bs_menu_anchor", "navBg": "#303A34", "navSurface": "#36423B", "navBorder": "rgba(148,169,154,0.46)", "navSep": "rgba(148,169,154,0.22)", "navText": "#DCE3DC", "navAccent": "#A6CFB5", "navMuted": "#B7C4BA", "navToggle": "#C4A86D", "uiTheme": {"bg": "#111715", "overlayBg": "rgba(6, 10, 8, 0.88)", "surface": "#18211E", "surfaceAlt": "#1F2B27", "surfaceElevated": "#25332E", "surfaceHover": "#2B3D36", "insetBg": "#1C2622", "selectBg": "#25332E", "selectHover": "#2B3D36", "border": "rgba(126, 169, 146, 0.26)", "outlineBorder": "rgba(126, 169, 146, 0.42)", "accent": "#466D5B", "accentHover": "#537F6B", "accentText": "#F2F7F4", "accentBright": "#7EA992", "whiteBtnBg": "#B8C5BD", "whiteBtnText": "#111715", "textPrimary": "#D8DFD9", "textSecondary": "#A2B1A9", "textMuted": "#8A9D93", "switchTrackOff": "#34433D", "switchKnob": "#D8DFD9", "switchKnobOn": "#E4EBE6", "danger": "#A6636B", "dangerBg": "#25181A", "dangerBorder": "#6E3F45", "dangerText": "#D8A8AE", "warn": "#A89A68", "warnBg": "#232117", "warnBorder": "#5F573B", "warnText": "#D8D6C8", "okBg": "#192923", "okBorder": "#456958", "okText": "#C8D6CE", "posCardBg": "#141D1A", "posCardHover": "#1F2B27", "posCardActive": "#25332E", "posThumbBg": "#202E29", "posThumbActiveBg": "#2B3D36", "fontFamily": "\"Pretendard\", -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Noto Sans KR\", system-ui, \"Segoe UI\", sans-serif"}, "pvBg": "#E6E0D4", "pvBorder": "rgba(148,169,154,0.52)", "pvHeaderBg": "linear-gradient(135deg,#3a4a40 0%,#303A34 65%,#445649 100%)", "pvName": "#F4EFE6", "pvText": "#28231A", "pvQ2Bg": "rgba(52,87,67,0.11)", "pvQ2Border": "#345743", "pvQ2Text": "#1E3327", "pvQ1Border": "rgba(128,113,86,0.42)", "pvQ1Text": "#5A5243", "pvSampleName": "정원의 기록관"};
-  const VERSION = "2.0.1";
+  const VERSION = "2.1.0";
   const MENU_ID = PRESET.menuId;
   const BTN_HAMBURGER_ID = `${MENU_ID}-bm-hamburger`;
   const BTN_CHAT_ID = `${MENU_ID}-bm-chat`;
@@ -54,6 +54,7 @@
   const PARA_GAPS = ['compact', 'normal', 'wide'];
   const MEASURES = ['narrow', 'normal', 'wide'];
   const CHAT_WIDTHS = ['compact', 'medium', 'wide'];
+  const SIDEBAR_LAYOUTS = ['default', 'grid2', 'wide'];
   const TEXT_ALIGNS = ['left', 'justify'];
   const DIALOGUE_STYLES = ['card', 'bar', 'pill', 'inline'];
   const ORNAMENT_INTENSITIES = ['subtle', 'normal', 'strong'];
@@ -190,7 +191,9 @@
   const LITE_EFFECTS_CSS = ".study-card,.text-scroll-area mark[risu-mark=\"quote2\"],.bs-nav-bar,[x-bs-nav-owner],[x-bs-float-nav],[x-bs-pr-nav=\"1\"],[x-bs-fold-banner],[x-bs-bm-pop],:is(.fixed.z-50.bg-darkbg.border-darkborderc.p-4.items-start,.right-2.bottom-16.p-5.bg-darkbg.flex-col.gap-3.rounded-md,[data-slot=\"dropdown-menu-content\"]),:is([data-dialog-content],[data-alert-dialog-content],.bg-darkbg.p-4.break-any.rounded-md),[data-sonner-toaster] [data-sonner-toast][data-styled=\"true\"]{box-shadow:none!important}.rs-sidebar div[class~=\"left-[-4px]\"][class~=\"h-[20px]!\"],.bs-nav-btn,[x-bs-action],[x-bs-float-nav] button,[x-bs-pr-nav=\"1\"]>button,[x-bs-fold-banner] [x-bs-fold-act]{animation:none!important;transition:none!important}";
   const LITE_HEADER_CSS = ".image-header{height:300px!important;min-height:220px!important;max-height:340px!important}.fade-overlay{height:105px!important}@media (max-width:699px){.image-header{height:210px!important;min-height:170px!important;max-height:240px!important}.fade-overlay{height:84px!important}}";
   const LITE_FONT_CSS = ":root{--font-main:\"AppleMyungjo\",\"Apple 명조\",\"HCR Batang\",\"Batang\",\"바탕\",\"Noto Serif CJK KR\",\"Noto Serif KR\",\"NanumMyeongjo\",serif;--font-heading:\"AppleMyungjo\",\"Apple 명조\",\"HCR Batang\",\"Batang\",\"바탕\",\"Noto Serif CJK KR\",\"Noto Serif KR\",\"NanumMyeongjo\",serif;--font-ui:-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",system-ui,\"Segoe UI\",Roboto,sans-serif}";
-  const BUNDLED_HTML = "<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v2.0.1 by MiroseV — BEGIN -->\n<div class=\"briar-study vertical-mode {{#if {{equal::{{role}}::char}} }}role-char{{/if}}{{#if {{not_equal::{{role}}::char}} }}role-user{{/if}}\">\n  <div class=\"briar-ornaments\" aria-hidden=\"true\">\n    <div class=\"leaflet b1\"></div><div class=\"leaflet b2\"></div>\n    <div class=\"briar-seal-bl\"></div><div class=\"briar-vine-br\"></div>\n  </div>\n  <div class=\"rose-corner\" aria-hidden=\"true\"></div>\n  <div class=\"study-card\">\n    <div class=\"image-header\">\n      <div class=\"full-image-frame\"><risuicon></risuicon></div>\n      <div class=\"fade-overlay\"></div>\n      <div class=\"floating-name\">\n        <div class=\"profile-name\">{{#if {{equal::{{role}}::char}} }}{{char}}{{/if}}{{#if {{not_equal::{{role}}::char}} }}{{user}}{{/if}}</div>\n        <div class=\"deco-line\"></div>\n      </div>\n    </div>\n    <div class=\"content-body\">\n      <div class=\"footer-trim\" aria-hidden=\"true\">\n        <div class=\"trim-stripe stripe-a\"></div><div class=\"trim-stripe stripe-b\"></div><div class=\"trim-stripe stripe-c\"></div>\n      </div>\n      <div class=\"text-scroll-area\"><risutextbox></risutextbox></div>\n      <div class=\"control-bar\">\n        <div class=\"info-group\"><risugeninfo></risugeninfo></div>\n        <div class=\"button-group\"><risubuttons></risubuttons></div>\n      </div>\n    </div>\n  </div>\n</div>\n<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v2.0.1 by MiroseV — END -->\n";
+  const WIDE_SIDEBAR_CSS = ":root{--sidebar-desktop-width:15rem;--sidebar-mobile-width:8.3rem;--folder-desktop-width:14rem;--folder-mobile-width:7.8rem;--bs-sb-cols-desktop:0.4rem max-content 0.4rem max-content 0.4rem max-content;--bs-sb-cols-mobile:0.35rem max-content 0.35rem max-content}.rs-sidebar :is(.h-4.min-h-4.w-14,.h-3.min-h-3.w-12){width:0.4rem!important;min-width:0.4rem!important;height:4.1rem!important}.rs-sidebar:not(.risu-sub-sidebar-close):has(>:is(.character-list,.grow,.flex-grow,.flex-1)){width:var(--sidebar-desktop-width)!important;min-width:var(--sidebar-desktop-width)!important;flex-shrink:0!important}.rs-sidebar>:is(.character-list,.grow,.flex-grow,.flex-1){display:grid!important;grid-template-columns:var(--bs-sb-cols-desktop)!important;grid-auto-flow:row dense!important;justify-content:center!important;align-content:start!important;align-items:center!important;row-gap:0.25rem!important;padding-block:0.45rem!important;width:100%!important}.rs-sidebar .p-1.flex.flex-col.items-center.py-1.mt-1.rounded-lg.relative{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;row-gap:0.35rem!important;padding:0.4rem 0.2rem!important;width:var(--folder-desktop-width)!important;max-width:100%!important;grid-column:1 / -1!important}.rs-sidebar .p-1.flex.flex-col.items-center.py-1.mt-1.rounded-lg.relative>.absolute.border.border-selected{left:0!important}.rs-sidebar [role=\"listitem\"].items-center{padding:0.1rem!important}.rs-sidebar>:is(.character-list,.grow,.flex-grow,.flex-1)>.flex.flex-col.items-center.gap-2.px-2{grid-column:1 / -1!important;justify-self:center!important;width:100%!important;margin-top:0.25rem!important}.rs-sidebar [role=\"listitem\"] :is(.sidebar-avatar,.avatar>img,.avatar>div){width:3.3rem!important;height:3.3rem!important;min-width:3.3rem!important;min-height:3.3rem!important;max-width:none!important}.rs-sidebar div[class~=\"left-[-4px]\"][class~=\"h-[20px]!\"]{top:-6px!important;left:-3px!important;width:24px!important;height:29px!important}div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16){z-index:30!important;width:var(--sidebar-desktop-width)!important;min-width:var(--sidebar-desktop-width)!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;padding:0.3rem!important;gap:0.2rem!important;height:auto!important}div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16)>:is(div.mt-2,hr){display:none!important}div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16)>button.ico{margin:0!important;flex-grow:0!important;width:3.3rem!important;height:3.3rem!important;min-height:3.3rem!important}@media (max-width:768px){.rs-sidebar :is(.h-4.min-h-4.w-14,.h-3.min-h-3.w-12){width:0.35rem!important;min-width:0.35rem!important;height:1rem!important}.rs-sidebar:not(.risu-sub-sidebar-close):has(>:is(.character-list,.grow,.flex-grow,.flex-1)),div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16){width:var(--sidebar-mobile-width)!important;min-width:var(--sidebar-mobile-width)!important}div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16){padding:0.3rem!important;gap:0.4rem!important}div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16)>button.ico{width:3rem!important;height:3rem!important;min-height:3rem!important}.rs-sidebar>:is(.character-list,.grow,.flex-grow,.flex-1){grid-template-columns:var(--bs-sb-cols-mobile)!important;row-gap:0.35rem!important}.rs-sidebar .p-1.flex.flex-col.items-center.py-1.mt-1.rounded-lg.relative{width:var(--folder-mobile-width)!important}.rs-sidebar [role=\"listitem\"] :is(.sidebar-avatar,.avatar>img,.avatar>div){width:2.9rem!important;height:2.9rem!important;min-width:2.9rem!important;min-height:2.9rem!important}.rs-sidebar div[class~=\"left-[-4px]\"][class~=\"h-[20px]!\"]{top:-5px!important;left:-3px!important;width:21px!important;height:26px!important}}";
+  const GRID2_SIDEBAR_VARS_CSS = ":root{--sidebar-desktop-width:10.6rem;--folder-desktop-width:9.8rem;--bs-sb-cols-desktop:0.4rem max-content 0.4rem max-content}";
+  const BUNDLED_HTML = "<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v2.1.0 by MiroseV — BEGIN -->\n<div class=\"briar-study vertical-mode {{#if {{equal::{{role}}::char}} }}role-char{{/if}}{{#if {{not_equal::{{role}}::char}} }}role-user{{/if}}\">\n  <div class=\"briar-ornaments\" aria-hidden=\"true\">\n    <div class=\"leaflet b1\"></div><div class=\"leaflet b2\"></div>\n    <div class=\"briar-seal-bl\"></div><div class=\"briar-vine-br\"></div>\n  </div>\n  <div class=\"rose-corner\" aria-hidden=\"true\"></div>\n  <div class=\"study-card\">\n    <div class=\"image-header\">\n      <div class=\"full-image-frame\"><risuicon></risuicon></div>\n      <div class=\"fade-overlay\"></div>\n      <div class=\"floating-name\">\n        <div class=\"profile-name\">{{#if {{equal::{{role}}::char}} }}{{char}}{{/if}}{{#if {{not_equal::{{role}}::char}} }}{{user}}{{/if}}</div>\n        <div class=\"deco-line\"></div>\n      </div>\n    </div>\n    <div class=\"content-body\">\n      <div class=\"footer-trim\" aria-hidden=\"true\">\n        <div class=\"trim-stripe stripe-a\"></div><div class=\"trim-stripe stripe-b\"></div><div class=\"trim-stripe stripe-c\"></div>\n      </div>\n      <div class=\"text-scroll-area\"><risutextbox></risutextbox></div>\n      <div class=\"control-bar\">\n        <div class=\"info-group\"><risugeninfo></risugeninfo></div>\n        <div class=\"button-group\"><risubuttons></risubuttons></div>\n      </div>\n    </div>\n  </div>\n</div>\n<!-- 장미서재·백합정원(BriarStudy & LilyGarden) v2.1.0 by MiroseV — END -->\n";
   const BUNDLED_COLOR_SCHEME = {"bgcolor": "#303A34", "darkbg": "#25312B", "borderc": "#94A99A", "selected": "#35483E", "draculared": "#F0ACB0", "textcolor": "#DCE3DC", "textcolor2": "#B7C4BA", "darkBorderc": "#4E5F54", "darkbutton": "#36423B", "primary": "#345743", "type": "dark"};
   const MENU_ICON_DATA_URI = "data:image/png;base64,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";
   const BRAND_LOGO_DATA_URI = "data:image/webp;base64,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";
@@ -232,6 +235,7 @@
     paraGap: PARA_GAPS.includes(c.paraGap) ? c.paraGap : 'normal',
     measure: MEASURES.includes(c.measure) ? c.measure : 'normal',
     chatWidth: CHAT_WIDTHS.includes(c.chatWidth) ? c.chatWidth : 'compact',
+    sidebarLayout: SIDEBAR_LAYOUTS.includes(c.sidebarLayout) ? c.sidebarLayout : 'default',
     textAlign: TEXT_ALIGNS.includes(c.textAlign) ? c.textAlign : 'justify',
     portraitMode: c.portraitMode,
     showTurns: !!c.showTurns,
@@ -261,6 +265,7 @@
     a.paraGap === b.paraGap &&
     a.measure === b.measure &&
     a.chatWidth === b.chatWidth &&
+    a.sidebarLayout === b.sidebarLayout &&
     a.textAlign === b.textAlign &&
     !!a.lite?.reduceEffects === !!b.lite?.reduceEffects &&
     !!a.lite?.compactHeader === !!b.lite?.compactHeader &&
@@ -285,6 +290,7 @@
     paraGap: 'normal',
     measure: 'normal',
     chatWidth: 'compact',
+    sidebarLayout: 'default',
     textAlign: 'justify',
     portraitMode: 'auto',
     showTurns: true,
@@ -323,6 +329,7 @@
       if (PARA_GAPS.includes(saved.paraGap)) config.paraGap = saved.paraGap;
       if (MEASURES.includes(saved.measure)) config.measure = saved.measure;
       if (CHAT_WIDTHS.includes(saved.chatWidth)) config.chatWidth = saved.chatWidth;
+      if (SIDEBAR_LAYOUTS.includes(saved.sidebarLayout)) config.sidebarLayout = saved.sidebarLayout;
       if (TEXT_ALIGNS.includes(saved.textAlign)) config.textAlign = saved.textAlign;
       if (PORTRAIT_MODES.includes(saved.portraitMode)) config.portraitMode = saved.portraitMode;
       if (typeof saved.showTurns === 'boolean') config.showTurns = saved.showTurns;
@@ -563,6 +570,10 @@
       else if (cfg.ornamentIntensity === 'strong') customVars.push('--bs-orn-opacity:1;--bs-orn-scale:1.16');
     }
     if (customVars.length) parts.push(`:root{${customVars.join(';')}}`);
+    if (cfg.sidebarLayout === 'wide' || cfg.sidebarLayout === 'grid2') {
+      parts.push(WIDE_SIDEBAR_CSS);
+      if (cfg.sidebarLayout === 'grid2') parts.push(GRID2_SIDEBAR_VARS_CSS);
+    }
     if (cfg.lite?.reduceEffects) parts.push(LITE_EFFECTS_CSS);
     if (cfg.lite?.compactHeader) parts.push(LITE_HEADER_CSS);
     if (useSystemFont) parts.push(LITE_FONT_CSS);
@@ -3236,6 +3247,7 @@
   const LABEL_PARAGAP = { compact: '좁게', normal: '보통 (기본)', wide: '넓게' };
   const LABEL_MEASURE = { narrow: '좁게 (집중 독서)', normal: '보통 (기본)', wide: '넓게 (시원하게)' };
   const LABEL_CHATWIDTH = { compact: '현재 너비 (좁게 · 기본)', medium: '중간 너비 (기본보다 약간 좁게)', wide: '넓은 너비 (기본 너비에 근접)' };
+  const LABEL_SIDEBAR = { default: '기본 1열 (슬림 · 기본)', grid2: '다단 2열 (PC 2열 · 모바일 2열)', wide: '다단 3열 확장 (PC 3열 · 모바일 2열)' };
   const LABEL_TEXTALIGN = { left: '왼쪽 정렬', justify: '양쪽 정렬 (기본)' };
   const LABEL_PORTRAIT = { auto: '자동 인식', full: '풀와이드', portrait: '초상화 액자', split: '스플릿', none: '숨기기' };
   const LABEL_NAVMODE = { floating: '상시 플로팅 (권장)', card: '카드 상·하단 바', off: '사용 안 함' };
@@ -3278,6 +3290,7 @@
     ['문단 정렬', (c) => c.textAlign],
     ['프로필 자동 액자', (c) => c.portraitMode],
     ['대화창 너비', (c) => c.chatWidth],
+    ['캐릭터 사이드바 배치', (c) => c.sidebarLayout],
     ['턴 표기 · 책갈피', (c) => !!c.showTurns],
     ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
     ['그림자·애니 경량화', (c) => !!c.lite?.reduceEffects],
@@ -3903,6 +3916,19 @@
                     </select>
                   </div>
                 </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">캐릭터 사이드바 배치</span>
+                    <span class="bs-sp-row-desc">좌측 캐릭터·폴더 사이드바 폭을 넓혀 여러 줄 격자로 한눈에 배치합니다. (RisuAI · PocketRisu 공통, 열린 폴더 가로 정렬·드래그 이동·밀랍 인장 호환)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-sidebar" class="bs-sp-select" aria-label="캐릭터 사이드바 배치">
+                      <option value="default">기본 1열 (슬림 · 기본)</option>
+                      <option value="grid2">다단 2열 (PC 2열 · 모바일 2열)</option>
+                      <option value="wide">다단 3열 확장 (PC 3열 · 모바일 2열)</option>
+                    </select>
+                  </div>
+                </div>
                 </div>
               </section>
 
@@ -4391,7 +4417,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.0.1 (최신) — 대화창 너비 3단계 조절 추가</strong>
+                  <strong>v2.1.0 (최신) — 다단 확장 캐릭터 사이드바 옵션 추가</strong>
+                  장미서재·백합정원 공통으로 좌측 캐릭터·폴더 사이드바를 넓혀 한눈에 보는 [캐릭터 사이드바 배치] 옵션(기본 1열 · 다단 2열 · PC 3열/모바일 2열 다단 확장)을 추가했습니다. Zero-Lag O(1) <code>.rs-sidebar</code> 스코핑으로 상태창·햄버거 플러그인 아이콘 충돌 없이 열린 폴더 가로 정렬·드래그 이동·밀랍 인장을 완벽히 호환합니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.0.1 — 대화창 너비 3단계 조절 추가</strong>
                   장미서재·백합정원 공통으로 채팅 카드와 하단 입력창의 전체 가로 폭을 3단계(현재 너비 840px · 중간 너비 87% · RisuAI/PocketRisu 기본 너비에 근접한 95%)로 조절하는 [대화창 너비] 설정을 추가하고 상단 실시간 미리보기에 반영했습니다.
                 </li>
                 <li class="bs-changelog-item">
@@ -4548,7 +4578,8 @@
         const fontLabel = draft.lite.systemFont
           ? '시스템 기본 폰트'
           : `${getFontLabel(draft.bodyFont)} / 제목: ${getFontLabel(draft.headingFont)} / UI: ${getFontLabel(draft.uiFont)}`;
-        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_CHATWIDTH[draft.chatWidth]} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
+        const sbNote = draft.sidebarLayout === 'wide' ? ' · 사이드바 3열 확장' : draft.sidebarLayout === 'grid2' ? ' · 사이드바 2열 확장' : '';
+        cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_CHATWIDTH[draft.chatWidth]}${sbNote} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
       }
     };
 
@@ -4614,6 +4645,7 @@
       if (cfg.paraGap !== 'normal') mods.push(`문단:${LABEL_PARAGAP[cfg.paraGap]}`);
       if (cfg.measure !== 'normal') mods.push(`가로폭:${LABEL_MEASURE[cfg.measure]}`);
       if (cfg.chatWidth !== 'compact') mods.push(`대화창:${LABEL_CHATWIDTH[cfg.chatWidth]}`);
+      if (cfg.sidebarLayout !== 'default') mods.push(`사이드바:${LABEL_SIDEBAR[cfg.sidebarLayout]}`);
       mods.push(cfg.textAlign === 'left' ? '왼쪽 정렬' : '양쪽 정렬');
       mods.push(cfg.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기');
       if (cfg.lite?.reduceEffects) mods.push('Lite 그림자·애니 생략');
@@ -4641,6 +4673,7 @@
         ['문단 정렬', LABEL_TEXTALIGN[config.textAlign], LABEL_TEXTALIGN[draft.textAlign]],
         ['프로필 자동 액자', LABEL_PORTRAIT[config.portraitMode], LABEL_PORTRAIT[draft.portraitMode]],
         ['대화창 너비', LABEL_CHATWIDTH[config.chatWidth], LABEL_CHATWIDTH[draft.chatWidth]],
+        ['캐릭터 사이드바 배치', LABEL_SIDEBAR[config.sidebarLayout], LABEL_SIDEBAR[draft.sidebarLayout]],
         ['턴 표기 · 3색 책갈피', config.showTurns ? '켜짐' : '꺼짐', draft.showTurns ? '켜짐' : '꺼짐'],
         ['삽화 뒤 대사 보정', config.fixDivMarkdown ? '켜짐' : '꺼짐', draft.fixDivMarkdown ? '켜짐' : '꺼짐'],
         ['Lite 그림자·애니 경량화', config.lite.reduceEffects ? '켜짐' : '꺼짐', draft.lite.reduceEffects ? '켜짐' : '꺼짐'],
@@ -4952,6 +4985,7 @@
       if ($('bs-sel-textalign')) $('bs-sel-textalign').value = draft.textAlign;
       if ($('bs-sel-portrait')) $('bs-sel-portrait').value = draft.portraitMode;
       if ($('bs-sel-chatwidth')) $('bs-sel-chatwidth').value = draft.chatWidth;
+      if ($('bs-sel-sidebar')) $('bs-sel-sidebar').value = draft.sidebarLayout;
       if ($('bs-sel-navmode')) $('bs-sel-navmode').value = draft.navMode;
       document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-bs-floatpos') === draft.floatPos);
@@ -5133,6 +5167,7 @@
     };
     $('bs-sel-portrait').onchange = (e) => { userTouchedUi = true; draft.portraitMode = e.target.value; syncDraftUI(); };
     $('bs-sel-chatwidth').onchange = (e) => { userTouchedUi = true; draft.chatWidth = e.target.value; syncDraftUI(); };
+    $('bs-sel-sidebar').onchange = (e) => { userTouchedUi = true; draft.sidebarLayout = e.target.value; syncDraftUI(); };
     $('bs-sel-navmode').onchange = (e) => { userTouchedUi = true; draft.navMode = e.target.value; syncDraftUI(); };
     document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
       b.onclick = () => { userTouchedUi = true; draft.floatPos = b.getAttribute('data-bs-floatpos'); syncDraftUI(); };
