@@ -4417,7 +4417,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.1.0 (최신) — 다단 확장 캐릭터 사이드바 옵션 추가</strong>
+                  <strong>v2.1.1 (최신) — 빈 채팅 폴더 첫 채팅 드롭 불가 버그 수정</strong>
+                  장미서재·백합정원 공통으로 채팅 목록 사이드바(<code>.setting-area</code>)의 빈 폴더에 첫 번째 채팅을 드래그 앤 드롭할 수 없던 CSS 간섭(<code>padding:0</code> · <code>overflow:clip</code> · <code>.no-sort</code> 포인터 차단)을 Zero-Lag 순수 CSS로 수정했습니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.1.0 — 다단 확장 캐릭터 사이드바 옵션 추가</strong>
                   장미서재·백합정원 공통으로 좌측 캐릭터·폴더 사이드바를 넓혀 한눈에 보는 [캐릭터 사이드바 배치] 옵션(기본 1열 · 다단 2열 · PC 3열/모바일 2열 다단 확장)을 추가했습니다. Zero-Lag O(1) <code>.rs-sidebar</code> 스코핑으로 상태창·햄버거 플러그인 아이콘 충돌 없이 열린 폴더 가로 정렬·드래그 이동·밀랍 인장을 완벽히 호환합니다.
                 </li>
                 <li class="bs-changelog-item">

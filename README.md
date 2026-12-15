@@ -1,12 +1,12 @@
 <h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
 
 <p align="center">
-  <b>v2.1.0</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
+  <b>v2.1.1</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
 </p>
 
 <p align="center">
   <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-v2.1.0-345743?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-v2.1.1-345743?style=flat-square" />
   <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GNU_AGPL--3.0-2b3d33?style=flat-square" /></a>
 </p>
@@ -50,6 +50,8 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 
 ## 핵심 기능 및 Zero-Lag 설계
 
+- **빈 채팅 폴더 드래그 앤 드롭 호환 수정 (`v2.1.1`)**:
+  - 채팅 목록 사이드바(`.setting-area`)의 빈 채팅 폴더에 첫 번째 채팅을 드래그 앤 드롭할 수 없던 CSS 간섭(`.no-sort` 포인터 차단 및 `padding: 0`/`overflow: clip`)을 Zero-Lag 순수 CSS로 해결했습니다.
 - **다단 확장 캐릭터 사이드바 옵션 (`v2.1.0`)**:
   - `테마 설정 → 외형 · 장식 · 대사 스타일 → 캐릭터 사이드바 배치`에서 좌측 캐릭터·폴더 목록을 **기본 1열(슬림 · 기본)** · **다단 2열(PC 2열 · 모바일 2열)** · **다단 3열 확장(PC 3열 · 모바일 2열)** 3단계로 선택할 수 있습니다.
   - Zero-Lag O(1) `.rs-sidebar` 스코핑 및 조건부 적재(기본 1열 선택 시 추가 CSS 0 byte, 런타임 IPC +0)로 채팅 상태창·햄버거 플러그인 아이콘 충돌 없이 열린 폴더 가로 정렬, 드래그 순서 변경, 책등 아바타·밀랍 인장을 완벽히 호환합니다.
@@ -83,9 +85,9 @@ python build.py
 
 빌드 산출물:
 - `dist/briarstudy.js`, `dist/lilygarden.js` (네이티브 자동 업데이트용 고정 경로)
-- `dist/BriarStudy_v2.1.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/LilyGarden_v2.1.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/BriarStudy_v2.1.0_for_RisuAI.zip`, `dist/LilyGarden_v2.1.0_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
+- `dist/BriarStudy_v2.1.1_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/LilyGarden_v2.1.1_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/BriarStudy_v2.1.1_for_RisuAI.zip`, `dist/LilyGarden_v2.1.1_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
 - `dist/SHA256SUMS.txt` (SHA-256 무결성 체크섬)
 
 ---
