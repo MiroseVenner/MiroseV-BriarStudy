@@ -25,7 +25,7 @@ from ornaments_svg import (  # noqa: E402
     get_lily_svgs,
 )
 
-VERSION = "2.1.1"
+VERSION = "2.2.0"
 VERSION_US = VERSION.replace(".", "_")
 
 FONT_IMPORT = '@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css");'
@@ -82,6 +82,12 @@ WIDE_SIDEBAR_CSS = (
 )
 GRID2_SIDEBAR_VARS_CSS = (
     ":root{--sidebar-desktop-width:10.6rem;--folder-desktop-width:9.8rem;--bs-sb-cols-desktop:0.4rem max-content 0.4rem max-content}"
+)
+CONTROL_BAR_TOP_CSS = (
+    ".content-body{display:flex;flex-direction:column;padding-top:14px;padding-bottom:28px}"
+    ".content-body>.text-scroll-area{min-width:0}"
+    ".content-body>.control-bar{order:-1;margin-top:0;margin-bottom:18px;padding:8px 10px;border-top:0;border-bottom:1px solid var(--bs-ctrl-border)}"
+    "@media (max-width:699px){.content-body{padding-top:12px;padding-bottom:22px}.content-body>.control-bar{margin-bottom:14px;padding:8px}}"
 )
 
 
@@ -511,6 +517,7 @@ def build():
                 "__LITE_FONT_CSS__": json.dumps(LITE_FONT_CSS, ensure_ascii=False),
                 "__WIDE_SIDEBAR_CSS__": json.dumps(WIDE_SIDEBAR_CSS, ensure_ascii=False),
                 "__GRID2_SIDEBAR_VARS_CSS__": json.dumps(GRID2_SIDEBAR_VARS_CSS, ensure_ascii=False),
+                "__CONTROL_BAR_TOP_CSS__": json.dumps(CONTROL_BAR_TOP_CSS, ensure_ascii=False),
                 "__BUNDLED_HTML__": json.dumps(html_tpl, ensure_ascii=False),
                 "__BUNDLED_COLOR_SCHEME__": json.dumps(th["cs"], ensure_ascii=False),
                 "__MENU_ICON_DATA_URI__": json.dumps(th["icon_uri"], ensure_ascii=False),
