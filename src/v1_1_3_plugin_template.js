@@ -56,6 +56,7 @@
   const CHAT_WIDTHS = ['compact', 'medium', 'wide'];
   const SIDEBAR_LAYOUTS = ['default', 'grid2', 'wide'];
   const CONTROL_BAR_POSITIONS = ['bottom', 'top'];
+  const CONTROL_BAR_STYLES = ['ribbon', 'minimal'];
   const TEXT_ALIGNS = ['left', 'justify'];
   const DIALOGUE_STYLES = ['card', 'bar', 'pill', 'inline'];
   const ORNAMENT_INTENSITIES = ['subtle', 'normal', 'strong'];
@@ -195,6 +196,9 @@
   const WIDE_SIDEBAR_CSS = __WIDE_SIDEBAR_CSS__;
   const GRID2_SIDEBAR_VARS_CSS = __GRID2_SIDEBAR_VARS_CSS__;
   const CONTROL_BAR_TOP_CSS = __CONTROL_BAR_TOP_CSS__;
+  const CONTROL_BAR_MINIMAL_CSS = __CONTROL_BAR_MINIMAL_CSS__;
+  const CONTROL_BAR_TOP_MINIMAL_CSS = __CONTROL_BAR_TOP_MINIMAL_CSS__;
+  const CONTROL_BAR_AUTODIM_CSS = __CONTROL_BAR_AUTODIM_CSS__;
   const BUNDLED_HTML = __BUNDLED_HTML__;
   const BUNDLED_COLOR_SCHEME = __BUNDLED_COLOR_SCHEME__;
   const MENU_ICON_DATA_URI = __MENU_ICON_DATA_URI__;
@@ -239,6 +243,8 @@
     chatWidth: CHAT_WIDTHS.includes(c.chatWidth) ? c.chatWidth : 'compact',
     sidebarLayout: SIDEBAR_LAYOUTS.includes(c.sidebarLayout) ? c.sidebarLayout : 'default',
     controlBarPos: CONTROL_BAR_POSITIONS.includes(c.controlBarPos) ? c.controlBarPos : 'bottom',
+    controlBarStyle: CONTROL_BAR_STYLES.includes(c.controlBarStyle) ? c.controlBarStyle : 'ribbon',
+    controlBarAutoDim: !!c.controlBarAutoDim,
     textAlign: TEXT_ALIGNS.includes(c.textAlign) ? c.textAlign : 'justify',
     portraitMode: c.portraitMode,
     showTurns: !!c.showTurns,
@@ -270,6 +276,8 @@
     a.chatWidth === b.chatWidth &&
     a.sidebarLayout === b.sidebarLayout &&
     a.controlBarPos === b.controlBarPos &&
+    a.controlBarStyle === b.controlBarStyle &&
+    !!a.controlBarAutoDim === !!b.controlBarAutoDim &&
     a.textAlign === b.textAlign &&
     !!a.lite?.reduceEffects === !!b.lite?.reduceEffects &&
     !!a.lite?.compactHeader === !!b.lite?.compactHeader &&
@@ -296,6 +304,8 @@
     chatWidth: 'compact',
     sidebarLayout: 'default',
     controlBarPos: 'bottom',
+    controlBarStyle: 'ribbon',
+    controlBarAutoDim: false,
     textAlign: 'justify',
     portraitMode: 'auto',
     showTurns: true,
@@ -336,6 +346,8 @@
       if (CHAT_WIDTHS.includes(saved.chatWidth)) config.chatWidth = saved.chatWidth;
       if (SIDEBAR_LAYOUTS.includes(saved.sidebarLayout)) config.sidebarLayout = saved.sidebarLayout;
       if (CONTROL_BAR_POSITIONS.includes(saved.controlBarPos)) config.controlBarPos = saved.controlBarPos;
+      if (CONTROL_BAR_STYLES.includes(saved.controlBarStyle)) config.controlBarStyle = saved.controlBarStyle;
+      if (typeof saved.controlBarAutoDim === 'boolean') config.controlBarAutoDim = saved.controlBarAutoDim;
       if (TEXT_ALIGNS.includes(saved.textAlign)) config.textAlign = saved.textAlign;
       if (PORTRAIT_MODES.includes(saved.portraitMode)) config.portraitMode = saved.portraitMode;
       if (typeof saved.showTurns === 'boolean') config.showTurns = saved.showTurns;
@@ -581,6 +593,11 @@
       if (cfg.sidebarLayout === 'grid2') parts.push(GRID2_SIDEBAR_VARS_CSS);
     }
     if (cfg.controlBarPos === 'top') parts.push(CONTROL_BAR_TOP_CSS);
+    if (cfg.controlBarStyle === 'minimal') {
+      parts.push(CONTROL_BAR_MINIMAL_CSS);
+      if (cfg.controlBarPos === 'top') parts.push(CONTROL_BAR_TOP_MINIMAL_CSS);
+    }
+    if (cfg.controlBarAutoDim) parts.push(CONTROL_BAR_AUTODIM_CSS);
     if (cfg.lite?.reduceEffects) parts.push(LITE_EFFECTS_CSS);
     if (cfg.lite?.compactHeader) parts.push(LITE_HEADER_CSS);
     if (useSystemFont) parts.push(LITE_FONT_CSS);
@@ -3256,6 +3273,7 @@
   const LABEL_CHATWIDTH = { compact: '현재 너비 (좁게 · 기본)', medium: '중간 너비 (기본보다 약간 좁게)', wide: '넓은 너비 (기본 너비에 근접)' };
   const LABEL_SIDEBAR = { default: '기본 1열 (슬림 · 기본)', grid2: '다단 2열 (PC 2열 · 모바일 2열)', wide: '다단 3열 확장 (PC 3열 · 모바일 2열)' };
   const LABEL_CTRLPOS = { bottom: '텍스트 하단 (기본)', top: '텍스트 상단 (본문 위)' };
+  const LABEL_CTRLSTYLE = { ribbon: '서재/편지지 리본 띠형 (기본)', minimal: '미니멀 투명 플랫형' };
   const LABEL_TEXTALIGN = { left: '왼쪽 정렬', justify: '양쪽 정렬 (기본)' };
   const LABEL_PORTRAIT = { auto: '자동 인식', full: '풀와이드', portrait: '초상화 액자', split: '스플릿', none: '숨기기' };
   const LABEL_NAVMODE = { floating: '상시 플로팅 (권장)', card: '카드 상·하단 바', off: '사용 안 함' };
@@ -3300,6 +3318,8 @@
     ['대화창 너비', (c) => c.chatWidth],
     ['캐릭터 사이드바 배치', (c) => c.sidebarLayout],
     ['메시지 버튼 위치', (c) => c.controlBarPos],
+    ['메시지 버튼 바 스타일', (c) => c.controlBarStyle],
+    ['PC 버튼 바 평소 은은하게', (c) => !!c.controlBarAutoDim],
     ['턴 표기 · 책갈피', (c) => !!c.showTurns],
     ['삽화 뒤 대사 보정', (c) => !!c.fixDivMarkdown],
     ['그림자·애니 경량화', (c) => !!c.lite?.reduceEffects],
@@ -3532,10 +3552,21 @@
     '.bs-font-dir-body{display:flex;flex-direction:column;gap:8px;margin-top:10px}' +
     '.bs-pv-main{display:flex;flex-direction:column}' +
     '.bs-pv-body{position:relative;z-index:1;width:100%;max-width:var(--pv-measure,94%);margin-inline:auto;padding:13px 16px 15px;font-size:var(--pv-fs,13.5px);font-weight:var(--pv-fw,400);line-height:var(--pv-lh,1.72);letter-spacing:var(--pv-ls,0);text-align:var(--pv-align,justify);text-align-last:start;font-family:var(--pv-font-body,inherit);word-break:var(--pv-wb,keep-all);overflow-wrap:break-word}' +
-    `.bs-pv-ctrl{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 12px 8px;padding:4px 8px;border-top:1px solid ${PRESET.pvBorder};border-radius:8px;background:rgba(128,128,128,0.08);font-family:var(--pv-font-ui,inherit);font-size:10px;color:${PRESET.pvQ1Text}}` +
+    `.bs-pv-ctrl{position:relative;z-index:1;width:calc(100% - 24px);max-width:var(--pv-measure,94%);margin:0 auto 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border:1px solid ${PRESET.pvCtrlBorder || PRESET.pvBorder};border-radius:10px;background:${PRESET.pvCtrlBg || 'rgba(128,128,128,0.08)'};font-family:var(--pv-font-ui,inherit);font-size:10px;color:${PRESET.pvQ1Text}}` +
+    `.bs-pv-ctrl::before{content:"◆";position:absolute;left:50%;top:-5px;transform:translateX(-50%);padding:0 5px;background:${PRESET.pvBg};color:${PRESET.pvCtrlAccent || PRESET.pvQ1Text};font-size:8px;line-height:1;pointer-events:none}` +
     '.bs-pv-ctrl-btns{display:inline-flex;align-items:center;gap:4px}' +
-    `.bs-pv-ctrl-btns>span{width:16px;height:16px;border-radius:50%;border:1px solid ${PRESET.pvBorder};display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:${PRESET.pvText};opacity:.85}` +
-    `.bs-pv-card[data-ctrl-pos="top"] .bs-pv-ctrl{order:-1;margin:8px 12px 0;border-top:0;border-bottom:1px solid ${PRESET.pvBorder}}` +
+    `.bs-pv-pill{padding:1px 6px;border-radius:999px;border:1px solid ${PRESET.pvCtrlBorder || PRESET.pvBorder};background:${PRESET.pvCbtnBg || 'transparent'};font-size:9px;font-weight:700;color:${PRESET.pvQ1Text}}` +
+    `.bs-pv-ctrl-btns>span:not(.bs-pv-pill){width:17px;height:17px;border-radius:50%;border:1px solid ${PRESET.pvCbtnBorder || PRESET.pvBorder};background:${PRESET.pvCbtnBg || 'transparent'};display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:${PRESET.pvText}}` +
+    `.bs-pv-card[data-ctrl-pos="top"] .bs-pv-ctrl{order:-1;margin:9px auto 0}` +
+    '.bs-pv-card[data-ctrl-pos="top"] .bs-pv-ctrl::before{top:auto;bottom:-5px}' +
+    `.bs-pv-card[data-ctrl-style="minimal"] .bs-pv-ctrl{background:transparent;border:0;border-top:1px solid ${PRESET.pvCtrlBorder || PRESET.pvBorder};border-radius:0;padding:6px 2px 2px}` +
+    `.bs-pv-card[data-ctrl-style="minimal"][data-ctrl-pos="top"] .bs-pv-ctrl{border-top:0;border-bottom:1px solid ${PRESET.pvCtrlBorder || PRESET.pvBorder};padding:2px 2px 6px}` +
+    '.bs-pv-card[data-ctrl-style="minimal"] .bs-pv-ctrl::before{display:none}' +
+    '.bs-pv-card[data-ctrl-dim="1"] .bs-pv-ctrl{opacity:0.56}' +
+    '.bs-pv-card[data-ctrl-dim="1"]:hover .bs-pv-ctrl{opacity:1}' +
+    `.bs-pv-hr{position:relative;height:1px;margin:8px auto;width:72%;background:linear-gradient(90deg,transparent,${PRESET.pvBorder} 20%,${PRESET.pvBorder} 80%,transparent)}` +
+    `.bs-pv-hr::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 7px;background:${PRESET.pvBg};color:${PRESET.pvCtrlAccent || PRESET.pvQ1Text};font-size:9px;line-height:1}` +
+    `.bs-pv-bq{margin:6px 0 0;padding:5px 10px;border-left:2.5px solid ${PRESET.pvBqBorder || PRESET.pvQ2Border};border-radius:0 7px 7px 0;background:${PRESET.pvBqBg || 'rgba(128,128,128,0.08)'};color:${PRESET.pvQ1Text};font-size:0.9em;text-align:start}` +
     '.bs-pv-body p{margin:0 0 var(--pv-pgap,10px)}.bs-pv-body p:last-child{margin-bottom:0}' +
     `.bs-pv-q2{display:block;width:fit-content;max-width:100%;padding:7px 11px;border-radius:4px 10px 10px 4px;background:${PRESET.pvQ2Bg};border:1px solid ${PRESET.pvBorder};border-left:3px solid ${PRESET.pvQ2Border};color:${PRESET.pvQ2Text};font-weight:700;text-align:start}` +
     `.bs-pv-card[data-dialogue="bar"] .bs-pv-q2{background:transparent;border:0;border-left:3px solid ${PRESET.pvQ2Border};border-radius:0;padding:2px 0 2px 11px}` +
@@ -3616,7 +3647,7 @@
 
   const buildPreviewCardHtml = (idPrefix) => `
     <div class="bs-pv-wrap">
-      <div class="bs-pv-card" id="${idPrefix}-card" data-orn="svg" data-wb="keep-all" data-dialogue="card" data-portrait="auto" data-ctrl-pos="bottom" data-lite-fx="0" data-lite-hdr="0" data-turns="1">
+      <div class="bs-pv-card" id="${idPrefix}-card" data-orn="svg" data-wb="keep-all" data-dialogue="card" data-portrait="auto" data-ctrl-pos="bottom" data-ctrl-style="ribbon" data-ctrl-dim="0" data-lite-fx="0" data-lite-hdr="0" data-turns="1">
         <span class="bs-pv-orn bs-pv-orn-tr" aria-hidden="true"></span>
         <span class="bs-pv-orn bs-pv-orn-bl" aria-hidden="true"></span>
         <span class="bs-pv-orn bs-pv-orn-br" aria-hidden="true"></span>
@@ -3629,13 +3660,14 @@
         <div class="bs-pv-main">
           <div class="bs-pv-body">
             <p>오래된 창가 너머로 잔잔한 빗소리가 번져 들었다. 문장을 천천히 따라 읽다 보면 서체와 크기, 행간·자간, 어절 끊기의 차이를 한눈에 느낄 수 있다.</p>
-            <p>등불 아래 펼쳐진 원고 위로 문단 간격과 가로 폭, 정렬이 차분하게 자리를 잡았다.</p>
             <p><span class="bs-pv-q2">“선택하신 대사 스타일과 조판이 실제 채팅 카드에 이렇게 반영됩니다.”</span></p>
             <p><span class="bs-pv-q1">‘마음에 드는 조합을 고른 뒤 하단 [변경 적용]을 눌러 보세요.’</span></p>
+            <div class="bs-pv-hr" aria-hidden="true"></div>
+            <div class="bs-pv-bq">서재의 기록 — 마크다운 인용문과 구분선도 테마 톤에 맞춰 정돈됩니다.</div>
           </div>
           <div class="bs-pv-ctrl" aria-hidden="true">
             <span class="bs-pv-ctrl-info">1.4s · 420t</span>
-            <span class="bs-pv-ctrl-btns"><span>✎</span><span>↻</span><span>⧉</span><span>⋯</span></span>
+            <span class="bs-pv-ctrl-btns"><span class="bs-pv-pill">1/3</span><span>✎</span><span>↻</span><span>⧉</span><span>⋯</span></span>
           </div>
         </div>
       </div>
@@ -3959,6 +3991,27 @@
                       <option value="bottom">텍스트 하단 (기본)</option>
                       <option value="top">텍스트 상단 (본문 위)</option>
                     </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">메시지 버튼 바 스타일</span>
+                    <span class="bs-sp-row-desc">상·하단 버튼 바를 테마 전용 리본 띠형으로 꾸밀지, 배경 없는 미니멀 플랫형으로 가볍게 둘지 고릅니다. (본문 폭 자동 정렬)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    <select id="bs-sel-ctrlstyle" class="bs-sp-select" aria-label="메시지 버튼 바 스타일">
+                      <option value="ribbon">서재/편지지 리본 띠형 (기본)</option>
+                      <option value="minimal">미니멀 투명 플랫형</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bs-sp-row">
+                  <div class="bs-sp-row-text">
+                    <span class="bs-sp-row-title">PC 버튼 바 평소 은은하게</span>
+                    <span class="bs-sp-row-desc">PC에서 평소 버튼 바를 은은하게 낮춰 독서 몰입감을 높이고, 카드나 버튼에 마우스를 올리면 선명하게 표시합니다. (모바일은 항상 선명)</span>
+                  </div>
+                  <div class="bs-sp-row-ctrl">
+                    ${spSwitchHtml('bs-ctrl-autodim', draft.controlBarAutoDim, 'PC 버튼 바 평소 은은하게')}
                   </div>
                 </div>
                 </div>
@@ -4341,6 +4394,23 @@
               </section>
 
               <section class="bs-sp-section">
+                <h2 class="bs-sp-sec-head">설정 백업 · 이관 (JSON 내보내기 / 불러오기)</h2>
+                <div class="bs-sp-inset">
+                  <div class="bs-sp-row">
+                    <div class="bs-sp-row-text">
+                      <span class="bs-sp-row-title">PC ↔ 모바일 맞춤 설정 간편 이관</span>
+                      <span class="bs-sp-row-desc">서체·조판·너비·사이드바·버튼 위치 설정을 JSON으로 복사해 다른 기기나 형제 테마에 바로 불러옵니다. (불러오기 후 하단 [변경 적용]으로 확정, DB/IPC 0회)</span>
+                    </div>
+                    <div class="bs-sp-row-ctrl">
+                      <button type="button" class="bs-sp-outline-btn" id="bs-cfg-export">현재 설정 JSON 복사</button>
+                      <button type="button" class="bs-sp-outline-btn" id="bs-cfg-import">JSON에서 불러오기</button>
+                    </div>
+                  </div>
+                  <textarea id="bs-cfg-json" class="bs-log-box" rows="4" spellcheck="false" style="resize:vertical;min-height:84px;" placeholder="내보낸 설정 JSON을 여기에 붙여넣은 뒤 [JSON에서 불러오기]를 누르세요."></textarea>
+                </div>
+              </section>
+
+              <section class="bs-sp-section">
                 <h2 class="bs-sp-sec-head">실행 환경 및 작업 기록</h2>
                 <div class="bs-sp-inset">
                   <div class="bs-notice-warn">공식 RisuAI와 PocketRisu만 공식 지원합니다. 그 외 비공식 RisuAI 포크는 지원하지 않습니다.</div>
@@ -4449,7 +4519,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.2.0 (최신) — 메시지 버튼 위치(텍스트 상단/하단) 설정 추가</strong>
+                  <strong>v2.3.0 (최신) — 버튼 바 전면 폴리싱 · 마크다운 4종 · 유저 카드 구분 · JSON 설정 이관</strong>
+                  장미서재(앤티크 골드·보태니컬 서피스·장미 눌림)·백합정원(크림 버튼·브론즈 헤어라인·세이지 호버) 전용 토큰으로 상·하단 버튼 바를 폴리싱하고, [리본 띠형/미니멀 플랫형] 2종 스타일·본문 폭 자동 정렬·PC 호버 은은함 토글·스와이프 알약 배지를 추가했습니다. 또한 본문 마크다운 4종(인용문·<code>✦</code> 구분선·코드·목록) O(1) 스타일링, 유저 카드 은은한 톤 구분, [적용 확인] 탭의 JSON 설정 내보내기/불러오기를 반영했습니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.2.0 — 메시지 버튼 위치(텍스트 상단/하단) 설정 추가</strong>
                   장미서재·백합정원 공통으로 수정·리롤·복사·생성 정보 버튼 바(<code>.control-bar</code>)를 기본 하단에서 텍스트 본문 상단(헤더 바로 아래)으로 올릴 수 있는 [메시지 버튼 위치] 옵션을 추가하고 상단 실시간 미리보기에 반영했습니다. Zero-Lag 순수 조건부 CSS(기본값 +0 byte, 런타임 IPC +0)로 <code>guiHTML</code> 변경 및 시뮬레이터 모달 간섭 없이 즉시 적용됩니다.
                 </li>
                 <li class="bs-changelog-item">
@@ -4597,6 +4671,8 @@
       card.dataset.dialogue = draft.dialogueStyle;
       card.dataset.portrait = uiMode === 'wizard' ? 'auto' : draft.portraitMode;
       card.dataset.ctrlPos = draft.controlBarPos;
+      card.dataset.ctrlStyle = draft.controlBarStyle;
+      card.dataset.ctrlDim = draft.controlBarAutoDim ? '1' : '0';
       card.dataset.liteFx = draft.lite.reduceEffects ? '1' : '0';
       card.dataset.liteHdr = draft.lite.compactHeader ? '1' : '0';
       card.dataset.turns = draft.showTurns ? '1' : '0';
@@ -4620,7 +4696,7 @@
           ? '시스템 기본 폰트'
           : `${getFontLabel(draft.bodyFont)} / 제목: ${getFontLabel(draft.headingFont)} / UI: ${getFontLabel(draft.uiFont)}`;
         const sbNote = draft.sidebarLayout === 'wide' ? ' · 사이드바 3열 확장' : draft.sidebarLayout === 'grid2' ? ' · 사이드바 2열 확장' : '';
-        const ctrlNote = draft.controlBarPos === 'top' ? ' · 버튼 상단' : '';
+        const ctrlNote = (draft.controlBarPos === 'top' ? ' · 버튼 상단' : '') + (draft.controlBarStyle === 'minimal' ? ' · 미니멀 바' : '');
         cap.textContent = `${LABEL_ORNAMENT[draft.ornamentStyle]} · ${LABEL_CHATWIDTH[draft.chatWidth]}${sbNote}${ctrlNote} · ${LABEL_DIALOGUE[draft.dialogueStyle]} · ${draft.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기'} · ${fontLabel}`;
       }
     };
@@ -4689,6 +4765,8 @@
       if (cfg.chatWidth !== 'compact') mods.push(`대화창:${LABEL_CHATWIDTH[cfg.chatWidth]}`);
       if (cfg.sidebarLayout !== 'default') mods.push(`사이드바:${LABEL_SIDEBAR[cfg.sidebarLayout]}`);
       if (cfg.controlBarPos === 'top') mods.push('메시지 버튼:상단');
+      if (cfg.controlBarStyle === 'minimal') mods.push('버튼 바:미니멀');
+      if (cfg.controlBarAutoDim) mods.push('버튼 바:PC 호버 은은함');
       mods.push(cfg.textAlign === 'left' ? '왼쪽 정렬' : '양쪽 정렬');
       mods.push(cfg.wordBreak === 'normal' ? '글자 단위 끊기' : '어절 단위 끊기');
       if (cfg.lite?.reduceEffects) mods.push('Lite 그림자·애니 생략');
@@ -4718,6 +4796,8 @@
         ['대화창 너비', LABEL_CHATWIDTH[config.chatWidth], LABEL_CHATWIDTH[draft.chatWidth]],
         ['캐릭터 사이드바 배치', LABEL_SIDEBAR[config.sidebarLayout], LABEL_SIDEBAR[draft.sidebarLayout]],
         ['메시지 버튼 위치', LABEL_CTRLPOS[config.controlBarPos], LABEL_CTRLPOS[draft.controlBarPos]],
+        ['메시지 버튼 바 스타일', LABEL_CTRLSTYLE[config.controlBarStyle], LABEL_CTRLSTYLE[draft.controlBarStyle]],
+        ['PC 버튼 바 평소 은은하게', config.controlBarAutoDim ? '켜짐' : '꺼짐', draft.controlBarAutoDim ? '켜짐' : '꺼짐'],
         ['턴 표기 · 3색 책갈피', config.showTurns ? '켜짐' : '꺼짐', draft.showTurns ? '켜짐' : '꺼짐'],
         ['삽화 뒤 대사 보정', config.fixDivMarkdown ? '켜짐' : '꺼짐', draft.fixDivMarkdown ? '켜짐' : '꺼짐'],
         ['Lite 그림자·애니 경량화', config.lite.reduceEffects ? '켜짐' : '꺼짐', draft.lite.reduceEffects ? '켜짐' : '꺼짐'],
@@ -5031,6 +5111,8 @@
       if ($('bs-sel-chatwidth')) $('bs-sel-chatwidth').value = draft.chatWidth;
       if ($('bs-sel-sidebar')) $('bs-sel-sidebar').value = draft.sidebarLayout;
       if ($('bs-sel-ctrlpos')) $('bs-sel-ctrlpos').value = draft.controlBarPos;
+      if ($('bs-sel-ctrlstyle')) $('bs-sel-ctrlstyle').value = draft.controlBarStyle;
+      setSwitchState($('bs-ctrl-autodim'), draft.controlBarAutoDim);
       if ($('bs-sel-navmode')) $('bs-sel-navmode').value = draft.navMode;
       document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-bs-floatpos') === draft.floatPos);
@@ -5214,6 +5296,8 @@
     $('bs-sel-chatwidth').onchange = (e) => { userTouchedUi = true; draft.chatWidth = e.target.value; syncDraftUI(); };
     $('bs-sel-sidebar').onchange = (e) => { userTouchedUi = true; draft.sidebarLayout = e.target.value; syncDraftUI(); };
     $('bs-sel-ctrlpos').onchange = (e) => { userTouchedUi = true; draft.controlBarPos = e.target.value; syncDraftUI(); };
+    $('bs-sel-ctrlstyle').onchange = (e) => { userTouchedUi = true; draft.controlBarStyle = e.target.value; syncDraftUI(); };
+    $('bs-ctrl-autodim').onclick = () => { userTouchedUi = true; draft.controlBarAutoDim = !draft.controlBarAutoDim; syncDraftUI(); };
     $('bs-sel-navmode').onchange = (e) => { userTouchedUi = true; draft.navMode = e.target.value; syncDraftUI(); };
     document.querySelectorAll('[data-bs-floatpos]').forEach((b) => {
       b.onclick = () => { userTouchedUi = true; draft.floatPos = b.getAttribute('data-bs-floatpos'); syncDraftUI(); };
@@ -5241,6 +5325,56 @@
       setBanner('ok', '미적용 변경 사항을 되돌렸습니다.');
     };
     $('bs-diff-only-changed').onclick = () => { diffOnlyChanged = !diffOnlyChanged; renderDiffPanel(); };
+    if ($('bs-cfg-export')) {
+      $('bs-cfg-export').onclick = async () => {
+        const box = $('bs-cfg-json');
+        const payload = JSON.stringify({
+          schema: 'briarstudy-theme-config',
+          version: VERSION,
+          theme: PRESET.logTag,
+          config: cloneCfg(draft),
+        }, null, 2);
+        if (box) box.value = payload;
+        const ok = await copyTextReliable(payload, box);
+        setBanner(
+          ok ? 'ok' : 'warn',
+          ok
+            ? '현재 설정 JSON을 클립보드에 복사했습니다. 다른 기기의 [적용 확인 → JSON에서 불러오기]에 붙여넣으세요.'
+            : '아래 입력 칸에 설정 JSON을 생성했습니다. 길게 눌러 전체 복사해 주세요.'
+        );
+      };
+    }
+    if ($('bs-cfg-import')) {
+      $('bs-cfg-import').onclick = () => {
+        const box = $('bs-cfg-json');
+        const raw = String(box ? box.value : '').trim();
+        if (!raw) {
+          setBanner('warn', '불러올 설정 JSON을 먼저 입력 칸에 붙여넣어 주세요.');
+          return;
+        }
+        let parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          setBanner('error', '올바른 JSON 형식이 아닙니다. 중괄호({ ... }) 전체가 빠짐없이 복사되었는지 확인해 주세요.');
+          return;
+        }
+        const srcCfg = parsed && typeof parsed === 'object'
+          ? (parsed.config && typeof parsed.config === 'object' ? parsed.config : parsed)
+          : null;
+        if (!srcCfg || typeof srcCfg !== 'object' || Array.isArray(srcCfg)) {
+          setBanner('error', '설정 데이터가 포함된 JSON 객체가 아닙니다.');
+          return;
+        }
+        userTouchedUi = true;
+        draft = cloneCfg(srcCfg);
+        syncDraftUI();
+        const fromTheme = parsed && typeof parsed.theme === 'string' && parsed.theme !== PRESET.logTag
+          ? ` (${parsed.theme} 설정을 ${PRESET.logTag}에 호환 적용)`
+          : '';
+        setBanner('ok', `설정을 불러왔습니다${fromTheme}. 변경 내용을 확인한 뒤 하단 [변경 적용]을 눌러 저장해 주세요.`);
+      };
+    }
 
     $('bs-bm-search').oninput = (e) => {
       bmSearchQuery = String(e.target.value || '');

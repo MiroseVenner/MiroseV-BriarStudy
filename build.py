@@ -25,7 +25,7 @@ from ornaments_svg import (  # noqa: E402
     get_lily_svgs,
 )
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 VERSION_US = VERSION.replace(".", "_")
 
 FONT_IMPORT = '@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css");'
@@ -42,7 +42,7 @@ LITE_EFFECTS_CSS = (
     ':is(.fixed.z-50.bg-darkbg.border-darkborderc.p-4.items-start,.right-2.bottom-16.p-5.bg-darkbg.flex-col.gap-3.rounded-md,[data-slot="dropdown-menu-content"]),'
     ':is([data-dialog-content],[data-alert-dialog-content],.bg-darkbg.p-4.break-any.rounded-md),'
     '[data-sonner-toaster] [data-sonner-toast][data-styled="true"]{box-shadow:none!important}'
-    '.rs-sidebar div[class~="left-[-4px]"][class~="h-[20px]!"],.bs-nav-btn,[x-bs-action],[x-bs-float-nav] button,[x-bs-pr-nav="1"]>button,[x-bs-fold-banner] [x-bs-fold-act]{animation:none!important;transition:none!important}'
+    '.rs-sidebar div[class~="left-[-4px]"][class~="h-[20px]!"],.bs-nav-btn,[x-bs-action],[x-bs-float-nav] button,[x-bs-pr-nav="1"]>button,[x-bs-fold-banner] [x-bs-fold-act],.button-group button,.control-bar{animation:none!important;transition:none!important}'
 )
 LITE_HEADER_CSS = (
     ".image-header{height:300px!important;min-height:220px!important;max-height:340px!important}"
@@ -84,10 +84,23 @@ GRID2_SIDEBAR_VARS_CSS = (
     ":root{--sidebar-desktop-width:10.6rem;--folder-desktop-width:9.8rem;--bs-sb-cols-desktop:0.4rem max-content 0.4rem max-content}"
 )
 CONTROL_BAR_TOP_CSS = (
-    ".content-body{display:flex;flex-direction:column;padding-top:14px;padding-bottom:28px}"
+    ".content-body{display:flex;flex-direction:column;padding-top:12px;padding-bottom:28px}"
     ".content-body>.text-scroll-area{min-width:0}"
-    ".content-body>.control-bar{order:-1;margin-top:0;margin-bottom:18px;padding:8px 10px;border-top:0;border-bottom:1px solid var(--bs-ctrl-border)}"
-    "@media (max-width:699px){.content-body{padding-top:12px;padding-bottom:22px}.content-body>.control-bar{margin-bottom:14px;padding:8px}}"
+    ".content-body>.control-bar{order:-1;margin:0 auto 20px;padding:8px 12px}"
+    ".content-body>.control-bar::before{top:auto;bottom:-6px}"
+    "@media (max-width:699px){.content-body{padding-top:10px;padding-bottom:22px}.content-body>.control-bar{margin-bottom:14px;padding:8px 10px}}"
+)
+CONTROL_BAR_MINIMAL_CSS = (
+    ".content-body>.control-bar{background:transparent;border:0;border-top:1px solid var(--bs-ctrl-border);border-radius:0;padding:10px 2px 2px}"
+    ".content-body>.control-bar::before{display:none}"
+)
+CONTROL_BAR_TOP_MINIMAL_CSS = (
+    ".content-body>.control-bar{border-top:0;border-bottom:1px solid var(--bs-ctrl-border);padding:2px 2px 10px}"
+)
+CONTROL_BAR_AUTODIM_CSS = (
+    "@media (hover:hover) and (pointer:fine){"
+    ".control-bar{opacity:0.56;transition:opacity 0.16s ease}"
+    ".study-card:hover .control-bar,.control-bar:hover,.control-bar:focus-within{opacity:1}}"
 )
 
 
@@ -377,6 +390,13 @@ def build():
                 "pvQ2Text": "#f3e2d4",
                 "pvQ1Border": "rgba(158,139,105,0.45)",
                 "pvQ1Text": "#c3b0a0",
+                "pvCtrlBg": "rgba(15,21,18,0.48)",
+                "pvCtrlBorder": "rgba(158,139,105,0.36)",
+                "pvCtrlAccent": "#9e8b69",
+                "pvCbtnBg": "rgba(31,40,35,0.88)",
+                "pvCbtnBorder": "rgba(158,139,105,0.44)",
+                "pvBqBg": "rgba(31,40,35,0.52)",
+                "pvBqBorder": "#a35b68",
                 "pvSampleName": "서재의 기록관",
             },
         },
@@ -473,6 +493,13 @@ def build():
                 "pvQ2Text": "#1E3327",
                 "pvQ1Border": "rgba(128,113,86,0.42)",
                 "pvQ1Text": "#5A5243",
+                "pvCtrlBg": "rgba(219,212,197,0.58)",
+                "pvCtrlBorder": "rgba(164,141,92,0.48)",
+                "pvCtrlAccent": "#735318",
+                "pvCbtnBg": "#EFECE3",
+                "pvCbtnBorder": "rgba(109,98,81,0.46)",
+                "pvBqBg": "rgba(219,212,197,0.65)",
+                "pvBqBorder": "#4C705B",
                 "pvSampleName": "정원의 기록관",
             },
         },
@@ -518,6 +545,9 @@ def build():
                 "__WIDE_SIDEBAR_CSS__": json.dumps(WIDE_SIDEBAR_CSS, ensure_ascii=False),
                 "__GRID2_SIDEBAR_VARS_CSS__": json.dumps(GRID2_SIDEBAR_VARS_CSS, ensure_ascii=False),
                 "__CONTROL_BAR_TOP_CSS__": json.dumps(CONTROL_BAR_TOP_CSS, ensure_ascii=False),
+                "__CONTROL_BAR_MINIMAL_CSS__": json.dumps(CONTROL_BAR_MINIMAL_CSS, ensure_ascii=False),
+                "__CONTROL_BAR_TOP_MINIMAL_CSS__": json.dumps(CONTROL_BAR_TOP_MINIMAL_CSS, ensure_ascii=False),
+                "__CONTROL_BAR_AUTODIM_CSS__": json.dumps(CONTROL_BAR_AUTODIM_CSS, ensure_ascii=False),
                 "__BUNDLED_HTML__": json.dumps(html_tpl, ensure_ascii=False),
                 "__BUNDLED_COLOR_SCHEME__": json.dumps(th["cs"], ensure_ascii=False),
                 "__MENU_ICON_DATA_URI__": json.dumps(th["icon_uri"], ensure_ascii=False),
