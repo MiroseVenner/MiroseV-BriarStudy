@@ -4519,7 +4519,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.3.0 (최신) — 버튼 바 전면 폴리싱 · 마크다운 4종 · 유저 카드 구분 · JSON 설정 이관</strong>
+                  <strong>v2.3.1 (최신) — PocketRisu 캐릭터 메시지 편집 시 스크롤 튐·편집창 축소 버그 수정</strong>
+                  <code>textarea.message-edit-area</code>에 걸려 있던 <code>height:auto !important</code>·<code>overflow:visible !important</code> 충돌을 제거해 PocketRisu <code>TextAreaResizable</code> 자동 높이 확장과 <code>flex-col-reverse</code> 스크롤 위치를 정상 복원했으며, 3중 중첩 스와이프 카운터(<code>1/1</code>, <code>3/3</code>, <code>9/9</code>) 알약 배지 셀렉터를 보정했습니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.3.0 — 버튼 바 전면 폴리싱 · 마크다운 4종 · 유저 카드 구분 · JSON 설정 이관</strong>
                   장미서재(앤티크 골드·보태니컬 서피스·장미 눌림)·백합정원(크림 버튼·브론즈 헤어라인·세이지 호버) 전용 토큰으로 상·하단 버튼 바를 폴리싱하고, [리본 띠형/미니멀 플랫형] 2종 스타일·본문 폭 자동 정렬·PC 호버 은은함 토글·스와이프 알약 배지를 추가했습니다. 또한 본문 마크다운 4종(인용문·<code>✦</code> 구분선·코드·목록) O(1) 스타일링, 유저 카드 은은한 톤 구분, [적용 확인] 탭의 JSON 설정 내보내기/불러오기를 반영했습니다.
                 </li>
                 <li class="bs-changelog-item">
