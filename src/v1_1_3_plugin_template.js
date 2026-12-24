@@ -2599,10 +2599,22 @@
     const composerTopAbs = await measureComposerTopAbs(doc, hostRect);
     const topPad = isMobile ? 8 : 12;
     const bottomGap = pos === 'bottom' ? (isMobile ? 4 : 6) : (isMobile ? 8 : 10);
-    const safeTopAbs = hostRect.top + topPad;
+    let safeTopAbs = hostRect.top + topPad;
     let safeBottomAbs = composerTopAbs !== null
       ? Math.min(hostRect.bottom - bottomGap, composerTopAbs - bottomGap)
       : hostRect.bottom - (isMobile ? 68 : 72);
+
+    if (pos === 'right') {
+      try {
+        const topFloat = await doc.querySelector('.fixed.top-4.right-4.z-50');
+        if (topFloat) {
+          const tr = await topFloat.getBoundingClientRect();
+          if (tr && tr.height > 0 && tr.bottom < hostRect.top + 220) {
+            safeTopAbs = Math.max(safeTopAbs, tr.bottom + 8);
+          }
+        }
+      } catch {}
+    }
 
     if (!skipNativeAvoidance && pos === 'right') {
       try {
@@ -2792,7 +2804,7 @@
     const doc = await ensureRootDoc();
     if (!doc) return;
 
-    const settingsOpen = !!(await doc.querySelector('.rs-setting-cont, .fixed.inset-0.z-50 textarea, [x-omni-vn]'));
+    const settingsOpen = !!(await doc.querySelector('.rs-setting-cont, .fixed.inset-0.z-50, [role="dialog"][aria-modal="true"], [x-omni-vn]'));
     if (settingsOpen) {
       await syncFloatingNavImpl(doc, true, false, false);
       return;
@@ -3984,7 +3996,7 @@
                 <div class="bs-sp-row">
                   <div class="bs-sp-row-text">
                     <span class="bs-sp-row-title">메시지 버튼 위치</span>
-                    <span class="bs-sp-row-desc">수정·리롤·복사·번역·생성 정보 등 카드 내부 버튼 바를 텍스트 하단에 둘지, 프로필 헤더 아래(본문 위)로 올릴지 선택합니다.</span>
+                    <span class="bs-sp-row-desc">수정·리롤·복사·번역·생성 정보 등 카드 내부 버튼 바를 텍스트 하단에 둘지, 프로필 헤더 아래(본문 위)로 올릴지 선택합니다. (RisuAI 메시지 버튼 배치·순서 설정과 자동 호환)</span>
                   </div>
                   <div class="bs-sp-row-ctrl">
                     <select id="bs-sel-ctrlpos" class="bs-sp-select" aria-label="메시지 버튼 위치">
@@ -4519,7 +4531,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.3.1 (최신) — PocketRisu 캐릭터 메시지 편집 시 스크롤 튐·편집창 축소 버그 수정</strong>
+                  <strong>v2.4.0 (최신) — RisuAI 2026.12 대규모 업데이트(사이드바 · 메시지 버튼 · 온보딩 · 컨트롤) 전면 대응</strong>
+                  RisuAI 신규 사이드바 슬롯(<code>.sidebar-layout-slot</code>) 구조에서 다단(2·3열) 사이드바 사용 시 우측 패널이 잘리던 현상을 해결하고 폴더 설정 모달·배경 이미지를 호환했습니다. 또한 신규 [메시지 버튼] 배치 커스텀(다중 툴바 줄바꿈·단축키 숨김 노드·동적 리롤·북마크/번역 활성 표시)과 토큰 제한 <code>잘림</code> 경고 배지, <code>--risu-radius-scale</code> 슬라이더·입력창, 커스텀 온보딩 플로팅 버튼·전체화면 모달, 자동 제안 바 가독성을 완벽히 지원합니다. (PocketRisu 하위 호환 100% 유지)
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.3.1 — PocketRisu 캐릭터 메시지 편집 시 스크롤 튐·편집창 축소 버그 수정</strong>
                   <code>textarea.message-edit-area</code>에 걸려 있던 <code>height:auto !important</code>·<code>overflow:visible !important</code> 충돌을 제거해 PocketRisu <code>TextAreaResizable</code> 자동 높이 확장과 <code>flex-col-reverse</code> 스크롤 위치를 정상 복원했으며, 3중 중첩 스와이프 카운터(<code>1/1</code>, <code>3/3</code>, <code>9/9</code>) 알약 배지 셀렉터를 보정했습니다.
                 </li>
                 <li class="bs-changelog-item">

@@ -1,12 +1,12 @@
 <h1 align="center">장미서재 (BriarStudy) &amp; 백합 정원 (LilyGarden) for RisuAI</h1>
 
 <p align="center">
-  <b>v2.3.1</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
+  <b>v2.4.0</b> · <b>RisuAI · PocketRisu Zero-Lag 커스텀 테마 올인원 플러그인 (Plugin API v3.0)</b>
 </p>
 
 <p align="center">
   <a href="https://github.com/MiroseVenner/MiroseV-BriarStudy"><img alt="Repository" src="https://img.shields.io/badge/GitHub-MiroseV--BriarStudy-8c4b57?style=flat-square" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/Version-v2.3.1-345743?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/Version-v2.4.0-345743?style=flat-square" />
   <img alt="API" src="https://img.shields.io/badge/RisuAI_Plugin_API-v3.0-5c5240?style=flat-square" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-GNU_AGPL--3.0-2b3d33?style=flat-square" /></a>
 </p>
@@ -50,6 +50,9 @@ RisuAI · PocketRisu의 플러그인 자동 업데이트(`//@update-url`) 규격
 
 ## 핵심 기능 및 Zero-Lag 설계
 
+- **RisuAI `v2026.12.240` 대규모 업데이트 전면 대응 (`v2.4.0`)**:
+  - 신규 사이드바 슬롯(`.sidebar-layout-slot`)에서 다단(2·3열) 사이드바 사용 시 우측 패널이 잘리던 현상을 해결하고, 폴더 설정 모달(`[role="dialog"].bg-darkbg`)과 폴더 배경 이미지(`.sidebar-avatar`)·시맨틱 메뉴(`.risu-sidebar-menu`, `.risu-sidebar-popout`)를 호환했습니다.
+  - 신규 `[메시지 버튼]` 커스텀 레이아웃(다중 툴바 줄바꿈·`.hidden` 단축키 숨김 노드·`.dyna-icon` 동적 리롤·북마크/번역 활성 표시)과 토큰 제한 `잘림` 경고 배지, `--risu-radius-scale` 슬라이더(`.risu-slider-track`)·입력창(`.risu-field`, `.risu-select`), 커스텀 온보딩 플로팅 버튼·전체화면 모달 자동 회피, 자동 제안 바 가독성을 완벽히 지원합니다. (PocketRisu 하위 호환 100% 유지)
 - **PocketRisu 캐릭터 장문 편집 스크롤 튐·편집창 축소 핫픽스 (`v2.3.1`)**:
   - `textarea.message-edit-area`의 `height: auto !important` 충돌을 제거해 PocketRisu `TextAreaResizable` 자동 높이 확장과 역순(`flex-col-reverse`) 스크롤 위치 복원을 정상화하고, 3중 중첩 스와이프 카운터(`1/1`, `3/3`, `9/9`) 알약 배지를 보정했습니다.
 - **버튼 바 전면 폴리싱 · 마크다운 4종 · 유저 카드 구분 · JSON 설정 이관 (`v2.3.0`)**:
@@ -94,9 +97,9 @@ python build.py
 
 빌드 산출물:
 - `dist/briarstudy.js`, `dist/lilygarden.js` (네이티브 자동 업데이트용 고정 경로)
-- `dist/BriarStudy_v2.3.1_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/LilyGarden_v2.3.1_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
-- `dist/BriarStudy_v2.3.1_for_RisuAI.zip`, `dist/LilyGarden_v2.3.1_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
+- `dist/BriarStudy_v2.4.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/LilyGarden_v2.4.0_for_RisuAI_theme_All_in_One_Plugin.js` / `.zip`
+- `dist/BriarStudy_v2.4.0_for_RisuAI.zip`, `dist/LilyGarden_v2.4.0_for_RisuAI.zip` (수동 설치용 CSS · HTML · ColorScheme · 단독 내비게이터)
 - `dist/SHA256SUMS.txt` (SHA-256 무결성 체크섬)
 
 ---

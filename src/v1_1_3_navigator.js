@@ -955,7 +955,7 @@
     if (unloaded || isSettingsModalOpen) return;
     const doc = await ensureDoc();
     if (!doc) return;
-    if (await doc.querySelector('.rs-setting-cont, .fixed.inset-0.z-50 textarea, [x-omni-vn]')) {
+    if (await doc.querySelector('.rs-setting-cont, .fixed.inset-0.z-50, [role="dialog"][aria-modal="true"], [x-omni-vn]')) {
       for (const f of await unwrap(await doc.querySelectorAll('[x-bs-float-nav]'))) {
         await f.setAttribute('x-bs-float-hidden', '1');
         await setStyle(f, 'display:none;pointer-events:none;');

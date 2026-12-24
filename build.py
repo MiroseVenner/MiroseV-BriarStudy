@@ -25,7 +25,7 @@ from ornaments_svg import (  # noqa: E402
     get_lily_svgs,
 )
 
-VERSION = "2.3.1"
+VERSION = "2.4.0"
 VERSION_US = VERSION.replace(".", "_")
 
 FONT_IMPORT = '@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css");'
@@ -40,7 +40,7 @@ WORD_BREAK_NORMAL_CSS = ":root{--bs-word-break:normal}"
 LITE_EFFECTS_CSS = (
     '.study-card,.text-scroll-area mark[risu-mark="quote2"],.bs-nav-bar,[x-bs-nav-owner],[x-bs-float-nav],[x-bs-pr-nav="1"],[x-bs-fold-banner],[x-bs-bm-pop],'
     ':is(.fixed.z-50.bg-darkbg.border-darkborderc.p-4.items-start,.right-2.bottom-16.p-5.bg-darkbg.flex-col.gap-3.rounded-md,[data-slot="dropdown-menu-content"]),'
-    ':is([data-dialog-content],[data-alert-dialog-content],.bg-darkbg.p-4.break-any.rounded-md),'
+    ':is([data-dialog-content],[data-alert-dialog-content],[role="dialog"].bg-darkbg,.bg-darkbg.p-4.break-any.rounded-md),'
     '[data-sonner-toaster] [data-sonner-toast][data-styled="true"]{box-shadow:none!important}'
     '.rs-sidebar div[class~="left-[-4px]"][class~="h-[20px]!"],.bs-nav-btn,[x-bs-action],[x-bs-float-nav] button,[x-bs-pr-nav="1"]>button,[x-bs-fold-banner] [x-bs-fold-act],.button-group button,.control-bar{animation:none!important;transition:none!important}'
 )
@@ -57,6 +57,7 @@ LITE_FONT_CSS = (
 WIDE_SIDEBAR_CSS = (
     ":root{--sidebar-desktop-width:15rem;--sidebar-mobile-width:8.3rem;--folder-desktop-width:14rem;--folder-mobile-width:7.8rem;"
     "--bs-sb-cols-desktop:0.4rem max-content 0.4rem max-content 0.4rem max-content;--bs-sb-cols-mobile:0.35rem max-content 0.35rem max-content}"
+    ".sidebar-layout-slot:has(>.sidebar-motion-panel>.rs-sidebar>:is(.character-list,.grow,.flex-grow,.flex-1)){--sidebar-rail-size:var(--sidebar-desktop-width)!important}"
     ".rs-sidebar :is(.h-4.min-h-4.w-14,.h-3.min-h-3.w-12){width:0.4rem!important;min-width:0.4rem!important;height:4.1rem!important}"
     ".rs-sidebar:not(.risu-sub-sidebar-close):has(>:is(.character-list,.grow,.flex-grow,.flex-1)){width:var(--sidebar-desktop-width)!important;min-width:var(--sidebar-desktop-width)!important;flex-shrink:0!important}"
     ".rs-sidebar>:is(.character-list,.grow,.flex-grow,.flex-1){display:grid!important;grid-template-columns:var(--bs-sb-cols-desktop)!important;grid-auto-flow:row dense!important;justify-content:center!important;align-content:start!important;align-items:center!important;row-gap:0.25rem!important;padding-block:0.45rem!important;width:100%!important}"
@@ -70,6 +71,7 @@ WIDE_SIDEBAR_CSS = (
     "div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16)>:is(div.mt-2,hr){display:none!important}"
     "div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16)>button.ico{margin:0!important;flex-grow:0!important;width:3.3rem!important;height:3.3rem!important;min-height:3.3rem!important}"
     "@media (max-width:768px){"
+    ".sidebar-layout-slot:has(>.sidebar-motion-panel>.rs-sidebar>:is(.character-list,.grow,.flex-grow,.flex-1)){--sidebar-rail-size:var(--sidebar-mobile-width)!important}"
     ".rs-sidebar :is(.h-4.min-h-4.w-14,.h-3.min-h-3.w-12){width:0.35rem!important;min-width:0.35rem!important;height:1rem!important}"
     ".rs-sidebar:not(.risu-sub-sidebar-close):has(>:is(.character-list,.grow,.flex-grow,.flex-1)),div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16){width:var(--sidebar-mobile-width)!important;min-width:var(--sidebar-mobile-width)!important}"
     "div.absolute.z-20.flex-col.items-center:is(.w-20,.w-16,.min-w-20,.min-w-16){padding:0.3rem!important;gap:0.4rem!important}"
@@ -209,7 +211,7 @@ def make_css_header(marker_title: str, art_label: str) -> str:
 
 
 def make_css_footer(marker_title: str, art_label: str) -> str:
-    return f"\n/* END — {marker_title} v{VERSION} by MiroseV ({art_label}) */\n"
+    return f"/* END — {marker_title} v{VERSION} by MiroseV ({art_label}) */\n"
 
 
 def build():
