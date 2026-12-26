@@ -4531,7 +4531,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.4.0 (최신) — RisuAI 2026.12 대규모 업데이트(사이드바 · 메시지 버튼 · 온보딩 · 컨트롤) 전면 대응</strong>
+                  <strong>v2.4.1 (최신) — PocketRisu · RisuAI 첫 인사말(퍼메) 및 단문 카드 너비 찌그러짐 버그 수정</strong>
+                  <code>Chat.svelte</code>의 <code>.risu-chat &gt; div</code>(<code>flexium items-start</code>) 내부 <code>customHTML</code> 익명 래퍼(<code>.risu-chat &gt; div &gt; div</code>)가 <code>width: auto</code> 플렉스 아이템으로 축소되면서 일부 봇의 첫 인사말(퍼메)이나 짧은 메시지 카드가 840px(또는 설정 폭)보다 좁게 찌그러지던 Flexbox 충돌을 수정했습니다. 채팅 영역(<code>.default-chat-screen</code>)에 한정해 폭을 100%·세로 중앙 정렬로 고정하고 모바일 여백을 보정하여 채팅 목록(<code>.setting-area</code>) 간섭 없이 모든 봇의 퍼메·대화창 너비(840px / 87% / 95%)를 안정적으로 펼칩니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.4.0 — RisuAI 2026.12 대규모 업데이트(사이드바 · 메시지 버튼 · 온보딩 · 컨트롤) 전면 대응</strong>
                   RisuAI 신규 사이드바 슬롯(<code>.sidebar-layout-slot</code>) 구조에서 다단(2·3열) 사이드바 사용 시 우측 패널이 잘리던 현상을 해결하고 폴더 설정 모달·배경 이미지를 호환했습니다. 또한 신규 [메시지 버튼] 배치 커스텀(다중 툴바 줄바꿈·단축키 숨김 노드·동적 리롤·북마크/번역 활성 표시)과 토큰 제한 <code>잘림</code> 경고 배지, <code>--risu-radius-scale</code> 슬라이더·입력창, 커스텀 온보딩 플로팅 버튼·전체화면 모달, 자동 제안 바 가독성을 완벽히 지원합니다. (PocketRisu 하위 호환 100% 유지)
                 </li>
                 <li class="bs-changelog-item">
