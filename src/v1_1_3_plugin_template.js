@@ -2804,7 +2804,7 @@
     const doc = await ensureRootDoc();
     if (!doc) return;
 
-    const settingsOpen = !!(await doc.querySelector('.rs-setting-cont, .fixed.inset-0.z-50, [role="dialog"][aria-modal="true"], [x-omni-vn]'));
+    const settingsOpen = !!(await doc.querySelector('.rs-setting-cont, .fixed.inset-0.z-50, .absolute.inset-0.z-40, .fixed.top-0.left-0.w-full.h-full.z-30.justify-center, [role="dialog"][aria-modal="true"], [x-omni-vn]'));
     if (settingsOpen) {
       await syncFloatingNavImpl(doc, true, false, false);
       return;
@@ -4531,7 +4531,11 @@
             <div class="bs-submodal-body">
               <ul class="bs-changelog-list">
                 <li class="bs-changelog-item latest">
-                  <strong>v2.4.1 (최신) — PocketRisu · RisuAI 첫 인사말(퍼메) 및 단문 카드 너비 찌그러짐 버그 수정</strong>
+                  <strong>v2.4.2 (최신) — PocketRisu v1.20.0 (upstream v2026.12.242 동기화) 사이드바·오버레이 완벽 대응</strong>
+                  PocketRisu v1.20.0의 신규 <code>.sidebar-layout-slot</code> 및 모바일 좌측 레일 접기(<code>.sidebar-rail-collapsed</code>) 구조에서 다단 사이드바(2·3열)가 접힘 폭(<code>0rem</code>)을 덮어쓰던 현상과 <code>[채팅 | 캐릭터]</code> 탭 바 스타일 풀림을 해결했습니다. 또한 햄버거 메뉴 오픈 시 캐릭터 매니저·접기 버튼까지 강조되던 선택자 오매칭을 교정하고, 캐릭터 매니저(<code>z-40</code>)·북마크 목록(<code>z-30</code>) 오버레이 열림 시 플로팅 내비게이터 자동 숨김(추가 IPC 0회) 및 자동 제안 버튼 한글 줄바꿈 보정을 적용했습니다.
+                </li>
+                <li class="bs-changelog-item">
+                  <strong>v2.4.1 — PocketRisu · RisuAI 첫 인사말(퍼메) 및 단문 카드 너비 찌그러짐 버그 수정</strong>
                   <code>Chat.svelte</code>의 <code>.risu-chat &gt; div</code>(<code>flexium items-start</code>) 내부 <code>customHTML</code> 익명 래퍼(<code>.risu-chat &gt; div &gt; div</code>)가 <code>width: auto</code> 플렉스 아이템으로 축소되면서 일부 봇의 첫 인사말(퍼메)이나 짧은 메시지 카드가 840px(또는 설정 폭)보다 좁게 찌그러지던 Flexbox 충돌을 수정했습니다. 채팅 영역(<code>.default-chat-screen</code>)에 한정해 폭을 100%·세로 중앙 정렬로 고정하고 모바일 여백을 보정하여 채팅 목록(<code>.setting-area</code>) 간섭 없이 모든 봇의 퍼메·대화창 너비(840px / 87% / 95%)를 안정적으로 펼칩니다.
                 </li>
                 <li class="bs-changelog-item">

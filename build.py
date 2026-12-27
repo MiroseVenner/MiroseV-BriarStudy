@@ -25,7 +25,7 @@ from ornaments_svg import (  # noqa: E402
     get_lily_svgs,
 )
 
-VERSION = "2.4.1"
+VERSION = "2.4.2"
 VERSION_US = VERSION.replace(".", "_")
 
 FONT_IMPORT = '@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css");'
@@ -81,6 +81,7 @@ WIDE_SIDEBAR_CSS = (
     ".rs-sidebar [role=\"listitem\"] :is(.sidebar-avatar,.avatar>img,.avatar>div){width:2.9rem!important;height:2.9rem!important;min-width:2.9rem!important;min-height:2.9rem!important}"
     ".rs-sidebar div[class~=\"left-[-4px]\"][class~=\"h-[20px]!\"]{top:-5px!important;left:-3px!important;width:21px!important;height:26px!important}"
     "}"
+    "@media (width < 25rem){.sidebar-layout-slot.sidebar-rail-collapsed{--sidebar-rail-size:0rem!important}}"
 )
 GRID2_SIDEBAR_VARS_CSS = (
     ":root{--sidebar-desktop-width:10.6rem;--folder-desktop-width:9.8rem;--bs-sb-cols-desktop:0.4rem max-content 0.4rem max-content}"
